@@ -34,6 +34,7 @@ sents=[x.strip() for x in re.split(r'(?<=[.;:])\s+|¶', orig) if len(x.strip())>
 #  3.   The illustration credit is removed: the cut-paper illustrations are no longer used (supplied logos and vector diagrams only).
 #  4-5. Earlier deliberate edits carried over from the v2 build (noscript note wording).
 #  6.   Council skeptic M3 (5 Dec 2026): E21 names Trinidadian English Creole, not "Tobagonian Creole".
+#       Owner wording rule (23 Dec 2026): written as "Trinidadian dialect" in our own text; source titles are unchanged.
 #  7.   Council skeptic m2 (5 Dec 2026): R12 supports Art. 28's elimination of illiteracy, not "how children realise" the right.
 DELIBERATE = (
     'including Trinidadian and Tobagonian Creole',
@@ -72,7 +73,7 @@ REPLACEMENTS = (
     'Public campaign READ AHEAD. is a proposed Bloom campaign.',
     'READ AHEAD. (working name, to be agreed) as the public face of a measured school programme, with its own baseline and independent evaluation from the start.',
     'JavaScript is off: all seven pages are shown in reading order.',
-    'Respect for home languages, including Trinidadian English Creole, while building Standard English literacy.',
+    'Respect for home languages, including Trinidadian dialect, while building Standard English literacy.',
     'Literacy is central to the right to education: Article 28 of the Convention on the Rights of the Child names the elimination of illiteracy.',
     'Trinidad & Tobago / The Year of Reading, from September 2027 (proposed)',
     'A six-school, twelve-month pilot, proposed to start from September 2027, tests whether the model can be delivered well, before anyone claims that it works.',

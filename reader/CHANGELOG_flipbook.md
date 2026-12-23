@@ -312,3 +312,6 @@ Owner request: "the prospectus needs sharpening with highlighting tables and dia
 - Page 2 Notes: added "The 2011 to 2016 change was not statistically significant" with source E35, so the highlighted 479 is not read as a significant rise (final integrity review, Significant 1). Spacing on page 2 tightened by ~20 px to keep 7 pages; all type floors met.
 - PDF metadata Creator set to "The Bloom Foundation".
 - render.sh exit 0: figures, copy, overflow, type audit, 112/112 browser checks, text spacing, 0 Type 3 fonts.
+
+## v4.8 dialect wording (23 December 2026)
+Owner's wording rule: our own text says "Trinidadian dialect" in place of "Trinidadian English Creole". Changed on prospectus page 2 (web and PDF), the landing page's families section, and register rows E21, E22 and R14. Source titles and links are unchanged. Nothing else changed: the other six PDF pages render identically.
