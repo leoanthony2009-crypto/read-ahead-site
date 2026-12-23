@@ -1,0 +1,947 @@
+/* READ AHEAD. Board prospectus reader, v4 ("strategic prospectus" recomposition).
+ * Tokens: css/tokens.css (supplied palette + Noto Sans Display / Noto Sans).
+ * Print geometry: A4 portrait (793.7 x 1122.5 CSS px), 16 mm margins, 6-column grid with 4.5 mm (17 px) gutters.
+ * Type split (v4 ruling 2): Display Condensed 62.5%/900 only for the wordmark, the statement line and key numerals;
+ * page titles Display 75%/800; heads Display 87.5%/700; text Noto Sans.
+ * Print sizes (v4 ruling 5): prose and decisions 11 pt; tables, captions and side notes >= 9.5 pt; per-page Notes strip 9 pt;
+ * source tags 8.5 pt. tools/type_audit.js enforces these floors per role. 1 pt = 1.333 CSS px. */
+
+/* >= and <= are missing from the supplied Noto subsets: a two-glyph patch (DejaVu Sans, free licence) under the same family names. */
+@font-face { font-family: "Noto Sans"; src: url("../assets/fonts/math-2264-2265-400.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+2264-2265; }
+@font-face { font-family: "Noto Sans"; src: url("../assets/fonts/math-2264-2265-400.woff2") format("woff2"); font-weight: 600; font-style: normal; unicode-range: U+2264-2265; }
+@font-face { font-family: "Noto Sans"; src: url("../assets/fonts/math-2264-2265-700.woff2") format("woff2"); font-weight: 700; font-style: normal; unicode-range: U+2264-2265; }
+@font-face { font-family: "Noto Sans Display"; src: url("../assets/fonts/math-2264-2265-700.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-style: normal; unicode-range: U+2264-2265; }
+/* v4.2 (review O-i): static instances of the same Noto Sans Display (OFL), cut from the variable file with fontTools
+   varLib.instancer for the six weight/width pairs the pages use. Print only (the PDF): Chrome embeds a variable font
+   as Type 3, a static one as CID TrueType. Metrics are the variable font's at the same axis values, so the layout is
+   identical; the screen keeps the single variable file. Regenerate with tools/font_instances.py. No ≥/≤ face is declared
+   in this family on purpose: a ranged unicode-range face here outranks the static faces in Chrome's matching, so ≥/≤ fall
+   back to the "Noto Sans Display" patch face instead. */
+@font-face { font-family: "Noto Sans Display Print"; src: url("../assets/fonts/noto-sans-display-static-400-87_5.woff2") format("woff2"); font-weight: 400; font-stretch: 87.5%; font-style: normal; }
+@font-face { font-family: "Noto Sans Display Print"; src: url("../assets/fonts/noto-sans-display-static-500-87_5.woff2") format("woff2"); font-weight: 500; font-stretch: 87.5%; font-style: normal; }
+@font-face { font-family: "Noto Sans Display Print"; src: url("../assets/fonts/noto-sans-display-static-700-87_5.woff2") format("woff2"); font-weight: 700; font-stretch: 87.5%; font-style: normal; }
+@font-face { font-family: "Noto Sans Display Print"; src: url("../assets/fonts/noto-sans-display-static-800-87_5.woff2") format("woff2"); font-weight: 800; font-stretch: 87.5%; font-style: normal; }
+@font-face { font-family: "Noto Sans Display Print"; src: url("../assets/fonts/noto-sans-display-static-800-75.woff2") format("woff2"); font-weight: 800; font-stretch: 75%; font-style: normal; }
+@font-face { font-family: "Noto Sans Display Print"; src: url("../assets/fonts/noto-sans-display-static-900-62_5.woff2") format("woff2"); font-weight: 900; font-stretch: 62.5%; font-style: normal; }
+
+:root {
+  --forest: var(--ra-forest); --lime: var(--ra-lime); --ivory: var(--ra-ivory); --blue: var(--ra-blue);
+  --coral: var(--ra-coral); --ink: var(--ra-ink); --sage: var(--ra-sage); --white: #fff; --muted: var(--ra-muted);
+  --ivory-deep: #ECE4D4;               /* forest on ivory-deep 10.4:1, ink 14.6:1 */
+  --rule: rgba(24, 63, 50, .3);
+  --display: var(--ra-display); --text: var(--ra-body);
+  /* print sizes in CSS px */
+  --b: 14.67px;     /* 11 pt: prose and decisions */
+  --lh: 1.4;
+  --tab: 12.67px;   /* 9.5 pt: tables, chart labels, captions, side notes */
+  --note: 12px;     /* 9 pt: Notes strip */
+  --tag: 11.33px;   /* 8.5 pt: source tags */
+  --gut: 17px;      /* 4.5 mm */
+  --m: 16mm;        /* page margin */
+}
+@media print { :root { --display: "Noto Sans Display Print", var(--ra-display); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #E2DBCC; color: var(--ink); font-family: var(--text); }
+img { max-width: 100%; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; margin: -1px; padding: 0; border: 0; }
+.nw { white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--lime); color: var(--forest); padding: 12px 16px; font: 700 16px/1 var(--text); text-decoration: none; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+/* Dark surfaces inside the pages take the lime ring (forest/lime 9.61:1; blue on forest is only 1.47:1). */
+.page--cover :focus-visible, .closing :focus-visible, .decision :focus-visible, .charter :focus-visible, .gate :focus-visible, .rights-band :focus-visible { outline-color: var(--lime); }
+
+/* ===================== Reader bar ===================== */
+/* v4.1 (S4): one calm 44 px bar. Text controls without boxes; the active view, an open Contents panel and Fit page
+   carry a lime underline; only "Download PDF" is a filled (lime) button. "Go to" lives in the Contents panel. */
+.rbar { position: sticky; top: 0; z-index: 30; background: var(--forest); color: var(--ivory); font: 600 14px/1.2 var(--text); }
+.rbar :focus-visible { outline: 3px solid var(--lime); outline-offset: -1px; }
+.rbar-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; padding: 2px 16px; min-height: 44px; max-width: 1600px; margin: 0 auto; }
+.rbar-home { flex: none; display: flex; align-items: center; min-height: 40px; line-height: 0; }
+.rbar-home img { width: 66px; height: auto; display: block; margin: -4px -6px -4px -5px; }
+.rbar-title { flex: 0 1 auto; min-width: 0; padding-left: 14px; border-left: 1px solid rgba(244, 238, 226, .22); }
+.rbar h1 { margin: 0; font: 800 15px/1.1 var(--display); font-stretch: 87.5%; letter-spacing: 0; white-space: nowrap; }
+.rbar h1 span { font-weight: 500; color: var(--sage); }
+.draft-flag { margin: 2px 0 0; display: block; font: 600 12px/1.2 var(--text); color: var(--lime); white-space: nowrap; }
+.rbar-links { margin: 0; display: flex; align-items: center; gap: 4px; flex: none; }
+.rbar a { color: var(--ivory); }
+.rbar-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 9px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.rbar-links a:hover { text-decoration-thickness: 2px; }
+.rbar-links .rbar-pdf { min-height: 34px; padding: 0 12px; background: var(--lime); color: var(--forest); text-decoration: none; font-weight: 700; }
+.rbar-links .rbar-pdf:hover { text-decoration: underline; }
+.rbar-nav { display: flex; align-items: center; gap: 0; margin-left: auto; }
+.rbar-nav[hidden], .contents[hidden] { display: none; }
+.rb { font: 600 14px/1.1 var(--text); color: var(--ivory); background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 3px 9px 0; min-height: 40px; min-width: 40px; cursor: pointer; }
+.rb:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rb:disabled, .rb[aria-disabled="true"] { opacity: .38; cursor: default; text-decoration: none; }
+.rb[aria-pressed="true"], .rb[aria-expanded="true"] { border-bottom-color: var(--lime); }
+.rb-icon { font-size: 19px; padding: 3px 0 0; width: 40px; }
+.rb[hidden] { display: none; }
+.pager { display: flex; align-items: center; gap: 0; margin: 0 6px; padding: 0 6px; border-left: 1px solid rgba(244, 238, 226, .22); border-right: 1px solid rgba(244, 238, 226, .22); }
+.indicator { margin: 0; min-width: 96px; text-align: center; font: 700 14px/1 var(--text); font-variant-numeric: tabular-nums; }
+.views { display: flex; align-items: center; }
+.views .rb { color: var(--sage); }
+.views .rb[aria-pressed="true"] { color: var(--ivory); }
+.views-note { margin: 0 0 0 8px; align-self: center; max-width: 13em; font: 600 12px/1.25 var(--text); color: var(--sage); }
+.views-note[hidden] { display: none; }
+.rb-fit { margin-left: 6px; padding-left: 12px; border-left: 1px solid rgba(244, 238, 226, .22); }
+
+.contents { background: var(--ivory); color: var(--ink); border-bottom: 1px solid var(--rule); }
+.contents ol { list-style: none; margin: 0 auto; padding: 14px 20px 8px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; max-width: 1240px; }
+.contents a { display: block; color: var(--ink); text-decoration: none; font: 600 13px/1.25 var(--text); padding: 6px; border: 2px solid transparent; }
+.contents a:hover .ct { text-decoration: underline; }
+.contents a[aria-current="page"] { border-color: var(--forest); background: var(--white); }
+.contents img { display: block; width: 100%; height: auto; aspect-ratio: 210 / 297; background: var(--sage); outline: 1px solid var(--rule); margin-bottom: 6px; }
+.contents .cn { font: 700 15px/1 var(--display); font-stretch: 87.5%; color: var(--forest); margin-right: 6px; }
+.contents :focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+.contents .jump { margin: 0 auto; padding: 0 26px 14px; max-width: 1240px; display: flex; align-items: center; gap: 8px; font: 600 14px/1.2 var(--text); color: var(--forest); }
+.jump select { font: 600 14px var(--text); min-height: 40px; max-width: 300px; padding: 0 8px; background: var(--white); color: var(--forest); border: 1.5px solid var(--forest); }
+.contents .rb-go { color: var(--forest); border: 1.5px solid var(--forest); padding: 0 14px; }
+.contents-links { display: none; }
+
+.rfoot { text-align: center; padding: 18px 20px 30px; font: 400 14px/1.5 var(--text); color: var(--forest); }
+.rfoot p { margin: 4px 0; }
+.rfoot .rcopy { margin-top: 10px; font-size: 13px; color: var(--muted); } /* v4.4 copyright line: quiet, AA on ivory */
+.rfoot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--forest); margin: 0 2px; font-weight: 600; }
+.noscript { text-align: center; margin: 0 0 16px; padding: 12px; font: 600 15px var(--text); color: var(--forest); background: var(--ivory); }
+
+/* ===================== Book frames ===================== */
+.book { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 0; padding: 24px 24px 12px; outline: none; }
+.noscript { flex-basis: 100%; }
+.frame { position: relative; flex: none; }
+.frame[hidden] { display: none; }
+.js .frame > .page { transform: scale(var(--s, var(--s0, 1))); transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+/* v4.1 (S3): no shadows; each sheet has a 1 px forest hairline, and a spread's gutter is a single 1 px rule. */
+@media screen { .page { outline: 1px solid rgba(24, 63, 50, .18); } .page:focus-visible { outline: 3px solid var(--blue); } }
+.is-spread .frame.is-right > .page { outline-color: rgba(24, 63, 50, .3); }
+.is-linear .book, html.no-js .book { flex-direction: column; align-items: center; gap: 28px; }
+.is-fit .book { padding-top: 6px; padding-bottom: 6px; }
+/* Page change: 220 ms fade and a 16 px slide in the reading direction; nothing under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .frame.turn-next { animation: turnNext .22s cubic-bezier(.2, .7, .2, 1) both; }
+  .frame.turn-prev { animation: turnPrev .22s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes turnNext { from { opacity: .3; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+  @keyframes turnPrev { from { opacity: .3; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+}
+html { scroll-padding-top: 64px; }
+
+/* ===================== The A4 page: shared system ===================== */
+.page {
+  width: 210mm; height: 297mm; padding: var(--m); position: relative; overflow: hidden;
+  display: flex; flex-direction: column; background: var(--ivory); color: var(--ink);
+  font: 400 var(--b)/var(--lh) var(--text); font-kerning: normal; font-variant-numeric: lining-nums;
+}
+@media screen { .page { height: auto; min-height: 297mm; overflow: visible; } }
+html.print-preview .page { height: 297mm; overflow: hidden; }
+.page p { margin: 0; }
+.page h2, .page h3 { margin: 0; }
+.page b, .page strong { font-weight: 700; }
+:where(.page) :where(ol, ul) { margin: 0; padding: 0; list-style: none; }
+.page figure { margin: 0; }
+.page a { color: inherit; }
+.page table { border-collapse: collapse; width: 100%; }
+
+/* Running line, set in the top margin: section left, page number right (document title on left-hand pages only). */
+.runhead { position: absolute; top: 7.5mm; left: var(--m); right: var(--m); display: flex; align-items: baseline; gap: 18px; font: 400 var(--tab)/1.2 var(--text); color: var(--forest); }
+.runhead .rh-sec b { font: 700 var(--tab)/1 var(--display); font-stretch: 87.5%; margin-right: 6px; }
+.runhead .rh-sec { font-weight: 600; }
+.runhead .rh-doc { color: var(--muted); }
+.runhead .num { margin-left: auto; font: 700 13.33px/1 var(--display); font-stretch: 87.5%; color: var(--forest); }
+.runhead .num span { font-weight: 500; color: var(--muted); }
+
+/* Titles and standfirsts */
+.page h2 { font: 800 48px/.98 var(--display); font-stretch: 75%; letter-spacing: -.01em; color: var(--forest); text-wrap: balance; }
+.opener { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); }
+.opener h2 { grid-column: 1 / -1; margin-bottom: 12px; }
+.standfirst { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; }
+.dek { grid-column: 1 / 3; font: 700 17.33px/1.2 var(--display); font-stretch: 87.5%; color: var(--forest); padding-top: 8px; border-top: 3px solid var(--lime); }
+.lead { grid-column: 3 / -1; font: 400 var(--b)/1.42 var(--text); padding-top: 8px; border-top: 1px solid var(--forest); }
+.opener--side h2 { grid-column: 1 / 5; margin-bottom: 0; align-self: end; }
+.opener--side .standfirst { grid-column: 5 / -1; display: block; align-self: end; }
+.opener--side .dek { margin-bottom: 8px; }
+
+/* Kickers and captions: Noto Sans 700, sentence case, on their own rule */
+.fig-k { display: block; font: 700 var(--tab)/1.3 var(--text); color: var(--forest); margin: 0 0 6px; }
+.fig-cap { font: 400 var(--tab)/1.35 var(--text); color: var(--ink); margin-bottom: 8px; }
+.fig-cap .fig-k { display: inline; margin-right: 6px; }
+.fine { font: 400 var(--tab)/1.38 var(--text); color: var(--ink); }
+
+/* Source tags */
+a.src { display: inline-block; font: 700 var(--tag)/1 var(--text); color: var(--forest) !important; background: var(--sage); padding: .18em .3em .12em; margin-left: .16em; vertical-align: .16em; text-decoration: none; letter-spacing: .01em; border-radius: 1px; }
+a.src:hover { background: var(--lime); }
+.src-sep { display: none; }
+
+/* The Board line: every interior page closes with what the Board should take from it */
+.board-note { border-top: 3px solid var(--forest); padding-top: 8px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); }
+.board-note .bn-label { grid-column: 1 / 2; }
+.board-note p + p { grid-column: 2 / -1; }
+.bn-label { font: 700 var(--tab)/1.4 var(--text); color: var(--forest); }
+
+/* Notes strip (9 pt): caveats and reference lines, above the bottom margin */
+.notes { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); font: 400 var(--note)/1.38 var(--text); color: #3D4A44; }
+.notes-k { grid-column: 1 / 2; font-weight: 700; color: var(--forest); }
+.notes-t { grid-column: 2 / -1; }
+.notes-t p + p { margin-top: 3px; }
+/* On interior pages the Notes strip is footer furniture in the bottom margin, like the running line in the top margin. */
+.page > .notes:not(.notes--cover) { position: absolute; left: var(--m); right: var(--m); bottom: 5mm; margin: 0; }
+/* On screen the strip stays in the flow (v4.1, N1): it sits at the same place, 5 mm above the sheet's edge, through a
+   negative bottom margin, but text that grows with user text spacing pushes it down instead of running under it.
+   Print (and the ?print preview used by the QA tools) keeps the absolute strip. */
+@media screen { html:not(.print-preview) .page > .notes:not(.notes--cover) { position: static; margin: auto 0 calc(5mm - var(--m)); padding-top: 6px; } }
+
+/* ===================== Page 1: the masthead (forest, full bleed) ===================== */
+.page--cover { background: var(--forest); color: var(--ivory); }
+.cv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 400 var(--tab)/1.3 var(--text); color: var(--sage); margin-top: -6mm; }
+.cv-org b { color: var(--ivory); margin-right: 8px; }
+.cv-status { display: flex; gap: 0; }
+.cv-status li + li { border-left: 1px solid rgba(223, 232, 222, .45); margin-left: 10px; padding-left: 10px; }
+.cv-status .is-key { color: var(--lime); font-weight: 700; }
+.cv-mast { position: relative; margin-top: 16mm; height: 266px; }
+.cv-logo { display: block; width: 135mm; max-width: none; height: auto; margin: -25.2px 0 0 -27.3px; }
+/* The signature gesture: the arrow's top arm runs on as a lime rule to the right edge of the sheet. */
+.cv-rule { position: absolute; left: 439.7px; right: calc(-1 * var(--m)); top: 9.1px; height: 4px; background: var(--lime); }
+.cv-desc { position: absolute; left: 482px; right: 0; top: 30px; font: 400 var(--b)/1.4 var(--text); color: var(--ivory); }
+.cv-tagline { margin-top: 2mm; font: 800 24px/1.15 var(--display); font-stretch: 75%; color: var(--ivory); }
+.cv-mid { margin-top: auto; padding-top: 18px; }
+.cv-kicker { font: 700 var(--tab)/1 var(--text); color: var(--sage); margin-bottom: 12px; }
+.cv-kicker .no { color: var(--lime); margin-right: 6px; }
+.page h2.cv-title { font-size: 69.33px; line-height: .95; color: var(--ivory); max-width: 600px; letter-spacing: -.012em; }
+.cv-pledge { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(244, 238, 226, .5); }
+.cv-pledge li { font: 700 24px/1.1 var(--display); font-stretch: 87.5%; color: var(--ivory); }
+.cv-pledge span { display: block; color: var(--lime); }
+.cv-foot { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 11mm; align-items: end; }
+.cv-side { grid-column: 1 / 4; }
+.motto { font: 700 24px/1.1 var(--display); font-stretch: 87.5%; color: var(--lime); margin-bottom: 12px !important; }
+.cover-sub { font: 400 var(--b)/1.42 var(--text); color: var(--ivory); max-width: 300px; }
+.board-note--cover { grid-column: 4 / -1; background: var(--ivory); color: var(--ink); padding: 14px 16px 15px; }
+.board-note--cover .bn-label { margin-bottom: 4px; }
+.board-note--cover p { font: 400 var(--b)/1.42 var(--text); }
+.notes--cover { margin-top: 9mm; font-size: var(--tab); line-height: 1.34; border-top-color: rgba(223, 232, 222, .4); color: var(--sage); }
+.notes--cover .notes-k, .notes--cover b { color: var(--ivory); }
+
+/* ===================== Page 2: the evidence gap ===================== */
+.page[data-page="2"] .opener h2 { grid-column: 1 / 5; max-width: 430px; font-size: 53.33px; }
+.page[data-page="2"] .opener .pull { grid-column: 5 / -1; grid-row: 1; align-self: start; border-top: 3px solid var(--lime); padding-top: 8px; margin-bottom: 14px; }
+.pirls { margin-top: 10px; }
+/* The evidence-gap panel shares the chart's grid cell (v4.1, N1): it covers the hatched "no measure" field, and if its
+   text grows (zoom, user text spacing) the cell grows with it instead of the text spilling over the arrow below. */
+.pirls-plot { position: relative; display: grid; grid-template-columns: 378px minmax(0, 1fr); }
+.pirls-plot svg { grid-row: 1; grid-column: 1 / -1; align-self: end; display: block; width: 100%; height: auto; overflow: visible; }
+.pirls svg text { font-family: var(--text); }
+.pirls .axis line { stroke: var(--forest); stroke-width: 1.5; }
+.pirls .axis text { font-size: 12.67px; fill: var(--ink); }
+.pirls .grid line { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 4; }
+.pirls .ref { stroke: var(--forest); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.pirls .ref-t { font-size: 12.67px; font-weight: 700; fill: var(--forest); }
+.pirls .trend { fill: none; stroke: var(--forest); stroke-width: 3; }
+.pirls .trend--stop { stroke-dasharray: 2 5; stroke-width: 2; }
+.pirls .pt { fill: var(--ivory); stroke: var(--forest); stroke-width: 3; }
+.pirls .pt--key { fill: var(--lime); }
+.pirls .val { font-size: 14.67px; font-weight: 700; fill: var(--forest); }
+.pirls .numeral { font: 900 106.67px/1 var(--display); font-stretch: 62.5%; fill: var(--forest); letter-spacing: -.01em; }
+.pirls .lead-l { stroke: var(--forest); stroke-width: 1; }
+.gap-panel { grid-row: 1; grid-column: 2; position: relative; margin-bottom: 36px; background: var(--sage); padding: 10px 14px 8px; border-top: 3px solid var(--forest); }
+.gap-h { font: 700 17.33px/1.15 var(--display); font-stretch: 87.5%; color: var(--forest); }
+.gap-s { font: 700 var(--tab)/1.3 var(--text); color: var(--muted); margin: 2px 0 6px !important; }
+.gap-b { font: 400 var(--b)/1.36 var(--text); }
+/* v4.1 (S6): the Learn > Adapt > Innovate arrow is a sequence, not a second time axis: it stands clear of the year axis,
+   has no dated nodes, and says "sequence, not to scale" on the rule itself. */
+.lai-wrap { position: relative; margin-top: 10px; }
+.lai-note { position: absolute; right: 22px; top: -8px; z-index: 1; padding: 0 6px; background: var(--ivory); font: 600 var(--tab)/16px var(--text); color: var(--muted); }
+.lai { display: grid; grid-template-columns: 5.3fr 3.7fr 3fr; column-gap: 22px; margin-top: 0; padding-top: 0; border-top: 2px solid var(--forest); position: relative; }
+.lai::after { content: ""; position: absolute; right: -2px; top: -7px; border: 6px solid transparent; border-left: 10px solid var(--forest); border-right: 0; }
+.lai-col { position: relative; padding-top: 8px; }
+.lai-k { font: 400 17.33px/1.15 var(--display); font-stretch: 87.5%; color: var(--forest); }
+.lai-k .step { font-weight: 700; }
+.lai-col > p:last-child { line-height: 1.3; }
+.ev { font: 600 var(--tab)/1.3 var(--text); color: var(--muted); margin: 2px 0 6px !important; }
+.p2-low { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 6px; align-items: start; }
+.pull { margin: 0; }
+.pull p { font: 700 24px/1.08 var(--display); font-stretch: 87.5%; color: var(--forest); }
+.pull footer { margin-top: 8px; font: 400 var(--tab)/1.35 var(--text); color: var(--ink); }
+.ttnla { grid-column: 1 / 5; }
+.hbars { width: 100%; }
+.hbars td { width: 100%; }
+.hbars th { width: 74px; white-space: nowrap; text-align: left; font: 600 var(--tab)/1.2 var(--text); padding: 2px 8px 2px 0; }
+.hbars td { position: relative; padding: 2px 34px 2px 0; }
+.hbars td::before { content: ""; position: absolute; left: 0; right: 34px; top: 2px; bottom: 2px; background: var(--ivory-deep); }
+.hbars .hb { position: relative; display: inline-block; height: 15px; background: var(--forest); vertical-align: middle; max-width: 100%; }
+/* Bar lengths = the TTNLA mean scores shown beside them (E14), on the 0–100 scale (v4.4: classes, not style attributes). */
+.hbars .hb--582 { width: 58.2%; } .hbars .hb--588 { width: 58.8%; } .hbars .hb--463 { width: 46.3%; }
+.hbars .hv { position: absolute; right: 0; top: 2px; font: 700 var(--tab)/15px var(--text); color: var(--forest); }
+.scale { display: flex; justify-content: space-between; margin: 2px 34px 0 74px !important; padding-top: 2px; border-top: 1px solid var(--forest); font: 400 var(--tab)/1.2 var(--text); }
+.caveat { margin: 4px 0 0 74px !important; font: 400 var(--tab)/1.35 var(--text); color: var(--ink); }
+.p2-low .board-note { grid-column: 5 / -1; display: block; }
+.p2-low .board-note p + p { font-weight: 400; }
+
+/* ===================== Page 3: the charter ===================== */
+.page[data-page="3"] .opener h2 { margin-bottom: 10px; }
+.treaty { margin-top: 14px; }
+/* the axis is to scale, 1945 to 2020; dots sit at the true year */
+/* v4.1 (N1): a three-row grid (labels above, the axis, labels below) instead of absolute boxes, so labels that grow
+   with user text spacing push the rows apart rather than overlapping. Each label is offset to its true year. */
+.treaties { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(40px, auto) 18px minmax(40px, auto); margin-top: 2px; }
+.treaties::before { content: ""; grid-row: 2; grid-column: 1; align-self: center; border-top: 2px solid var(--forest); }
+.treaties::after { content: ""; grid-row: 2; grid-column: 1; align-self: center; height: 10px;
+  background: repeating-linear-gradient(90deg, var(--forest) 0 1px, transparent 1px calc(100% / 15)); opacity: .45; }
+.treaties li { position: relative; grid-column: 1; font: 400 var(--tab)/1.3 var(--text); }
+.treaties li::before { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--forest); border: 2px solid var(--ivory); z-index: 1; }
+.treaties li:nth-child(odd) { grid-row: 1; align-self: end; justify-self: start; margin-left: var(--x); padding: 0 0 6px 2px; }
+.treaties li:nth-child(odd)::before { left: -6px; bottom: -15px; }
+.treaties li:nth-child(even) { grid-row: 3; align-self: start; justify-self: end; margin-right: calc(100% - var(--x)); text-align: right; padding: 4px 2px 0 0; }
+/* Year positions on the 1945–2020 axis (v4.4: classes, not style attributes). */
+.treaties .ty-1948 { --x: 4%; } .treaties .ty-1978 { --x: 44%; } .treaties .ty-1991 { --x: 61.33%; } .treaties .ty-2015 { --x: 93.33%; }
+.treaties li:nth-child(even)::before { right: -6px; top: -15px; }
+.treaties li:nth-child(1) { width: 360px; } .treaties li:nth-child(2) { width: 270px; } .treaties li:nth-child(3) { width: 258px; } .treaties li:nth-child(4) { width: 300px; }
+.treaties .yr { font: 700 17.33px/1 var(--display); font-stretch: 87.5%; color: var(--forest); margin-right: 5px; }
+.treaties .tr { font-weight: 700; }
+.treaties .how { color: var(--muted); margin-left: 6px; }
+.treaties li:first-child .how { display: block; margin-left: 0; }
+.t-axis { display: none; }
+/* The dominant object: a full-bleed forest band, from the Convention's articles to Bloom's actions and pledge */
+.rights-band { margin: 10px calc(-1 * var(--m)) 0; padding: 12px var(--m) 14px; background: var(--forest); color: var(--ivory);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; }
+.rights-band .matrix { grid-column: 1 / -1; }
+.matrix { width: 100%; table-layout: fixed; font: 400 var(--tab)/1.22 var(--text); }
+.matrix caption, .sdg caption { text-align: left; padding-bottom: 4px; }
+.matrix caption .fig-k { color: var(--lime); }
+.matrix th, .matrix td { text-align: left; vertical-align: top; padding: 2px 10px 3px 0; border-bottom: 1px solid rgba(244, 238, 226, .28); }
+.matrix thead th { font-weight: 700; color: var(--sage); border-bottom: 1.5px solid var(--ivory); padding-top: 0; }
+.matrix tbody th { font-weight: 700; }
+.matrix thead th:first-child { width: 74px; }
+.matrix thead th:nth-child(2) { width: 228px; }
+.matrix tbody th { white-space: nowrap; }
+/* On screen the article column has room for user text spacing (v4.1, N1); print keeps the 66 px column. */
+@media screen and (min-width: 760px) { html:not(.print-preview) .matrix thead th:first-child { width: 86px; } html:not(.print-preview) .matrix thead th:nth-child(2) { width: 222px; } }
+.matrix tbody th { font-weight: 700; color: var(--ivory); }
+.matrix td:nth-child(2) { color: var(--sage); }
+.rights-band a.src { background: rgba(244, 238, 226, .16); color: var(--ivory) !important; }
+.rights-band a.src:hover { background: var(--lime); color: var(--forest) !important; }
+.rights-band .charter { grid-column: 1 / 5; margin-top: 12px; padding-top: 9px; border-top: 3px solid var(--lime); }
+.charter-k { font: 700 var(--tab)/1.3 var(--text); color: var(--sage); }
+.charter h3 { font: 700 26.67px/1.02 var(--display); font-stretch: 87.5%; color: var(--ivory); margin: 2px 0 2px; }
+.charter-intro { font: 400 var(--b)/1.35 var(--text); color: var(--sage); }
+.charter ol { margin-top: 6px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 6px; }
+.charter li { font: 700 var(--b)/1.15 var(--display); font-stretch: 87.5%; padding: 5px 0 6px; border-top: 1px solid rgba(244, 238, 226, .4); }
+.charter-foot { margin-top: 6px !important; font: 400 var(--tab)/1.36 var(--text); color: var(--sage); }
+.charter-foot b { font: 700 var(--b)/1.15 var(--display); font-stretch: 87.5%; color: var(--lime); margin-right: 4px; }
+.rights-band .board-note--inv { grid-column: 5 / -1; display: block; margin-top: 12px; padding-top: 9px; border-top: 3px solid var(--ivory); color: var(--ivory); }
+.board-note--inv .bn-label { color: var(--lime); margin-bottom: 2px; }
+.board-note--inv p + p { font: 400 var(--b)/1.38 var(--text); }
+.sdg { margin-top: 9px; }
+.sdg-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 3px; }
+.sdg-list li { border-top: 2px solid var(--forest); padding-top: 4px; font: 400 var(--tab)/1.26 var(--text); }
+.sdg-list p + p { margin-top: 3px; }
+.sdg-list .sd b, .sdg-list .sm b { font-weight: 700; color: var(--forest); }
+.sdg .gn { display: block; font: 700 22px/1 var(--display); font-stretch: 87.5%; color: var(--forest); }
+.sdg .gname { font-weight: 700; color: var(--forest); }
+.fig-note { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.proxy { color: var(--muted); }
+
+/* ===================== Page 4: the model, full page ===================== */
+.model { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 24px; }
+.model > .fig-k { grid-column: 1 / -1; margin-bottom: 14px; }
+/* v4.1 (S1): the community band is as tall as its text plus a margin (no dead forest block); the digital enabler
+   is set inside the dashed frame, and "digital, phased" captions the frame's bottom edge. Heights are minimums, so
+   the bands grow with their text (WCAG 1.4.12). Callout rows: 1 child, 2 school, 3 and 4 community. */
+.model-art, .innov { --r0: 24px; --rc: 106px; --rs: 98px; --rm: 108px; --rcm: 146px; }
+.model-art { grid-column: 1 / 5; position: relative; padding: 0; }
+.nest { position: relative; }
+.nest--digital { position: absolute; inset: -8px -8px -8px -8px; border: 1.5px dashed var(--forest); }
+.dig-l { position: absolute; right: 16px; bottom: -9px; padding: 0 6px; background: var(--ivory); font: 700 var(--tab)/16px var(--text); color: var(--forest); }
+.model-art > .band-text--digital { min-height: calc(2 * var(--rm) - var(--rcm)); padding: 10px 20px 14px 22px; }
+.band-text--digital .pl { display: block; font: 600 var(--tab)/1.3 var(--text); color: var(--muted); }
+.dg-t { font: 400 var(--b)/1.32 var(--text); max-width: 380px; }
+.dg-t b { display: block; color: var(--forest); }
+.nest--community { background: var(--forest); color: var(--ivory); padding: 12px 0 0 22px; }
+.nest--school { background: var(--sage); color: var(--ink); padding: 12px 0 0 22px; }
+.nest--child { background: var(--lime); color: var(--forest); padding: 12px 20px 10px 18px; min-height: var(--rc); }
+.nest-arrow { position: absolute; right: 40px; top: 14px; width: 44px; height: 44px; color: var(--forest); }
+.band-text { padding: 10px 20px 10px 0; }
+.nest--school > .band-text { min-height: var(--rs); }
+.nest--community > .band-text { min-height: var(--rcm); }
+.pk { font: 700 21.33px/1.05 var(--display); font-stretch: 87.5%; }
+.pk span { font-weight: 400; margin-left: 4px; }
+.nest--community > .band-text .pkw { display: block; margin: 4px 0 2px; }
+.pk .pkw { margin-left: 10px; font: 600 var(--tag)/1 var(--text); font-stretch: 100%; opacity: .85; }
+.pmotto { font: 700 var(--b)/1.35 var(--text); margin-top: 4px !important; }
+.pdesc { font: 400 13.33px/1.38 var(--text); margin-top: 2px !important; max-width: 360px; }
+.nest--community > .band-text .pk, .nest--community > .band-text .pmotto { color: var(--ivory); }
+.nest--school .pk, .nest--school .pmotto { color: var(--forest); }
+.innov { grid-column: 5 / -1; position: relative; }
+.innov-list { display: grid; grid-template-rows: var(--r0) minmax(var(--rc), auto) minmax(var(--rs), auto) minmax(var(--rm), auto) minmax(var(--rm), auto); }
+.innov-list li { position: relative; display: grid; grid-template-columns: 1fr; padding-left: 26px; padding-top: 10px; font: 400 var(--b)/1.32 var(--text); }
+.innov-list li:nth-child(1) { grid-row: 2; } .innov-list li:nth-child(2) { grid-row: 3; } .innov-list li:nth-child(3) { grid-row: 4; } .innov-list li:nth-child(4) { grid-row: 5; }
+.innov-list b { display: block; color: var(--forest); }
+.innov-list .pl { display: block; font: 600 var(--tab)/1.3 var(--text); color: var(--muted); }
+/* Callout numbers sit on the shared right edge of the nested frames; the leader runs across the gutter. */
+.mk-n { position: absolute; left: calc(-1 * var(--gut) - 13px); top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--ivory); border: 2px solid var(--forest); font: 700 var(--b)/22px var(--text); text-align: center; color: var(--forest); }
+.mk-n::after { content: ""; position: absolute; left: 24px; top: 11px; width: calc(var(--gut) + 5px); border-top: 1.5px solid var(--forest); }
+.p4-low { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 34px; align-items: start; }
+.tiers { grid-column: 1 / 5; }
+.tiers .fig-k { display: inline; margin-right: 6px; }
+.tiers-note { display: inline; font: 400 var(--tab)/1.3 var(--text); color: var(--muted); }
+.tier { display: grid; grid-template-columns: 196px 1fr; column-gap: 14px; align-items: center; margin-top: 10px; }
+.tier.t1 { --w: 100%; } .tier.t2 { --w: 76%; } .tier.t3 { --w: 60%; }
+.tbar { display: flex; align-items: center; width: var(--w); min-height: 32px; padding: 0 9px; color: var(--ivory); background: var(--forest); }
+.t1 .tbar { background: #3E6B5B; } .t2 .tbar { background: #2A5544; }
+.tn { font: 700 var(--b)/1.15 var(--text); white-space: nowrap; }
+.td { font: 400 var(--b)/1.34 var(--text); }
+.pull--side { grid-column: 5 / -1; border-top: 3px solid var(--lime); padding-top: 8px; }
+.pull--side p { font-size: 21.33px; line-height: 1.1; }
+.pull--side footer { font: 400 var(--b)/1.34 var(--text); }
+.page[data-page="4"] .board-note { margin-top: 30px; }
+
+/* ===================== Page 5: the pilot on one line ===================== */
+.page[data-page="5"] h2 { letter-spacing: -.015em; }
+.pilot { margin-top: 16px; background: var(--sage); margin-left: calc(-1 * var(--m)); margin-right: calc(-1 * var(--m)); padding: 14px var(--m) 14px; }
+.band { display: grid; grid-template-columns: 0.55fr 1.25fr 1.45fr 1.1fr 0.65fr; column-gap: var(--gut); }
+.fig-n .n { display: block; font: 900 58.67px/.95 var(--display); font-stretch: 62.5%; color: var(--forest); letter-spacing: -.01em; }
+.fig-n .l { display: block; margin-top: 4px; font: 400 var(--tab)/1.3 var(--text); color: var(--ink); }
+.arc-k { margin-top: 16px !important; }
+.arc-note { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.arc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; position: relative; margin-top: 6px; }
+.ph { position: relative; padding-right: 20px; }
+.mile { font: 600 var(--tab)/1.2 var(--text); color: var(--forest); height: 16px; white-space: nowrap; }
+.ph--3 .mile { position: absolute; right: 0; top: 0; }
+.ph--3 .ph1 { margin-top: 20px !important; }
+.ph1 { font: 800 32px/1 var(--display); font-stretch: 75%; color: var(--forest); padding-bottom: 10px; margin-top: 4px !important; }
+.ph1::after { content: ""; position: absolute; left: 0; right: 0; top: 64px; height: 8px; background: var(--forest); }
+.ph--2 .ph1::after { background: #2A5544; } .ph--3 .ph1::after { background: #3E6B5B; right: 0; }
+.ph1::before { content: ""; position: absolute; left: 0; top: 58px; width: 20px; height: 20px; border-radius: 50%; background: var(--sage); border: 4px solid var(--forest); z-index: 1; }
+.ph--3::after { content: ""; position: absolute; right: -10px; top: 58px; border: 10px solid transparent; border-left: 14px solid var(--forest); border-right: 0; }
+.ph2 { font: 700 var(--b)/1.3 var(--text); color: var(--forest); margin-top: 16px !important; }
+.ph p:last-child { font: 400 var(--b)/1.38 var(--text); }
+.p5-lower { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 16px; align-items: start; }
+.gate { grid-column: 1 / 3; background: var(--forest); color: var(--ivory); padding: 14px 14px 16px; }
+.gate h3 { font: 700 21.33px/1.1 var(--display); font-stretch: 87.5%; color: var(--ivory); margin-bottom: 6px; }
+.checks li { position: relative; padding: 3px 0 4px 20px; font: 400 var(--b)/1.3 var(--text); border-top: 1px solid rgba(244, 238, 226, .25); }
+.checks li::before { content: ""; position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border: 1.5px solid var(--sage); }
+.gate-out { margin-top: 10px !important; font: 700 17.33px/1.15 var(--display); font-stretch: 87.5%; color: var(--lime); }
+.p5-right { grid-column: 3 / -1; }
+.dash-cap { font: 400 var(--tab)/1.3 var(--text); color: var(--muted); margin-bottom: 6px !important; }
+.kpis li { display: grid; grid-template-columns: 1fr 118px 46px; column-gap: 12px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.kpis .kpi-head { padding: 0 0 2px; border-bottom: 1px solid var(--forest); font: 600 var(--tab)/1.2 var(--text); color: var(--muted); }
+.kb-h { display: flex; justify-content: space-between; }
+.kv-h { text-align: right; }
+.kl { font: 400 var(--b)/1.3 var(--text); }
+.kb { position: relative; height: 12px; border: 1.5px solid var(--forest); background: transparent; }
+.kb .tick { position: absolute; left: var(--t); top: -6px; bottom: -6px; width: 0; border-left: 3px solid var(--forest); transform: translateX(-1.5px); }
+/* Target marks (v4.4: classes, not style attributes). */
+.kb--t80 { --t: 80%; } .kb--t90 { --t: 90%; } .kb--t100 { --t: 100%; }
+.kv { text-align: right; font: 700 var(--b)/1 var(--text); color: var(--forest); }
+.outcomes-line { margin-top: 14px !important; font: 400 var(--b)/1.4 var(--text); }
+.outcomes-line .fig-k { margin-bottom: 2px; }
+.p5-right .board-note { margin-top: 14px; display: block; }
+
+/* ===================== Page 6: one number, one bar ===================== */
+.page[data-page="6"] .opener h2 { margin-bottom: 0; }
+.money { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 6px; align-items: start; }
+.money-main { grid-column: 1 / 5; padding-top: 8px; border-top: 3px solid var(--lime); }
+.fig-n--hero .n { font-size: 80px; line-height: .82; letter-spacing: -.015em; }
+.fig-n--hero .l { font: 700 var(--b)/1.3 var(--text); color: var(--forest); margin-top: 8px; }
+.money .standfirst { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 8px; }
+.money .dek { grid-column: 1 / 2; padding-top: 0; border-top: 0; font-size: var(--b); line-height: 1.25; }
+.money .lead { grid-column: 2 / -1; padding-top: 0; border-top: 0; }
+.money-2 { grid-column: 5 / -1; border-top: 3px solid var(--forest); }
+.money-2 .fig-n { padding: 3px 0 4px; border-bottom: 1px solid var(--rule); }
+.money-2 .n { font: 700 21.33px/1 var(--display); font-stretch: 87.5%; }
+.money-2 .l { margin: 1px 0 0; }
+.mix { margin-top: 10px; }
+.mix > .fig-k { display: flex; align-items: baseline; gap: 12px; }
+.mix-no { font: 700 var(--tab)/1.3 var(--text); color: var(--forest); }
+.mix-wrap { line-height: 0; margin-top: 4px; }
+.mix-bar { display: block; width: 100%; height: 48px; overflow: visible; }
+.mix-chart { position: relative; }
+.mix-labels { position: relative; height: 42px; }
+.ml { position: absolute; max-width: 22%; padding-top: 2px; font: 400 var(--tab)/1.22 var(--text); }
+.ml b { display: block; color: var(--forest); }
+.ml--t0 { top: 8px; } .ml--r { text-align: right; max-width: 30%; }
+.ml--tup { bottom: calc(100% + 58px); max-width: none; white-space: nowrap; }
+.ml--tup b { display: inline; }
+.ml .sw { display: none; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; outline: 1px solid var(--forest); }
+.sw--hatch { background-image: repeating-linear-gradient(45deg, var(--forest) 0 1.5px, transparent 1.5px 4px) !important; }
+.mlead { position: absolute; top: 0; width: 0; border-left: 1.5px solid var(--forest); }
+.mlead--t0 { height: 7px; } .mlead--tup { top: -58px; height: 6px; }
+.ml:nth-child(1) { left: 0 !important; }
+/* Figure geometry generated from js/data.js by tools/bake_static.js (v4.4: rules here, not style="" attributes,
+   so the Content-Security-Policy needs no 'unsafe-inline'). Do not edit between the markers. */
+/*bake:figures*/
+.bars .bar.bar--staffing { width: 100.00%; }
+.bars .bar.bar--coaching { width: 25.64%; }
+.bars .bar.bar--resources { width: 12.82%; }
+.bars .bar.bar--evaluation { width: 12.82%; }
+.bars .bar.bar--travel { width: 7.69%; }
+.bars .bar.bar--comms { width: 4.81%; }
+.bars .bar.bar--governance { width: 7.69%; }
+.bars .bar.bar--oncosts { width: 12.82%; }
+.bars .bar.bar--contingency { width: 18.43%; }
+.mix-labels .ml.mx1 { left: 0.00%; }
+.mix-labels .sw.mx1 { background: #D9F653; }
+.mix-labels .mlead.mx1 { left: 19.53%; }
+.mix-labels .ml.mx2 { left: 39.95%; }
+.mix-labels .sw.mx2 { background: #183F32; }
+.mix-labels .mlead.mx2 { left: 51.07%; }
+.mix-labels .ml.mx3 { right: 21.90%; }
+.mix-labels .sw.mx3 { background: #7FA394; }
+.mix-labels .mlead.mx3 { left: 70.89%; }
+.mix-labels .ml.mx4 { left: 79.60%; }
+.mix-labels .sw.mx4 { background: #DFE8DE; }
+.mix-labels .mlead.mx4 { left: 86.81%; }
+.mix-labels .ml.mx5 { right: 0; }
+.mix-labels .sw.mx5 { background: #4F7A69; }
+.mix-labels .mlead.mx5 { left: 97.46%; }
+/*/bake:figures*/
+/* On screen, in the A4 views, the funding-mix labels are a five-column row in the flow under the bar, each with its
+   swatch, so they can grow with user text spacing without colliding (v4.1, N1). Print keeps the leader-line labels. */
+@media screen and (min-width: 760px) {
+  html:not(.print-preview):not(.is-narrow) .mix-labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 14px; height: auto; margin-top: 6px; }
+  html:not(.print-preview):not(.is-narrow) .ml, html:not(.print-preview):not(.is-narrow) .ml--r { position: static; max-width: none; text-align: left; white-space: normal; padding-top: 0; }
+  html:not(.print-preview):not(.is-narrow) .ml b { display: inline; }
+  html:not(.print-preview):not(.is-narrow) .ml .mv::before { content: ""; display: block; }
+  html:not(.print-preview):not(.is-narrow) .ml .sw { display: inline-block; }
+  html:not(.print-preview):not(.is-narrow) .mlead { display: none; }
+}
+.p6-body { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 6px; align-items: start; }
+.p6-main { grid-column: 1 / 5; }
+.bars { width: 100%; font: 400 var(--tab)/1.18 var(--text); }
+.bars th { text-align: left; font-weight: 400; padding: 1px 10px 1px 0; width: 236px; vertical-align: middle; }
+.bars .sub { color: var(--muted); }
+.bars .bar-cell { white-space: nowrap; padding: 1px 0; }
+.bars .bar { display: inline-block; height: 11px; background: var(--forest); vertical-align: middle; margin-right: 6px; }
+.bars .is-reserve .bar { background: repeating-linear-gradient(45deg, var(--forest) 0 2px, var(--ivory-deep) 2px 5px); }
+.bars .amt { font-variant-numeric: tabular-nums; }
+.bars .pct { width: 48px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); padding: 1px 0; }
+.bars .total th, .bars .total td { border-top: 1.5px solid var(--forest); font-weight: 700; color: var(--forest); padding-top: 3px; font-size: var(--b); }
+.bars .total .pct { color: var(--forest); }
+.fn-line { margin-top: 5px !important; }
+
+.side-notes { grid-column: 5 / -1; }
+.side-notes > * + * { margin-top: 8px; }
+.side-notes .fine { line-height: 1.32; }
+.side-notes .fig-k { display: block; margin-bottom: 2px; padding-top: 5px; border-top: 1px solid var(--forest); }
+.board-note--side { display: block; margin-top: 8px; }
+.board-note--side .bn-label { margin-bottom: 1px; }
+.p6-low { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 22px; align-items: start; }
+/* v4.2: the p6 "Leadership" paragraph is gone (it repeated the p7 conflict-of-interest note), so the pathways run the
+   full width at 11 pt, two items per row. */
+.paths { grid-column: 1 / -1; }
+.paths-head { display: flex; align-items: baseline; gap: 12px; }
+.st-all { font: 400 var(--tab)/1.3 var(--text); color: var(--muted); }
+.path-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gut); }
+.path-list li { display: grid; grid-template-columns: 20px 1fr; padding: 3px 0 4px; border-top: 1px solid var(--rule); font: 400 var(--b)/1.32 var(--text); }
+.pn { font: 700 17.33px/1.1 var(--display); font-stretch: 87.5%; color: var(--forest); }
+
+/* ===================== Page 7: ask first ===================== */
+.page[data-page="7"] h2 { font-size: 46.67px; margin-bottom: 8px; }
+.decision { margin: 10px calc(-1 * var(--m)) 0; padding: 11px var(--m) 10px; background: var(--forest); color: var(--ivory); }
+.decision h3 { display: inline; margin-right: 14px; font: 700 34.67px/1 var(--display); font-stretch: 87.5%; color: var(--lime); }
+.dec-intro { display: inline; font: 700 var(--b)/1.3 var(--text); }
+/* v4.1 (S7): the four resolutions run 1 to 4 in one column, so the reading order is unambiguous. */
+.decision ol { margin-top: 6px; counter-reset: d; }
+.decision li { counter-increment: d; position: relative; padding: 3px 0 4px 30px; border-top: 1px solid rgba(244, 238, 226, .3); font: 400 var(--b)/1.34 var(--text); break-inside: avoid; }
+.decision li::before { content: counter(d); position: absolute; left: 0; top: 3px; font: 900 24px/1 var(--display); font-stretch: 62.5%; color: var(--lime); }
+.coi-note { margin-top: 4px !important; padding-top: 5px; border-top: 1px solid var(--lime); font: 400 var(--b)/1.34 var(--text); }
+.road { margin-top: 10px; }
+.road-cols { display: grid; grid-template-columns: 1fr 1.2fr 1fr; column-gap: 3px; margin-top: 0; }
+.road-cols li { display: flex; flex-direction: column; font: 400 var(--tab)/1.27 var(--text); padding-right: 12px; }
+.road-cols .days { display: block; background: var(--forest); color: var(--ivory); font: 700 var(--tab)/1 var(--text); padding: 5px 8px; margin: 0 -12px 5px 0; }
+.road-cols li:nth-child(2) .days { background: #2A5544; } .road-cols li:nth-child(3) .days { background: #3E6B5B; }
+.road-cols b { font: 700 var(--b)/1.2 var(--text); color: var(--forest); margin-bottom: 1px; }
+.horizon { margin-top: 10px; }
+#hz-t .fig-k { display: inline; }
+.hz-note { font: 400 var(--tab)/1.3 var(--text); color: var(--muted); margin-left: 6px; }
+.hz { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 14px; margin-top: 8px; position: relative; border-top: 2px dotted var(--forest); padding-top: 8px; }
+.hz li { position: relative; font: 400 var(--tab)/1.28 var(--text); }
+/* a long stage name may break rather than run into the next column when users widen letter spacing (v4.1, N1) */
+@media screen { html:not(.print-preview) .hz li { overflow-wrap: anywhere; } }
+.hz li::before { content: ""; position: absolute; left: 0; top: -16px; width: 10px; height: 10px; border-radius: 50%; background: var(--ivory); border: 2px solid var(--forest); }
+.hz li:first-child::before { background: var(--forest); }
+.hz .y { font: 700 17.33px/1 var(--display); font-stretch: 87.5%; color: var(--forest); margin-right: 3px; }
+.hz b { display: inline; color: var(--forest); }
+.hz span:last-child { display: block; color: var(--ink); margin-top: 1px; }
+.risks { margin-top: 8px; margin-bottom: 4px; }
+.risk-list { columns: 3; column-gap: var(--gut); margin-top: 2px; }
+.risk-list li { break-inside: avoid; font: 400 var(--tab)/1.3 var(--text); padding: 2px 0 3px; }
+.closing { margin: auto calc(-1 * var(--m)) calc(-1 * var(--m)); padding: 10px var(--m) 5mm; background: var(--forest); color: var(--ivory);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 6px; align-items: start; }
+.stop { grid-column: 1 / 4; grid-row: 1 / span 2; border-top: 3px solid var(--coral); padding-top: 7px; font: 400 var(--b)/1.36 var(--text); color: var(--ivory); }
+.stop-k { display: block; font: 700 21.33px/1.1 var(--display); font-stretch: 87.5%; color: var(--lime); margin-bottom: 3px; }
+.close-line { grid-column: 4 / -1; grid-row: 1; border-top: 3px solid var(--lime); padding-top: 7px; font: 700 var(--b)/1.22 var(--display); font-stretch: 87.5%; color: var(--ivory); }
+.close-line span { display: block; margin-top: 5px; font: 900 26.67px/1 var(--display); font-stretch: 62.5%; color: var(--lime); white-space: nowrap; }
+/* v4.4: copyright line in the closing band, in the free space under the campaign line (its own grid row beside "We stop if",
+   so it moves down rather than overlapping when text spacing grows); ?print&qa checks it does not collide. */
+.close-copy { grid-column: 4 / -1; grid-row: 2; align-self: end; font: 400 var(--tab)/1.3 var(--text); color: var(--sage); }
+.close-logo { grid-column: 6 / -1; grid-row: 3; width: 104px; height: auto; justify-self: end; align-self: end; margin: -8px -4px -6px 0; }
+.notes--close { grid-column: 1 / 6; grid-row: 3; align-self: end; margin-top: 0; border-top-color: rgba(223, 232, 222, .4); color: var(--sage); }
+.notes--close .notes-k, .notes--close a { color: var(--ivory); }
+
+/* ===================== v4.5 highlight system (sharpened tables and diagrams) ===================== */
+/* One system across the book:
+ *  - every chart and table carries a number chip ("Figure n" / "Table n", forest with ivory text; ivory on dark bands);
+ *  - table headers are a forest band with ivory text (or a forest rule), figures are tabular and right-aligned,
+ *    rows scan by zebra or hairlines, totals are bold over a double rule;
+ *  - each numbered chart or table has exactly ONE lime highlight (class "hl"): the decisive row, cell or point;
+ *  - a decisive number already in the text can be set as a lime marker (class "mark", or the p6 hero callout).
+ * Flat fills only: no shadows, no gradients, no rounded corners. tools/cdp_qa.js checks the one-highlight rule and the
+ * numbering order. */
+.fig-no { display: inline-block; margin-right: 6px; padding: 1px 4px 0; background: var(--forest); color: var(--ivory); font: 700 var(--tab)/1.15 var(--text); letter-spacing: .01em; vertical-align: baseline; white-space: nowrap; }
+.rights-band .fig-no { background: var(--ivory); color: var(--forest); }
+.fig-head { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0; }
+.fig-head > .fig-k { margin-bottom: 0; }
+.dash .fig-head { margin-bottom: 1px; }
+.road .fig-head { margin-bottom: 3px; }
+.tiers > .fig-no { vertical-align: baseline; }
+.mix > .fig-k .fig-no { margin-right: -6px; }
+.mark { background: var(--lime); color: var(--forest); padding: 0 .18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.decision .mark { font-weight: 700; }
+
+/* p2 Figure 1: the 479 point is the chart's one highlight (lime point, leader and a lime marker under the numeral);
+   key strokes heavier, secondary gridlines lighter. Geometry unchanged. */
+.pirls .grid line { stroke: rgba(24, 63, 50, .2); }
+.pirls .trend { stroke-width: 3.5; }
+.pirls .hl-band { fill: var(--lime); }
+.pirls .hl-lead { stroke: var(--forest); stroke-width: 1.5; stroke-dasharray: 2 3; }
+/* p2 Figure 2: Form III, the lowest mean, is the highlight (lime value chip); track lighter, bars unchanged. */
+.hbars tr.hl .hv { background: var(--lime); padding: 0 4px; margin-right: -4px; }
+.hbars tr.hl th { font-weight: 700; }
+
+/* p3 Figure 3: the 1991 Convention on the Rights of the Child (the treaty the table builds on) is the highlight. */
+.treaties::after { opacity: .3; }
+.treaties::before { border-top-width: 2.5px; }
+.treaties li.hl::before { background: var(--lime); border-color: var(--forest); }
+.treaties li.hl .yr { background: var(--lime); padding: 0 3px; margin: 0 2px 0 -3px; }
+/* p3 Table 1: bold ivory header over a 2 px ivory rule on the forest band; zebra rows; CRC 28–29 (Article 28,
+   named in the lead) is the one lime row. */
+.matrix thead th { color: var(--ivory); border-bottom: 2px solid var(--ivory); }
+.matrix tbody tr:nth-child(even) th, .matrix tbody tr:nth-child(even) td { background: rgba(244, 238, 226, .07); }
+.matrix caption .fig-k { display: inline; }
+.matrix th:first-child { padding-left: 4px; }
+.matrix tbody tr.hl th, .matrix tbody tr.hl td { background: var(--lime); color: var(--forest); }
+.rights-band .matrix tr.hl a.src { background: var(--forest); color: var(--lime) !important; }
+.rights-band .matrix tr.hl :focus-visible { outline-color: var(--blue); }
+/* p3 Table 2: each goal column starts on a heavier forest rule; target 4.1 (learning outcomes) is the highlight. */
+.sdg-list li { border-top-width: 3px; }
+.sdg .gn.hl { width: fit-content; background: var(--lime); padding: 0 4px; }
+
+/* p4 Figure 4: the lime child panel is the highlight (unchanged). Figure 6: the universal tier carries a lime edge. */
+.tbar.hl { border-left: 6px solid var(--lime); }
+/* p4 Figure 5: compact Bloom OS row under the dashed digital frame (summarised from the landing page #bloom-os). */
+.osx { margin-top: 26px; }
+/* Room for Figure 5 comes from p4's spacing only (no text cut): model 24 -> 14 px above, levels 34 -> 16 px, tier rows
+   10 -> 6 px apart, Board note 30 -> 16 px. */
+.model { margin-top: 14px; }
+.model > .fig-k { margin-bottom: 12px; }
+.p4-low { margin-top: 16px; }
+.tier { margin-top: 6px; }
+.page[data-page="4"] .board-note { margin-top: 16px; }
+.osx-k { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0; margin-bottom: 5px; }
+.osx-status { margin-left: auto; font-weight: 400; color: var(--forest); }
+/* One row: the three engines on a forest "Bloom Core" cell; Bloom Read (reading first) is the figure's lime highlight. */
+.osx-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; column-gap: 3px; }
+.osx-row li { padding: 3px 8px 3px; background: var(--sage); border-top: 3px solid var(--forest); font: 400 var(--tab)/1.3 var(--text); color: var(--forest); }
+.osx-row li.hl { background: var(--lime); }
+.osx-row b { font-weight: 700; color: var(--forest); }
+.osx-row .osx-core { background: var(--forest); color: var(--ivory); }
+.osx-row .osx-core b { color: var(--ivory); }
+.osx-cycle { margin-top: 4px !important; display: flex; flex-wrap: wrap; align-items: baseline; font: 400 var(--tab)/1.35 var(--text); color: var(--ink); }
+.osx-cycle b { color: var(--forest); margin-right: 7px; }
+.osx-cycle > span:not(.vh) + span::before { content: "→" / ""; margin: 0 5px; color: var(--forest); font-weight: 700; }
+/* the loop back to stage 01 is drawn as "→ 01"; the words "Then back to stage 01." are in the text for assistive technology */
+.osx-cycle .osx-back { color: var(--forest); font-weight: 700; }
+
+/* p5 Figure 7: the Roots baseline is the highlight (lime node and a lime "baseline" marker). Table 3: forest header
+   band; the completed-baseline target is the one lime cell. The readiness-gate threshold is a lime callout. */
+.ph.hl .mile { display: table; background: var(--lime); padding: 0 4px; margin-left: -4px; }
+.ph.hl .ph1::before { background: var(--lime); }
+.kpis .kpi-head { background: var(--forest); color: var(--ivory); padding: 3px 6px 2px; border-bottom: 0; }
+.kpis .kpi-head .kv-h { padding-right: 0; }
+.kpis li:not(.kpi-head) { padding-left: 6px; padding-right: 6px; }
+.kpis .kv { font-variant-numeric: tabular-nums; }
+.kpis .kv.hl { justify-self: end; background: var(--lime); padding: 2px 4px; margin-right: -4px; }
+.gate-out { display: table; margin-top: 8px !important; padding: 3px 6px 2px; background: var(--lime); color: var(--forest); }
+.gate { padding-bottom: 12px; }
+
+/* p6: the TT$632,500 hero is a lime-marker callout. Figure 8: the anchor sponsor segment is the lime highlight (baked).
+   Table 4: visible forest header band, amounts right-aligned in their own column before the bars, zebra rows, the
+   largest line (programme staffing) is the lime row, and the total is bold over a double rule. */
+.fig-n--hero .n { display: inline-block; position: relative; z-index: 0; }
+.fig-n--hero .n::before { content: ""; position: absolute; left: -4px; right: -6px; bottom: -3px; height: 34%; background: var(--lime); z-index: -1; }
+.bars thead th { background: var(--forest); color: var(--ivory); font-weight: 700; padding: 2px 6px 1px; text-align: left; }
+.bars thead th.amt-h { padding-left: 0; padding-right: 0; }
+.bars thead th.amt-h span { display: inline-block; width: 86px; margin-left: -20px; text-align: right; white-space: nowrap; }
+.bars thead th.pct { text-align: right; padding-right: 4px; color: var(--ivory); }
+.bars th { padding-left: 6px; width: 226px; }
+.bars .amt { display: inline-block; width: 66px; margin-right: 8px; text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.bars .bar-track { display: inline-block; width: calc(100% - 84px); vertical-align: middle; line-height: 0; }
+.bars .bar { margin-right: 0; }
+.bars .pct { padding-right: 4px; }
+.bars tbody tr:nth-child(even) > * { background: rgba(24, 63, 50, .055); }
+.bars tbody tr.hl > * { background: var(--lime); color: var(--forest); }
+.bars tbody tr.hl .sub { color: var(--forest); }
+.bars .total th, .bars .total td { border-top: 3px double var(--forest); background: transparent !important; }
+/* v4.5.1: the budget table's one highlight is the Total figure (lime marker), not any cost line. */
+.bars .total.hl .amt, .bars .total.hl .pct { background: var(--lime); color: var(--forest); box-shadow: none; }
+
+/* p7 Table 5: the 61–90 day band (investment case, report to the Board) is the lime highlight. Figure 9: 2028, the
+   independent evaluation that decides expansion, is the highlight. */
+.road { margin-top: 8px; }
+.horizon { margin-top: 8px; }
+.road-cols li.hl .days { background: var(--lime); color: var(--forest); }
+.hz li.hl::before { background: var(--lime); border-color: var(--forest); }
+.hz li.hl .y { background: var(--lime); padding: 0 2px; margin: 0 1px 0 -2px; }
+
+/* ===================== Narrow screens: reflowed reading mode ===================== */
+/* The same rules apply without JavaScript below 760 px (html.no-js), so nothing is clipped (audit S2). */
+@media screen {
+  html.is-narrow .rbar { position: static; border-bottom: 1px solid rgba(244, 238, 226, .28); }
+  html.is-narrow .rbar-top { flex-wrap: wrap; gap: 4px 10px; padding: 6px 14px 4px; }
+  html.is-narrow .rbar-home { display: none; }
+  html.is-narrow .rbar-title { padding-left: 0; border-left: 0; min-width: 0; }
+  html.is-narrow .rbar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html.is-narrow .draft-flag { display: block; margin: 0; font-size: 12.5px; line-height: 1.3; white-space: normal; }
+  html.is-narrow .draft-flag .nw { white-space: normal; }
+  /* v4.2 (review O-e): two rows on phones. Row 1: Contents · ← n/7 →. Row 2: the draft line beside Download PDF.
+     Sources moves into the Contents panel ("Source register", with the PDF and campaign links) and stays in the
+     page footer. Visual order follows the DOM's focus order (the draft line has no controls). */
+  html.is-narrow .rbar-nav { order: 1; width: 100%; margin: 0; flex-wrap: nowrap; gap: 8px; }
+  html.is-narrow .rbar-title { order: 2; flex: 1 1 0; }
+  html.is-narrow .rbar-links { order: 3; display: flex; flex: none; gap: 6px; }
+  html.is-narrow .rbar-links a { min-height: 44px; font-size: 14px; }
+  html.is-narrow .rbar-links a:not(.rbar-pdf) { display: none; }
+  html.is-narrow .views, html.is-narrow .jump, html.is-narrow #fullBtn, html.is-narrow #fitBtn { display: none; }
+  html.is-narrow .pager { margin: 0 0 0 auto; padding: 0; border: 0; }
+  html.is-narrow .indicator { min-width: 92px; font-size: 14px; }
+  html.is-narrow .rb { min-height: 44px; }
+  html.is-narrow .contents ol { grid-template-columns: 1fr; gap: 0; padding: 4px 14px 10px; }
+  html.is-narrow .contents a { display: grid; grid-template-columns: 40px 26px 1fr; align-items: center; gap: 6px; padding: 8px 4px; border-width: 0 0 1px; border-color: var(--rule); font-size: 15px; }
+  html.is-narrow .contents a[aria-current="page"] { border-color: var(--rule); background: var(--white); }
+  html.is-narrow .contents img { margin: 0; width: 40px; }
+  html.is-narrow .contents-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 4px 14px 14px; }
+  html.is-narrow .contents-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--forest); color: var(--forest); font: 600 15px/1.2 var(--text); text-decoration: none; }
+  html.is-narrow { scroll-padding-top: 0; }
+}
+/* Page reflow below 760 px, with or without JavaScript: is-narrow (reader.js) is set exactly when the window is
+   under 760 px, so one media query serves both, and the no-JS reader never clips the page edge (audit S2). */
+@media screen and (max-width: 759px) {
+  html.no-js .rbar-top { flex-wrap: wrap; row-gap: 8px; }
+  html.no-js .rbar-title { flex-basis: calc(100% - 110px); }
+  .rbar h1, .draft-flag { white-space: normal; }
+  html.no-js .rbar-links { flex-wrap: wrap; }
+  .book { display: block !important; padding: 0 !important; }
+  .frame, .js .frame { width: auto !important; height: auto !important; }
+  .frame[hidden] { display: block; }
+  .frame > .page, .js .frame > .page { position: static; transform: none; }
+  .page { width: auto; height: auto; min-height: 0; overflow: visible; padding: 22px 18px 26px; outline: none; font-size: 16px; line-height: 1.55; border-bottom: 1px solid var(--rule); scroll-margin-top: 0; }
+  .page p, .page li, .page td, .page th, .fine, .td, .kl, .lead, .gap-b, .cover-sub, .board-note--cover p, .pdesc, .pmotto, .innov-list li, .ph p:last-child, .coi-note, .decision li, .stop, .close-line, .path-list li, .outcomes-line, .checks li, .road-cols li, .hz li, .risk-list li, .ml, .bars, .matrix, .sdg-list li, .treaties li, .charter-intro, .charter-foot, .ev, .fig-cap, .caveat, .scale, .dash-cap, .pull footer, .fig-n .l, .fig-n--hero .l, .money-2 .l { font-size: 16px; line-height: 1.5; }
+  .fig-k, .bn-label, .notes, .notes p, .runhead, .mile, .st-all, .hz-note, .arc-note, .lai-note, .tiers-note, .dig-l, .band-text--digital .pl, .charter-k, .cv-kicker, .cv-top, .gap-s, .kpi-head, .innov-list .pl { font-size: 14.5px !important; line-height: 1.4; }
+  a.src { font-size: 12.5px; padding: .25em .4em .2em; }
+  .g, .opener, .standfirst, .board-note, .notes, .p2-low, .p3-grid, .model, .p4-low, .p5-lower, .money, .p6-mid, .p6-low, .p7-low, .closing, .cv-foot, .cv-pledge, .lai, .band, .arc { display: block; }
+  .page h2 { font-size: 40px !important; line-height: 1; margin-bottom: 14px; max-width: none !important; }
+  .dek { font-size: 19px; margin-bottom: 10px; }
+  .lead { font-size: 18px !important; }
+  .runhead { position: static; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 18px; }
+  .runhead .rh-doc { display: none; }
+  .board-note, .p2-low > * + *, .p4-low > * + *, .p6-low > * + *, .p7-low > * + *, .p6-mid > * + *, .p5-right, .cv-foot > * + * { margin-top: 22px; }
+  .board-note p + p { margin-top: 4px; }
+  .notes { margin-top: 24px; }
+  .notes-t { margin-top: 4px; }
+  /* cover */
+  .page--cover { padding: 22px 18px; }
+  .cv-top { display: block; margin-top: 0; }
+  .cv-status { display: block; margin-top: 6px; }
+  .cv-status li + li { border-left: 0; margin-left: 0; padding-left: 0; }
+  .cv-mast { height: auto; margin-top: 26px; container-type: inline-size; }
+  .cv-logo { width: 100cqw; margin: -4.93cqw 0 0 -5.35cqw; }
+  .cv-rule { left: 86.23cqw; right: -18px; top: 1.8cqw; }
+  .cv-desc { position: static; margin-top: 10px; font-size: 16px; }
+  .cv-tagline { font-size: 26px; margin-top: 18px; }
+  .cv-mid { margin-top: 36px; }
+  .page h2.cv-title { font-size: 52px !important; }
+  .cv-pledge li { font-size: 22px; }
+  .cv-pledge li + li { margin-top: 10px; }
+  .cv-foot { margin-top: 28px; }
+  /* p2 */
+  .pirls-plot { display: block; }
+  .gap-panel { position: static; height: auto; margin: 12px 0 0; }
+  /* v4.1 (C2): the chart is drawn about half size on a phone, so its labels are set twice as large in viewBox units
+     (rendered 12.6-13.7 px at 390 px, never the 5-6 px of v4). */
+  .pirls .axis text, .pirls .ref-t { font-size: 24px; }
+  .pirls .val { font-size: 26px; }
+  .pirls .ylab { transform: translateY(-9px); }
+  .lai { margin-top: 0; padding-top: 0; border-top: 0; }
+  .lai::after { display: none; }
+  .lai-wrap { margin-top: 26px; }
+  .lai-note { position: static; padding: 0; background: none; margin-bottom: 6px !important; }
+  .lai-col { border-top: 2px solid var(--forest); padding-top: 10px; }
+  .lai-col + .lai-col { margin-top: 20px; }
+  .pull p { font-size: 26px; }
+  /* p3 */
+  .rights-band { display: block; margin: 26px -18px 0; padding: 22px 18px; }
+  .rights-band .charter, .rights-band .board-note--inv { margin-top: 22px; }
+  .charter ol { grid-template-columns: 1fr 1fr; }
+  .page[data-page="3"] .runhead .num, .page[data-page="3"] .runhead .num span { color: var(--forest); }
+  .treaties { display: block; height: auto; }
+  .treaties::before, .treaties li::before { display: none; }
+  .treaties li, .treaties li:nth-child(n) { position: static; width: auto; margin: 0; transform: none; text-align: left; padding: 8px 0 8px 14px; border-left: 3px solid var(--forest); }
+  .treaties li + li { margin-top: 8px; }
+  .matrix { display: table; }
+  .matrix { table-layout: auto; }
+  .matrix thead th:first-child, .matrix thead th:nth-child(2) { width: auto; }
+  .matrix tbody th { width: auto; white-space: normal; }
+  .matrix .nw { white-space: normal; }
+  .matrix td:nth-child(2) { width: auto; }
+  .matrix, .matrix td, .matrix th { font-size: 14.5px; hyphens: auto; overflow-wrap: break-word; }
+  .sdg-list { display: block; }
+  .ml--tup, .close-line span { white-space: normal; }
+  .treaties::after { display: none; }
+  .page > .notes:not(.notes--cover),
+  html:not(.print-preview) .page > .notes:not(.notes--cover) { position: static; margin: 28px 0 0; left: auto; right: auto; bottom: auto; }
+  .p6-body, .p6-main, .side-notes, .p6-low { display: block; }
+  .side-notes, .board-note--side { margin-top: 22px; }
+  .decision ol, .risk-list { columns: auto; }
+  .money .standfirst, .money-main, .money-2, .road-cols, .hz, .path-list { display: block; }
+  .money .dek { margin-bottom: 8px; }
+  .money-2 { margin-top: 18px; }
+  .road-cols li + li, .hz li + li { margin-top: 14px; }
+  .road-cols .days { margin-right: 0; }
+  .hz { border-top: 0; padding-top: 0; }
+  .hz li::before { display: none; }
+  #docTitle, #docTitle span { white-space: normal; }
+  .sdg-list li + li { margin-top: 14px; }
+  .sdg .gn { font-size: 30px; }
+  /* p4 */
+  .model-art { padding-bottom: 6px; }
+  .nest--child, .nest--school > .band-text, .nest--community > .band-text, .band-text--digital { min-height: 0; }
+  .model-art > .band-text--digital { min-height: 0; padding: 14px 4px 14px 22px; }
+  .dg-t { font-size: 16px; line-height: 1.5; }
+  .nest--child { padding-right: 60px; }
+  .innov { margin-top: 22px; }
+  .innov-list { display: block; }
+  .innov-list li { display: grid; grid-template-columns: 34px 1fr; padding: 8px 0; border-top: 1px solid var(--rule); }
+  .mk-n { position: static; }
+  .mk-n::after { display: none; }
+  .tier { display: block; margin-top: 10px; }
+  .tbar { width: var(--w); min-width: 140px; }
+  .tier .td { display: block; margin-top: 4px; }
+  /* p5 */
+  .pilot { margin: 22px -18px 0; padding: 20px 18px; }
+  .band { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .arc li { padding: 0 0 14px 18px; border-left: 6px solid var(--forest); }
+  .arc li + li { margin-top: 4px; }
+  .ph1::before, .ph1::after, .ph--3::after { display: none; }
+  .mile--none { display: none; }
+  /* the phase markers sit above the phase name on every phase (creative O7) and may wrap */
+  .mile, .ph--3 .mile { position: static; height: auto; white-space: normal; }
+  .ph--3 .ph1 { margin-top: 4px !important; }
+  .page .ph1 { font-size: 30px; line-height: 1; padding-bottom: 4px; }
+  .ph2 { margin-top: 2px !important; }
+  .kpis li { grid-template-columns: 1fr 56px; row-gap: 6px; }
+  .kpis .kb { grid-column: 1 / -1; grid-row: 2; }
+  .kpis .kpi-head .kb-h { display: none; }
+  /* p6 */
+  .fig-n--hero .n { font-size: min(72px, 15.5vw); }
+  .money-2 { margin-top: 18px; }
+  .money-2 .fig-n { grid-template-columns: 110px 1fr; }
+  /* v4.1 (S10): each cost line is a full-width label over its bar, amount and share (no four-line label column) */
+  .bars, .bars tbody { display: block; }
+  .bars tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--rule); }
+  .bars tbody th { grid-column: 1 / -1; width: auto; white-space: normal; padding: 0 0 3px; }
+  .bars .bar-cell { white-space: nowrap; }
+  .bars .pct { width: auto; }
+  .bars tbody tr.total { border-top: 1.5px solid var(--forest); }
+  .bars .total th, .bars .total td { border-top: 0; padding-top: 0; }
+  .mix-labels { height: auto; margin-top: 10px; }
+  .ml, .ml--r { position: static; max-width: none; text-align: left; padding: 4px 0; }
+  .ml b { display: inline; margin-right: 6px; }
+  .ml .sw { display: inline-block; }
+  .mlead { display: none; }
+  .mix > .fig-k { display: block; }
+  .mix-no { display: block; margin: 8px 0 0; }
+  .paths-head { display: block; }
+  .path-list li { grid-template-columns: 30px 1fr; }
+  /* p7 */
+  .decision { margin: 22px -18px 0; padding: 20px 18px; }
+  /* v4.1 (C3): heading and intro on their own lines, heading balanced */
+  .decision h3, #dec-t { display: block; margin-right: 0; text-wrap: balance; }
+  .dec-intro { display: block; margin-top: 8px; }
+  .decision ol { display: block; }
+  .decision li { padding-left: 30px; }
+  .road-cols li { padding: 0 0 12px; }
+  .road-cols .days { margin-right: 0; }
+  .hz { display: block; border-top: 0; border-left: 2px dotted var(--forest); padding: 0 0 0 18px; }
+  .hz li { padding-bottom: 10px; }
+  .hz li::before { left: -25px; top: 3px; }
+  .risk-list { columns: 1; }
+  .closing { margin: 26px -18px -26px; padding: 22px 18px 24px; }
+  .closing > * + * { margin-top: 18px; }
+  .closing > .close-copy { margin-top: 12px; }
+  .close-logo { display: block; width: 180px; margin: 14px 0 0 -10px; }
+  /* v4.5 highlight system on phones */
+  .fig-no { font-size: 13px; }
+  .bars thead { display: block; }
+  .bars thead tr { display: flex; flex-wrap: wrap; background: var(--forest); }
+  .bars thead th { width: auto; padding: 4px 6px; font-size: 14.5px; }
+  .bars thead th:first-child { flex: 1 1 auto; }
+  .bars thead th.amt-h span { width: auto; margin: 0; }
+  .bars .amt { width: auto; min-width: 64px; }
+  .bars .bar-track { width: calc(100% - 76px); }
+  .bars tbody tr:nth-child(even) > * { background: transparent; }
+  .bars tbody tr.hl { background: var(--lime); padding-left: 6px; padding-right: 6px; }
+  .bars tbody tr.hl > * { background: transparent; }
+  .bars .total th, .bars .total td { border-top: 0; }
+  .bars tbody tr.total { border-top: 3px double var(--forest); }
+  .osx { margin-top: 26px; }
+  .osx-k { display: block; }
+  .osx-status { display: block; margin: 4px 0 0; }
+  .osx-row { grid-template-columns: 1fr 1fr; gap: 3px; }
+  .osx-row li, .osx-cycle { font-size: 16px; line-height: 1.45; }
+  .osx-cycle { margin-top: 8px !important; }
+  .tbar.hl { border-left-width: 6px; }
+}
+
+/* At 320-359 px the chart is drawn even smaller, so its labels grow again (rendered >= 12 px at 320). */
+@media screen and (max-width: 359px) { .pirls .axis text, .pirls .ref-t { font-size: 29px; } .pirls .val { font-size: 31px; } }
+
+/* ===================== Print: exactly seven A4 pages ===================== */
+html.print-preview body { background: #888; }
+html.print-preview .rbar, html.print-preview .rfoot { display: none; }
+html.print-preview .book { display: block; padding: 0; }
+html.print-preview .frame, html.print-preview .frame[hidden] { display: block; width: 210mm; height: 297mm; margin: 0 0 10px; }
+html.print-preview .frame > .page { position: static; transform: none; box-shadow: none; }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { background: none; }
+  .rbar, .rfoot, .skip, .noscript, #status { display: none !important; }
+  .book { display: block !important; padding: 0 !important; }
+  .frame, .js .frame, .frame[hidden] { display: block !important; width: 210mm !important; height: 297mm !important; animation: none !important; transform: none !important; break-after: page; page-break-after: always; overflow: hidden; }
+  .frame:last-child { break-after: auto; page-break-after: auto; }
+  .frame > .page, .js .frame > .page { position: static !important; transform: none !important; box-shadow: none !important; height: 297mm !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a.src { text-decoration: none; }
+}
+
+/* ===================== Reader layout extras ===================== */
+.views #viewSpread:disabled { display: none; }
+@media screen and (max-width: 1100px) { #fullBtn { display: none !important; } .indicator { min-width: 92px; } .views-note { max-width: 8.5em; margin-left: 8px; } }
+/* No layout shift on load: the toolbar is in the markup from the start (hidden only without JS), and the
+   page box is reserved at its final scale (--s0 from the inline head script) before reader.js runs. */
+html.no-js .rbar-nav { display: none; }
+@media screen and (min-width: 760px) {
+  html.js:not(.is-narrow):not(.print-preview) .frame { width: calc(793.7px * var(--s0, 1)); height: calc(1122.5px * var(--s0, 1)); }
+  html.js:not(.reader-ready):not(.is-narrow):not(.print-preview) .frame:not(:first-of-type) { display: none; }
+}
+@media screen and (max-width: 1319px) { html.js:not(.reader-ready) #viewSpread { display: none; } html.js:not(.reader-ready):not(.is-narrow) .views-note[hidden] { display: block; } }
+/* No JS on a wide screen: pages at true size, stacked and centred (horizontal scroll is never needed above 842 px). */
+@media screen and (min-width: 760px) and (max-width: 841px) { html.no-js .book { justify-content: flex-start; overflow-x: auto; } }
+
+/* ===================== Forced colours (Windows High Contrast), audit O8 ===================== */
+@media (forced-colors: active) {
+  .rb[aria-pressed="true"], .rb[aria-expanded="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .rbar-home, .page--cover, .closing, .rights-band, .charter, .decision, .gate, .pilot { forced-color-adjust: none; }
+  .rbar-home { background: #183F32; }
+  .kb, .tbar, .hbars .hb, .bars .bar, .mix-bar { forced-color-adjust: none; }
+  a.src { forced-color-adjust: auto; border: 1px solid LinkText; }
+}

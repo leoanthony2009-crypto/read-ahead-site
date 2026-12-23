@@ -1,0 +1,31 @@
+# Netlify headers for READ AHEAD. (drag-and-drop deploy: drop this whole folder into Netlify).
+# v4.4 security: a strict Content-Security-Policy (same-origin files only; no inline scripts, no style attributes,
+# no third-party anything), HSTS, no framing, no sniffing, a quiet referrer, browser features switched off.
+# Keep vercel.json in step with this file; landing_docs/tools/csp_check.js compares the two and tests the policy.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), gamepad=(), geolocation=(), gyroscope=(), hid=(), identity-credentials-get=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), otp-credentials=(), payment=(), picture-in-picture=(), publickey-credentials-create=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), storage-access=(), usb=(), window-management=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# The Board prospectus is a discussion draft: open to anyone with the link, but kept out of search results.
+# Delete these four lines if you want search engines to list it.
+/reader
+  X-Robots-Tag: noindex, nofollow, noarchive
+/reader/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+# Static assets: one week. File names are not content-hashed, so "immutable" would be unsafe;
+# pages request css/js with a ?v= version string: bump it whenever those files change.
+/assets/*
+  Cache-Control: public, max-age=604800
+/css/*
+  Cache-Control: public, max-age=604800
+/js/*
+  Cache-Control: public, max-age=604800
+/reader/assets/*
+  Cache-Control: public, max-age=604800

@@ -1,0 +1,37 @@
+/* READ AHEAD. shared design tokens — source of truth: brand/palette.css (supplied pack). */
+@font-face {
+  font-family: "Noto Sans Display";
+  src: url("../assets/fonts/noto-sans-display-latin-wdth-normal.woff2") format("woff2-variations"),
+       url("../assets/fonts/noto-sans-display-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face { font-family: "Noto Sans"; src: url("../assets/fonts/noto-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: url("../assets/fonts/noto-sans-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: url("../assets/fonts/noto-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: url("../assets/fonts/noto-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  /* Palette (supplied) */
+  --ra-forest: #183F32;
+  --ra-lime: #D9F653;
+  --ra-ivory: #F4EEE2;
+  --ra-blue: #283BD1;
+  --ra-coral: #EF5843;
+  --ra-ink: #191919;
+  --ra-sage: #DFE8DE; /* client-approved sage (v4 ruling 1) */
+  --ra-white: #FFFFFF;
+  --ra-muted: #52635B; /* secondary text on ivory/white, 5.52:1 on ivory */
+
+  /* Type */
+  --ra-display: "Noto Sans Display", "Arial Narrow", sans-serif;
+  --ra-body: "Noto Sans", Arial, sans-serif;
+  --ra-display-stretch: 62.5%;   /* condensed */
+  --ra-display-weight: 900;      /* black */
+
+  /* Spacing rhythm (8px) */
+  --ra-s1: 8px; --ra-s2: 16px; --ra-s3: 24px; --ra-s4: 32px; --ra-s6: 48px; --ra-s8: 64px; --ra-s12: 96px; --ra-s16: 128px;
+  --ra-max: 1280px;
+}

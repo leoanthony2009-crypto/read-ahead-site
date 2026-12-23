@@ -1,0 +1,37 @@
+/* Source register page: extends site.css */
+.sources .masthead__bar { min-height: 72px; }
+.sources .masthead { --focus: var(--lime); }
+.reg-top { background: var(--ivory-deep); color: var(--forest); padding: var(--s6) 0 var(--s6); }
+.reg-top .h2 { font-stretch: 75%; font-weight: 800; font-size: clamp(2.5rem, 6vw, 5rem); }
+.reg-top .lede { max-width: 46em; }
+.tag { display: inline-block; font-weight: 700; font-size: .8125rem; line-height: 1; color: var(--white); background: var(--forest); padding: 3px 6px; }
+.reg-nav { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
+.reg-nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 18px; border: 2px solid var(--forest); font-weight: 700; text-decoration: none; }
+.reg-nav a:hover { background: var(--forest); color: var(--white); }
+.sources .reg-body { padding-block: var(--s6) var(--s8); }
+.sources .reg-body h2 { font-family: var(--display); font-stretch: 87.5%; font-weight: 700; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; color: var(--forest); margin: var(--s6) 0 var(--s2); }
+.sources .reg-body h2 .n { font: 600 1rem var(--body); color: var(--muted); margin-left: .5em; }
+.sources .note { max-width: 62em; font-size: .9375rem; margin-bottom: var(--s2); }
+.tw { overflow-x: auto; position: relative; border-top: 6px solid var(--forest); }
+.tw:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.sources table { border-collapse: collapse; width: 100%; font-size: .875rem; background: var(--white); }
+.sources th, .sources td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid #D5D9D2; }
+.sources thead th { background: var(--forest); color: var(--white); font-weight: 700; font-size: .8125rem; }
+.sources tbody th { font-family: var(--display); font-stretch: 87.5%; font-weight: 700; font-size: 1.125rem; color: var(--forest); white-space: nowrap; }
+.sources tbody tr:target { background: #F6FBDA; }
+.sources tbody tr:target > th { border-left: 6px solid var(--lime); }
+.sources td.url { min-width: 15em; max-width: 260px; word-break: break-all; font-size: .8125rem; }
+.sources td.url .ext { display: inline; padding: 0; font-weight: 400; }
+.sources td.url a { color: var(--blue); }
+.meta { color: var(--muted); font-size: .8125rem; margin-top: 4px; }
+.sources td:last-child .meta { white-space: nowrap; }
+.reg-body section:focus { outline: none; }
+.cat { font-weight: 700; font-size: .75rem; color: var(--forest); }
+.st { display: inline-block; font-weight: 700; font-size: .75rem; line-height: 1.2; padding: 3px 7px; }
+.st-ok { background: var(--sage); color: var(--forest); }
+.st-part { background: var(--lime); color: var(--forest); }
+.st-warn { background: #FBE1DC; color: var(--ink); border-left: 3px solid var(--coral); }
+.sources .footer > .wrap { padding-top: var(--s6); }
+.sources .footer p { max-width: 68ch; color: var(--ivory-soft); }
+.sources .footer p + p { margin-top: var(--s2); }
+@media (max-width: 720px) { .sources table { min-width: 680px; } }
