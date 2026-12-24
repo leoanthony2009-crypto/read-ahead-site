@@ -18,7 +18,8 @@
   }
   function go(tab) {
     show(tab);
-    if (location.hash !== tab.hash) history.pushState(null, "", tab.hash);
+    /* Previews that show this page inside another page do not allow its address to change; the tabs work without it. */
+    try { if (location.hash !== tab.hash) history.pushState(null, "", tab.hash); } catch (e) { /* keep the address as it is */ }
     window.scrollTo(0, 0);
   }
 

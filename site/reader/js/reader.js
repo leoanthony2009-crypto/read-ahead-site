@@ -5,7 +5,7 @@
  * - "Fit page" (single page and spreads): scale = min(width fit, height fit), so the whole A4 page (or both pages of a
  *   spread) is visible in the window, but never so small that 11 pt body text renders below 11 CSS px (scale 0.75);
  *   where the window is too short for that, the page fits the width instead and the live region says so (v4.1, S5;
- *   spreads v4.2, O-d: at 1440×900 a spread fits at 0.752 instead of the width fit 0.876).
+ *   spreads v4.2: at 1440×900 a spread fits at 0.752 instead of the width fit 0.876).
  * - Each page's frame follows the page's own height (ResizeObserver), so text that grows with user text spacing
  *   or zoom pushes the next page and the footer down instead of being covered (v4.1, WCAG 1.4.12).
  * - Deep links #page-1 … #page-7 (legacy #p1 … #p7 accepted); page turns are pushed to history,

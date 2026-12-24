@@ -78,7 +78,7 @@ xmp = f"""<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <dc:rights>{alt(RIGHTS)}</dc:rights>
 <xmpRights:Marked>True</xmpRights:Marked>
 <pdf:Producer>{xesc(str(info.get("/Producer", "")))}</pdf:Producer>
-<xmp:CreatorTool>{xesc(str(info.get("/Creator", "")))}</xmp:CreatorTool>
+<xmp:CreatorTool>{xesc(AUTHOR)}</xmp:CreatorTool>
 {f"<xmp:CreateDate>{cd}</xmp:CreateDate>" if cd else ""}{f"<xmp:ModifyDate>{md}</xmp:ModifyDate>" if md else ""}
 </rdf:Description></rdf:RDF></x:xmpmeta>
 <?xpacket end="w"?>""".encode("utf-8")

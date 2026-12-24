@@ -12,7 +12,7 @@
   if (/[?&]fit=1/.test(location.search)) fit = true; else if (/[?&]fit=0/.test(location.search)) fit = false;
   if (window.innerWidth < 760 || w / 793.7 < 0.88) h.className += " is-narrow";
   else {
-    /* spreads (v4.2, O-d): width fit of two pages, then the same Fit page rule (min of width and height, floor 0.75) */
+    /* spreads (v4.2): width fit of two pages, then the same Fit page rule (min of width and height, floor 0.75) */
     var sp = v === "spread" && (w - 2) / 1587.4 >= 0.8;
     var s = sp ? Math.min((w - 2) / 1587.4, 1.1) : Math.min(w / 793.7, 1.3);
     if (fit && v !== "linear") { var f = (window.innerHeight - (window.innerWidth >= 1380 ? 44 : 88) - 12) / 1122.5; if (f >= s || f >= 0.7498) s = Math.min(s, f); }

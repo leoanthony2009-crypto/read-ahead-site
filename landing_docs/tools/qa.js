@@ -423,7 +423,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     const pagesMeta = ["index.html", "sources.html", "404.html"].filter(f => !/<meta name="description" content="[^"]{20,}">/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
     record("sources.html skip target #evidence is focusable (tabindex=-1); every landing-side page has a meta description", /<a class="skip" href="#evidence">/.test(regHtml) && /<section id="evidence" tabindex="-1"/.test(regHtml) && pagesMeta.length === 0, pagesMeta);
     const verStr = ["index.html", "sources.html", "404.html"].map(f => [...fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/(?:css|js)\/[a-z.-]+\.(?:css|js)(\?v=[\d.]+)?/g)].map(m => m[0])).flat();
-    record("css/js cache-bust strings are ?v=5.3 on every page", verStr.length >= 8 && verStr.every(v => v.endsWith("?v=5.3")), verStr);
+    record("css/js cache-bust strings are ?v=5.4 on every page", verStr.length >= 8 && verStr.every(v => v.endsWith("?v=5.4")), verStr);
 
     /* 13. Colour share vs plan budgets */
     await open(1440, 900); await ev(`document.querySelectorAll(".hero__pic img, .doc img").forEach(i => i.style.visibility = "hidden")`); await shot("landing-1440-flat.png", true); /* measure the design, not the colours inside pictures */

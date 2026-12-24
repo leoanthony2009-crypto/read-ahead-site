@@ -59,7 +59,7 @@ def ev_rows():
     for r in ev:
         yield f"""<tr id="{r['id']}">
 <th scope="row">{r['id']}</th>
-<td>{html.escape(r['claim'])}<div class="meta">{html.escape(r['source_title'])} — {html.escape(r['publisher'])}; published {html.escape(r['publication_date'])}</div></td>
+<td>{html.escape(r['claim'])}<div class="meta">{html.escape(r['source_title'])}. {html.escape(r['publisher'])}; published {html.escape(r['publication_date'])}</div></td>
 <td class="url">{links(r['url'])}</td>
 <td><span class="st {status_class(r['status'])}">{html.escape(r['status'])}</span><div class="meta">Confidence: {html.escape(r['confidence'])}<br>Accessed {html.escape(r['access_date'])}</div></td>
 </tr>"""
@@ -80,7 +80,7 @@ page = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Source register — Bloom Reading Futures 2030 / READ AHEAD. (Board discussion draft)</title>
+<title>Source register: Bloom Reading Futures 2030 / READ AHEAD. (Board discussion draft)</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Source register for the Bloom Reading Futures 2030 Board prospectus (READ AHEAD.), Board discussion draft.">
 <link rel="icon" href="assets/brand/forward-motif.svg" type="image/svg+xml">

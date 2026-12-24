@@ -1,9 +1,9 @@
 /* READ AHEAD. Board prospectus reader, v4 ("strategic prospectus" recomposition).
  * Tokens: css/tokens.css (supplied palette + Noto Sans Display / Noto Sans).
  * Print geometry: A4 portrait (793.7 x 1122.5 CSS px), 16 mm margins, 6-column grid with 4.5 mm (17 px) gutters.
- * Type split (v4 ruling 2): Display Condensed 62.5%/900 only for the wordmark, the statement line and key numerals;
+ * Type split: Display Condensed 62.5%/900 only for the wordmark, the statement line and key numerals;
  * page titles Display 75%/800; heads Display 87.5%/700; text Noto Sans.
- * Print sizes (v4 ruling 5): prose and decisions 11 pt; tables, captions and side notes >= 9.5 pt; per-page Notes strip 9 pt;
+ * Print sizes: prose and decisions 11 pt; tables, captions and side notes >= 9.5 pt; per-page Notes strip 9 pt;
  * source tags 8.5 pt. tools/type_audit.js enforces these floors per role. 1 pt = 1.333 CSS px. */
 
 /* >= and <= are missing from the supplied Noto subsets: a two-glyph patch (DejaVu Sans, free licence) under the same family names. */
@@ -11,7 +11,7 @@
 @font-face { font-family: "Noto Sans"; src: url("../assets/fonts/math-2264-2265-400.woff2") format("woff2"); font-weight: 600; font-style: normal; unicode-range: U+2264-2265; }
 @font-face { font-family: "Noto Sans"; src: url("../assets/fonts/math-2264-2265-700.woff2") format("woff2"); font-weight: 700; font-style: normal; unicode-range: U+2264-2265; }
 @font-face { font-family: "Noto Sans Display"; src: url("../assets/fonts/math-2264-2265-700.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-style: normal; unicode-range: U+2264-2265; }
-/* v4.2 (review O-i): static instances of the same Noto Sans Display (OFL), cut from the variable file with fontTools
+/* v4.2: static instances of the same Noto Sans Display (OFL), cut from the variable file with fontTools
    varLib.instancer for the six weight/width pairs the pages use. Print only (the PDF): Chrome embeds a variable font
    as Type 3, a static one as CID TrueType. Metrics are the variable font's at the same axis values, so the layout is
    identical; the screen keeps the single variable file. Regenerate with tools/font_instances.py. No ≥/≤ face is declared
@@ -191,7 +191,7 @@ a.src:hover { background: var(--lime); }
    Print (and the ?print preview used by the QA tools) keeps the absolute strip. */
 @media screen { html:not(.print-preview) .page > .notes:not(.notes--cover) { position: static; margin: auto 0 calc(5mm - var(--m)); padding-top: 6px; } }
 
-/* ===================== Page 1: the masthead (white, forest type, blue accents, lime from the wordmark; Wendell, 24 Dec 2026) ===================== */
+/* ===================== Page 1: the masthead (white, forest type, blue accents, lime from the wordmark) ===================== */
 .page--cover { background: #FFFFFF; color: var(--forest); }
 .cv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 400 var(--tab)/1.3 var(--text); color: var(--muted); margin-top: -6mm; }
 .cv-org b { color: var(--forest); margin-right: 8px; }
@@ -616,7 +616,7 @@ a.src:hover { background: var(--lime); }
   html.is-narrow .rbar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   html.is-narrow .draft-flag { display: block; margin: 0; font-size: 12.5px; line-height: 1.3; white-space: normal; }
   html.is-narrow .draft-flag .nw { white-space: normal; }
-  /* v4.2 (review O-e): two rows on phones. Row 1: Contents · ← n/7 →. Row 2: the draft line beside Download PDF.
+  /* v4.2: two rows on phones. Row 1: Contents · ← n/7 →. Row 2: the draft line beside Download PDF.
      Sources moves into the Contents panel ("Source register", with the PDF and campaign links) and stays in the
      page footer. Visual order follows the DOM's focus order (the draft line has no controls). */
   html.is-narrow .rbar-nav { order: 1; width: 100%; margin: 0; flex-wrap: nowrap; gap: 8px; }

@@ -455,6 +455,11 @@ html:has(body.rv) { scroll-padding-top: 112px; }
 .fb__note { margin-bottom: var(--s4); padding: var(--s3); background: var(--sage); }
 .fb__note p + p { margin-top: var(--s1); }
 .fb__send { min-height: 56px; }
+.fb__back { margin-top: var(--s5); padding-top: var(--s4); border-top: 2px solid var(--forest); }
+.fb__back h2 + p, .fb__back #fb-out { margin-top: var(--s2); }
+.fb__back .actions { margin-block: var(--s3); }
+.btn--line { background: transparent; color: var(--forest); border-color: var(--forest); }
+.btn--line:hover { background: var(--sage); }
 .fb__trap { position: absolute; left: -9999px; }
 @media (max-width: 639px) { .fb__send, .rv__go .btn { width: 100%; justify-content: center; } }
 @media print { .rv .masthead { position: static; } }

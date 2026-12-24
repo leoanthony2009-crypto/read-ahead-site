@@ -71,8 +71,8 @@ page = f'''<!doctype html>
 <meta name="theme-color" content="#183F32">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="stylesheet" href="css/site.css?v=5.3">
-<link rel="stylesheet" href="css/sources.css?v=5.3">
+<link rel="stylesheet" href="css/site.css?v=5.4">
+<link rel="stylesheet" href="css/sources.css?v=5.4">
 </head>
 <body class="sources">
 <a class="skip" href="#evidence">Skip to register</a>

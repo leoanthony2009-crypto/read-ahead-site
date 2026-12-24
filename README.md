@@ -29,6 +29,6 @@ The accordions are native `<details>` with Bootstrap 5.3.9 accordion classes; Bo
 
 `site/reviewers.html` is the page to share with reviewers (not linked from the home page, not listed by search engines). `python3 -I landing_docs/tools/build_reviewer_page.py OUT.html` makes the one-file version with the three PDFs inside it.
 
-The page has two tabs: the documents and a feedback form. The form is plain HTML handled by Netlify Forms, so form detection must be switched on in Netlify **before** the folder is uploaded; answers then appear under Forms in the Netlify project. The one-file copy links to the online form instead.
+The page has two tabs: the documents and a feedback form. The form is plain HTML handled by Netlify Forms, so form detection must be switched on in Netlify **before** the folder is uploaded; answers then appear under Forms in the Netlify project. The one-file copy holds the same form: it sends to the website in a new tab, and also lets a reviewer copy or save the answers.
 
 Copyright line: the website pages say "© 2026 W. Gopaul" (owner's instruction, 24 December 2026). The Board prospectus, web and PDF, still says "© 2026 The Bloom Foundation".
