@@ -1,0 +1,8 @@
+// Bootstrap 5.3.9 subset for READ AHEAD.: Collapse transitions and the Accordion only.
+// Build: npm i bootstrap@5.3.9 sass && npx sass --style=compressed --no-source-map -I node_modules/bootstrap/scss \
+//        bootstrap-subset.scss ../../site/css/bootstrap-subset.css
+// The icon is drawn in css/site.css, so no data: image is shipped (the Content-Security-Policy would refuse one).
+$enable-shadows: false; $enable-rounded: false; $enable-rfs: false; $enable-dark-mode: false;
+$accordion-button-icon: none; $accordion-button-active-icon: none;
+@import "functions"; @import "variables"; @import "maps"; @import "mixins";
+@import "transitions"; @import "accordion";

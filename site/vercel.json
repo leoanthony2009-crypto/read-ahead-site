@@ -56,6 +56,15 @@
       ]
     },
     {
+      "source": "/pilot/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/(assets|css|js)/(.*)",
       "headers": [
         {

@@ -34,7 +34,17 @@ for (const f of files.filter(f => f.endsWith(".html"))) {
   rec(`${n}: every target="_blank" (${blank.length}) has rel="noopener noreferrer"`, bad.length === 0, bad.slice(0, 2));
   rec(`${n}: no <iframe>, <object>, <embed>, <form> or <base>`, !/<(iframe|object|embed|form|base)[\s>]/i.test(h));
 }
-for (const f of files.filter(f => f.endsWith(".js"))) {
+/* Bootstrap is shipped exactly as published (bootstrap@5.3.9 dist/js/bootstrap.min.js), so it is pinned by its hash instead of
+   being read line by line. Only its Collapse is used, on the phone menu, with no HTML passed to it. */
+const BOOTSTRAP = "aecf7c4f6420b9362bcac4b723f20b617835b9f2dc5b07b1e95a63000e2ceb6c";
+const sha = f => require("crypto").createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+rec("/js/bootstrap.min.js is the unmodified Bootstrap 5.3.9 file, with its licence beside it",
+  sha(path.join(SITE, "js/bootstrap.min.js")) === BOOTSTRAP && /MIT License/.test(fs.readFileSync(path.join(SITE, "LICENSE-bootstrap.txt"), "utf8")));
+for (const f of files.filter(f => f.endsWith(".css"))) {
+  const c = fs.readFileSync(f, "utf8");
+  rec(`${rel(f)}: no data: or off-site url() (the policy would refuse it)`, !/url\(\s*["']?(?:data:|https?:|\/\/)/i.test(c));
+}
+for (const f of files.filter(f => f.endsWith(".js") && rel(f) !== "/js/bootstrap.min.js")) {
   const j = fs.readFileSync(f, "utf8"), n = rel(f);
   rec(`${n}: no eval / new Function / document.write / string timers / insertAdjacentHTML / outerHTML`, !/\beval\s*\(|new\s+Function\s*\(|document\.write|set(?:Timeout|Interval)\s*\(\s*["'`]|insertAdjacentHTML|outerHTML/.test(j));
   const ih = (j.match(/\.innerHTML\s*=/g) || []).length;
@@ -69,9 +79,9 @@ function vercelFor(p) {
   for (const r of vercel.headers) if (new RegExp("^" + r.source + "$").test(p)) for (const { key, value } of r.headers) out[key.toLowerCase()] = value;
   return out;
 }
-const SAMPLE = ["/", "/index.html", "/sources.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/assets/brand/favicon.svg",
+const SAMPLE = ["/", "/index.html", "/sources.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/js/bootstrap.min.js", "/css/bootstrap-subset.css", "/pilot/children-reading.jpg", "/assets/brand/favicon.svg",
   "/reader", "/reader/", "/reader/index.html", "/reader/sources.html", "/reader/js/reader.js", "/reader/assets/fonts/noto-sans-latin-400-normal.woff2",
-  "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/robots.txt"];
+  "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/pilot/READ_AHEAD_Pilot_Summary.pdf", "/pilot/READ_AHEAD_Pilot_Programme.pdf", "/robots.txt"];
 for (const p of SAMPLE) {
   const a = headersFor(p), b = vercelFor(p);
   rec(`vercel.json sends the same headers as _headers for ${p}`, JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort()), { netlify: a, vercel: b });
@@ -101,12 +111,12 @@ const server = http.createServer((req, res) => {
   await new Promise(r => server.listen(0, "127.0.0.1", r));
   const BASE = "http://127.0.0.1:" + server.address().port;
   // Header arrival over HTTP
-  for (const p of ["/", "/sources.html", "/no-such-page", "/reader/index.html", "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf"]) {
+  for (const p of ["/", "/sources.html", "/no-such-page", "/reader/index.html", "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/pilot/READ_AHEAD_Pilot_Programme.pdf"]) {
     const r = await fetch(BASE + p);
     const need = ["content-security-policy", "strict-transport-security", "x-frame-options", "x-content-type-options", "referrer-policy", "permissions-policy", "cross-origin-opener-policy", "cross-origin-resource-policy"];
     const miss = need.filter(k => !r.headers.get(k));
     rec(`HTTP ${p}: all eight security headers sent (status ${r.status})`, !miss.length, miss);
-    if (p.startsWith("/reader")) rec(`HTTP ${p}: X-Robots-Tag noindex`, /noindex/.test(r.headers.get("x-robots-tag") || ""));
+    if (/^\/(reader|pilot)/.test(p)) rec(`HTTP ${p}: X-Robots-Tag noindex`, /noindex/.test(r.headers.get("x-robots-tag") || ""));
     if (p.endsWith(".pdf")) rec(`HTTP ${p}: served as application/pdf, ${Math.round(+r.headers.get("content-length") / 1024)} KB`, r.status === 200 && r.headers.get("content-type") === "application/pdf");
   }
 
@@ -142,8 +152,8 @@ const server = http.createServer((req, res) => {
     rec("landing: the Download/Board prospectus links are same-origin", await b.evalJS('[...document.querySelectorAll("a[href*=\\"reader/\\"]")].every(a=>new URL(a.href).origin===location.origin)'));
   });
   await visit("landing 390 (menu)", "/", 390, 844, async () => {
-    await b.evalJS('document.querySelector(".menu-btn").click()'); await sleep(150);
-    rec("landing 390: menu opens (site.js runs under the CSP)", await b.evalJS('document.querySelector(".menu-btn").getAttribute("aria-expanded")==="true" && document.getElementById("site-nav").classList.contains("is-open")'));
+    await b.evalJS('document.querySelector(".menu-btn").click()'); await sleep(600);
+    rec("landing 390: menu opens (Bootstrap Collapse runs under the CSP)", await b.evalJS('document.querySelector(".menu-btn").getAttribute("aria-expanded")==="true" && document.getElementById("site-nav").classList.contains("show")'));
   });
   await visit("sources 1440", "/sources.html", 1440, 900, async () => {
     rec("sources: footer carries the copyright line", await b.evalJS('/© 2026 The Bloom Foundation\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));

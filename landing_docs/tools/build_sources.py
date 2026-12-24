@@ -36,7 +36,7 @@ if missing:
 def public_row(r):
     rid = re.match(r'<tr id="([^"]+)"', r).group(1)
     cells = [m.group(0) for m in re.finditer(r"<t([hd])\b.*?</t\1>", r, re.S)]
-    assert len(cells) == 5, (rid, len(cells))
+    assert len(cells) in (4, 5), (rid, len(cells))
     return '<tr id="{}">\n{}\n</tr>'.format(rid, "\n".join(cells[:4]))
 
 
@@ -67,12 +67,12 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Source register. READ AHEAD. A Bloom Foundation initiative.</title>
-<meta name="description" content="The sources behind every external fact on the READ AHEAD. campaign page.">
+<meta name="description" content="The sources behind the main figures on the READ AHEAD. campaign page.">
 <meta name="theme-color" content="#183F32">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="stylesheet" href="css/site.css?v=4.6">
-<link rel="stylesheet" href="css/sources.css?v=4.6">
+<link rel="stylesheet" href="css/site.css?v=5.0">
+<link rel="stylesheet" href="css/sources.css?v=5.0">
 </head>
 <body class="sources">
 <a class="skip" href="#evidence">Skip to register</a>
@@ -86,7 +86,7 @@ page = f'''<!doctype html>
 <div class="reg-top">
   <div class="wrap">
     <h1 class="h2">Source register</h1>
-    <p class="lede">Every source tag on the campaign page (for example <span class="tag">E35</span> or <span class="tag">R02</span>) links to a row below. All sources were accessed on 5 December 2026.</p>
+    <p class="lede">Every source tag on the campaign page (for example <span class="tag">E35</span> or <span class="tag">R02</span>) links to a row below. Each row shows the date the source was checked.</p>
     <nav class="reg-nav" aria-label="Register sections"><a href="#evidence">A. Evidence ({len(ev)})</a> <a href="#rights">B. Rights, Goals and branding rules ({len(rt)})</a></nav>
   </div>
 </div>
@@ -94,7 +94,7 @@ page = f'''<!doctype html>
 </main>
 <footer class="footer">
   <div class="wrap">
-    <p>Rows are copied from Bloom’s fact-checked source register and list only the sources cited on the campaign page. Status is recorded as found. External links open the publisher’s site in a new tab; their continued availability is not guaranteed.</p>
+    <p>This register lists the sources cited on the campaign page. Status is recorded as found. External links open the publisher’s site in a new tab; their continued availability is not guaranteed.</p>
     <p class="footer__status">READ AHEAD. is a proposed Bloom Foundation campaign. The name is not yet trademark-cleared and the Year of Reading, from September 2027, is a proposal. Nothing is funded, endorsed or committed by any government, the United Nations or any partner.</p>
     <p class="footer__copy">© 2026 The Bloom Foundation. All rights reserved.</p>
   </div>

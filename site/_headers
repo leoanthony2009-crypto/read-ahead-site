@@ -18,6 +18,8 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /reader/*
   X-Robots-Tag: noindex, nofollow, noarchive
+/pilot/*
+  X-Robots-Tag: noindex, nofollow, noarchive
 
 # Static assets: one week. File names are not content-hashed, so "immutable" would be unsafe;
 # pages request css/js with a ?v= version string: bump it whenever those files change.

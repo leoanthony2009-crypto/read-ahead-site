@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>READ AHEAD. Your future starts with reading. A Bloom Foundation initiative.</title>
-<meta name="description" content="READ AHEAD. is a proposed movement for Trinidad and Tobago, bringing children, schools and communities together to build a nation of readers. A Bloom Foundation initiative.">
+<meta name="description" content="READ AHEAD. is a proposed reading pilot for one Standard 1 class in each of two schools in Trinidad and Tobago. How it would work, what it asks of people, and what it cannot show. A Bloom Foundation initiative.">
 <meta name="theme-color" content="#183F32">
 <link rel="preload" href="assets/fonts/noto-sans-display-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,9 +12,11 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css?v=4.6">
-<script src="js/boot.js?v=4.6"></script>
-<script src="js/site.js?v=4.6" defer></script>
+<link rel="stylesheet" href="css/bootstrap-subset.css?v=5.0">
+<link rel="stylesheet" href="css/site.css?v=5.0">
+<script src="js/boot.js?v=5.0"></script>
+<script src="js/bootstrap.min.js?v=5.0" defer></script>
+<script src="js/site.js?v=5.0" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,23 +24,25 @@
 <header class="masthead">
   <div class="wrap masthead__bar">
     <a class="masthead__logo" href="#top"><img src="assets/brand/read-ahead-reverse.svg" width="710" height="405" alt="READ AHEAD. home"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Main">
-      <ul class="nav__list">
-        <li><a href="#movement">The Movement</a></li>
-        <li><a href="#schools">Schools</a></li>
-        <li><a href="#community">Community</a></li>
-        <li><a href="#impact">Our Impact</a></li>
-        <li><a href="#resources">Resources</a></li>
-      </ul>
-      <a class="btn btn--lime-line nav__cta" href="#get-involved">Get involved</a>
+    <button class="menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav collapse" id="site-nav" aria-label="Main">
+      <div class="nav__in">
+        <ul class="nav__list">
+          <li><a href="#pilot">The pilot</a></li>
+          <li><a href="#schools">Schools</a></li>
+          <li><a href="#families">Families</a></li>
+          <li><a href="#partners">Partners</a></li>
+          <li><a href="#documents">Documents</a></li>
+        </ul>
+        <a class="btn btn--lime-line nav__cta" href="pilot/READ_AHEAD_Pilot_Summary.pdf" rel="nofollow">One-page summary</a>
+      </div>
     </nav>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
 
-<!-- Hero: the front page. The wordmark is the masthead; its arrow launches a rule to the edge of the screen. -->
+<!-- Hero: what this is, and that it is only proposed -->
 <section class="hero" id="top">
   <div class="wrap hero__grid">
     <div class="hero__mark">
@@ -46,52 +50,329 @@
     </div>
     <h1 class="hero__title">Your future starts with reading.</h1>
     <div class="hero__body">
-      <p>A proposed movement for Trinidad and Tobago, bringing children, schools and communities together to build a nation of readers.</p>
+      <p>READ AHEAD. is a proposed reading pilot for Trinidad and Tobago. It would find what each child needs next in reading, teach it, and check again.</p>
       <div class="actions">
-        <a class="btn btn--lime" href="#get-involved">Get involved</a>
-        <a class="btn btn--ivory-line" href="#movement">Explore the movement</a>
+        <a class="btn btn--lime" href="#pilot">See how the pilot would work</a>
+        <a class="btn btn--ivory-line" href="pilot/READ_AHEAD_Pilot_Summary.pdf" rel="nofollow">Read the one-page summary <span class="btn__meta">(PDF)</span></a>
       </div>
     </div>
     <div class="hero__dateline">
       <p class="kicker">Trinidad &amp; Tobago / The Year of Reading, from September 2027 (proposed).</p>
       <p class="hero__endorse">A Bloom Foundation initiative.</p>
-      <a class="hero__pros" href="#resources">Read the Board prospectus</a>
+      <p class="hero__status"><strong>Proposed only.</strong> Not approved, funded or tested. No school or partner has agreed.</p>
     </div>
-    <div class="pledge">
-      <h2 class="vh">Our pledge</h2>
-      <ul class="pledge__list" role="list">
-        <li><h3>Every Child Reading.</h3><p>Empower readers</p></li>
-        <li><h3>Every School Supporting.</h3><p>Strengthen schools</p></li>
-        <li><h3>Every Community Partnering.</h3><p>Build partnerships</p></li>
+  </div>
+  <figure class="hero__pic">
+    <picture>
+      <source type="image/webp" srcset="pilot/children-reading-800.webp 800w, pilot/children-reading-1600.webp 1600w, pilot/children-reading-2400.webp 2400w" sizes="100vw">
+      <img src="pilot/children-reading.jpg" width="1600" height="1067" decoding="async" alt="Illustration of four primary school children in blue and white uniforms reading together under a tree. One child uses a wheelchair.">
+    </picture>
+    <figcaption class="wrap">Illustration made with ChatGPT. It does not show a real school or real children.</figcaption>
+  </figure>
+</section>
+
+<!-- The pilot at a glance, then how it would work -->
+<section class="pilot" id="pilot">
+  <div class="wrap">
+    <div class="grid">
+      <div class="sec-head">
+        <h2 class="h2">Find what each child needs next. Teach it. Check again.</h2>
+        <p class="lede">The first pilot asks one question: can two real schools do this well for every child, without wearing out their teachers?</p>
+      </div>
+    </div>
+    <ul class="facts" role="list">
+      <li><strong>2 schools</strong> <span>One Standard 1 class in each, about 60 children in all</span></li>
+      <li><strong>12 weeks</strong> <span>One to check, ten to teach, one to check again</span></li>
+      <li><strong>4 kinds of help</strong> <span>A daily lesson for all, and more for those who need it</span></li>
+      <li><strong>0 claims</strong> <span>Two classes cannot prove the programme raises reading</span></li>
+    </ul>
+    <div class="can">
+      <div><h3 class="h3">What it can show</h3><p>Whether each school can check every child who takes part, reach those who need help most, keep every child in the count, and keep staff time fair.</p></div>
+      <div><h3 class="h3">What it cannot show</h3><p>The pilot would show whether two schools can run the programme well. It cannot show that the programme improves reading. That needs more schools and a fair comparison.</p></div>
+    </div>
+    <div class="iam">
+      <p class="iam__t">I am a…</p>
+      <ul role="list">
+        <li><a href="#teachers">Teacher</a></li>
+        <li><a href="#schools">Principal</a></li>
+        <li><a href="#families">Parent or carer</a></li>
+        <li><a href="#partners">Partner or adviser</a></li>
+        <li><a href="#board">Board member</a></li>
       </ul>
     </div>
+    <div class="acc-head" id="how">
+      <h3 class="h2 h2--sub">How it would work</h3>
+    </div>
+      <div class="accordion" id="how-it-works">
+        <details class="accordion-item" id="four-kinds">
+          <summary class="accordion-button collapsed"><span class="acc-t">Four kinds of help</span> <span class="acc-d">One lesson for everyone, then more for children who need it</span></summary>
+          <div class="accordion-body">
+<p>Every child has the core lesson, every day. The other three are added when a child needs them and taken away when they do not. They describe the help, never the child.</p>
+<ul class="kinds">
+<li class="kind kind--core"><h4>Core lesson</h4><p class="kind__who">All 30 children, every day</p><p>40 minutes with the class teacher: phonics and spelling, then story, talk and meaning.</p></li>
+<li class="kind kind--keep"><h4>Keep-up</h4><p class="kind__who">Up to 5 children, one group a day</p><p>10 minutes on the same or next school day, for the exact sound, word or step they missed.</p></li>
+<li class="kind kind--group"><h4>Small group</h4><p class="kind__who">Up to 12 children, in two groups of up to six</p><p>40 minutes, Monday to Thursday, in weeks 2 to 11, with a second trained adult.</p></li>
+<li class="kind kind--one"><h4>Individual</h4><p class="kind__who">A few children, case by case</p><p>10 minutes, three times a week, from a named adult. It never waits for a diagnosis.</p></li>
+</ul>
+<p>No single score decides who gets a place. Places are looked at again in weeks 4, 7 and 10. If more children need help than there are places, each child who waits gets a named adult and a review within three weeks.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=9" rel="nofollow">page&nbsp;9</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=21" rel="nofollow">page&nbsp;21</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="what-is-taught">
+          <summary class="accordion-button collapsed"><span class="acc-t">What is taught</span> <span class="acc-d">Six reading skills, and wanting to read</span></summary>
+          <div class="accordion-body">
+<p>Phonics alone is not the programme. Six skills are checked and taught, and enjoyment sits beside them.</p>
+<dl class="rows">
+<div><dt>Spoken language</dt><dd>Understanding and using new words, and retelling a story.</dd></div>
+<div><dt>Sound awareness</dt><dd>Hearing, blending and changing the sounds in spoken words.</dd></div>
+<div><dt>Phonics</dt><dd>Knowing letter sounds, and reading new words by blending them.</dd></div>
+<div><dt>Fluency</dt><dd>Reading accurately, in phrases, with expression.</dd></div>
+<div><dt>Comprehension</dt><dd>Finding facts, working things out and saying what in the story shows it.</dd></div>
+<div><dt>Writing and spelling</dt><dd>Spelling the sounds heard, and writing a sentence that means something.</dd></div>
+<div><dt>Enjoyment</dt><dd>Choosing to read. It is never marked, but a programme that lost it would have failed.</dd></div>
+</dl>
+<p>Accent and dialect pronunciation are not reading errors. A word counts as read when the child says it in their own way and knows it.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=10" rel="nofollow">page&nbsp;10</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=11" rel="nofollow">page&nbsp;11</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="the-lesson">
+          <summary class="accordion-button collapsed"><span class="acc-t">The 40-minute lesson</span> <span class="acc-d">The same six steps in every small group</span></summary>
+          <div class="accordion-body">
+<p>The steps stay the same, so children spend their effort on reading and not on working out what to do.</p>
+<ol class="steps">
+<li><strong>Recall</strong> <span>5 minutes</span><p>Known sounds and words, and yesterday’s useful word.</p></li>
+<li><strong>Model and blend</strong> <span>10 minutes</span><p>One new pattern. The adult shows it, the group tries it, then each child reads alone.</p></li>
+<li><strong>Build and write</strong> <span>7 minutes</span><p>Make a word with letter tiles, change it, then write it.</p></li>
+<li><strong>Read and reread</strong> <span>10 minutes</span><p>Everyone reads a matched text quietly aloud, while the adult listens in.</p></li>
+<li><strong>Meaning</strong> <span>5 minutes</span><p>One useful word and one good question about the story.</p></li>
+<li><strong>Apply</strong> <span>3 minutes</span><p>Say a short sentence, then write it.</p></li>
+</ol>
+<p>This is our own routine. It contains no lesson plan, script, picture or story from any published scheme.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=17" rel="nofollow">page&nbsp;17</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=18" rel="nofollow">page&nbsp;18</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="twelve-weeks">
+          <summary class="accordion-button collapsed"><span class="acc-t">Twelve weeks</span> <span class="acc-d">When children are checked and when groups are taught</span></summary>
+          <div class="accordion-body">
+<ol class="weeks" aria-label="The twelve weeks"><li class="wk wk--check"><span class="vh">Week </span>1<span class="vh">: check</span></li><li class="wk wk--teach"><span class="vh">Week </span>2<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>3<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>4<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>5<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>6<span class="vh">: small groups</span></li><li class="wk wk--both"><span class="vh">Week </span>7<span class="vh">: word reading check and small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>8<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>9<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>10<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>11<span class="vh">: small groups</span></li><li class="wk wk--check"><span class="vh">Week </span>12<span class="vh">: check</span></li></ol>
+<ul class="weeks-key"><li class="key key--check">Class check</li><li class="key key--both">Word reading check, and groups go on</li><li class="key key--teach">Small groups</li></ul>
+<dl class="rows">
+<div><dt>Week 1</dt><dd>Children are checked, and groups are formed.</dd></div>
+<div><dt>Weeks 2 to 11</dt><dd>Ten weeks of teaching: 40 lessons for each small group, looked at again in weeks 4, 7 and 10.</dd></div>
+<div><dt>Week 7</dt><dd>A short word reading check. Groups carry on.</dd></div>
+<div><dt>Week 12</dt><dd>Children are checked again.</dd></div>
+<div><dt>Next term</dt><dd>One more check, to see what lasted.</dd></div>
+</dl>
+<p>The dates assume that term starts on Monday 6 September 2027. The 2027 to 2028 term dates have not been published yet. If September cannot be ready, the pilot moves to a later term. It is not shortened to fit.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=12" rel="nofollow">page&nbsp;12</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=34" rel="nofollow">page&nbsp;34</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="the-checks">
+          <summary class="accordion-button collapsed"><span class="acc-t">The checks</span> <span class="acc-d">Short, kind, and only with permission</span></summary>
+          <div class="accordion-body">
+<p><strong>Children are checked only if a parent or guardian consents in writing and the child also agrees.</strong> A child can say no, or stop. They still count in the class of 30, and they still get good teaching.</p>
+<ul class="ticks">
+<li>About 18 minutes a child at most, with someone who does not teach them.</li>
+<li>It covers talk, letter sounds, word reading, hearing sounds, a short passage, understanding, and what the child likes to read.</li>
+<li>The whole class also spells five words and writes one sentence. No child is made to share or explain their writing.</li>
+<li>The assessor stops kindly when something is too hard.</li>
+<li>Children get the same help in a check as they get in lessons, such as larger print or a quiet room.</li>
+</ul>
+<p>The checks are not final. An independent evaluator and local specialists would still choose the words, passages and marking.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=11" rel="nofollow">page&nbsp;11</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=13" rel="nofollow">page&nbsp;13</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=14" rel="nofollow">page&nbsp;14</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="every-child">
+          <summary class="accordion-button collapsed"><span class="acc-t">Every child can take part</span> <span class="acc-d">Changes planned before week 1, not after a child struggles</span></summary>
+          <div class="accordion-body">
+<p>Changes are planned with the child and family, and used in lessons and in checks. The record says what helps, not what is wrong.</p>
+<dl class="rows">
+<div><dt>Seeing and hearing</dt><dd>Large clear print, good light, a quiet room, and an adult who faces the child.</dd></div>
+<div><dt>Attention and writing</dt><dd>Short steps and movement breaks. Tiles, pointing or saying the spelling aloud.</dd></div>
+<div><dt>Language</dt><dd>Children may answer in dialect pronunciation, Spanish or another home language. Meaning comes first, then the Standard English word beside it.</dd></div>
+<div><dt>Confidence</dt><dd>Start with success. No child is made to read cold in front of the class.</dd></div>
+<div><dt>Missed school</dt><dd>A place is kept, with a short catch-up on Friday and a call home that starts with something good.</dd></div>
+</dl>
+<p>Taking children out of class has a cost. A child in a small group misses 50 minutes, four times a week, counting the walk each way. Half of that comes from practice time and half from other lessons. The principal agrees which lessons can give way. It is never PE, lunch or break.</p>
+<p>An inclusion specialist from Trinidad and Tobago should review this part before it is used.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=22" rel="nofollow">page&nbsp;22</a>.</p>
+          </div>
+        </details>
+      </div>
   </div>
 </section>
 
-<!-- Case for action, then the evidence on the same paper -->
-<section class="case" id="movement">
-  <div class="wrap grid case__grid">
-    <div class="case__intro">
-    <h2 class="h2 case__title">Reading as a right, not a privilege.</h2>
-    <p class="lede case__lede">Literacy is central to the right to education: Article 28 of the Convention on the Rights of the Child names the elimination of illiteracy.</p>
-    </div>
-    <p class="case__pull">READ AHEAD. starts from that commitment and asks what every child needs to become a reader.</p>
-    <dl class="terms">
-      <div><dt>Access</dt><dd>Books, time and a place to read for every child, without discrimination of any kind, including disability.<a class="src" href="sources.html#R06">Source R06</a></dd></div>
-      <div><dt>Ability</dt><dd>The skill to read confidently, built through effective teaching, regular coaching and support matched to need.</dd></div>
-      <div><dt>Agency</dt><dd>The wish to read. Children need both the skill to decode and the desire to choose a book. <span class="src">Sources <a href="sources.html#E23"><span class="vh">Source </span>E23</a>, <a href="sources.html#E27"><span class="vh">Source </span>E27</a></span></dd></div>
-      <div><dt>Rights</dt><dd>Every child, without discrimination, with their views heard. We claim no separate “right to read”: reading serves the right to education.<span class="src">Sources <a href="sources.html#R06"><span class="vh">Source </span>R06</a>, <a href="sources.html#R09"><span class="vh">Source </span>R09</a>, <a href="sources.html#R12"><span class="vh">Source </span>R12</a>, <a href="sources.html#R13"><span class="vh">Source </span>R13</a></span></dd></div>
-    </dl>
-  </div>
-
+<section class="asks" id="asks">
   <div class="wrap">
+    <div class="acc-head">
+      <h2 class="h2">What it asks of people</h2>
+      <p class="lede">Find your part. Each section says what would be needed, and what is not settled yet.</p>
+    </div>
+      <div class="accordion accordion--dark" id="what-it-asks">
+        <details class="accordion-item" id="schools">
+          <summary class="accordion-button collapsed"><span class="acc-t">For principals and schools</span> <span class="acc-d">What a school would need before it could say yes</span></summary>
+          <div class="accordion-body">
+<ul class="ticks">
+<li>A second trained adult at the same times, Monday to Thursday, and trained cover if they are ill.</li>
+<li>A protected 50-minute practice block after the core lesson.</li>
+<li>A quiet space for six children where they can be seen.</li>
+<li>A timetable the principal has signed, showing which lessons give way.</li>
+<li>A named reading lead, and time for coaching every two weeks.</li>
+</ul>
+<p>Each school leads its own teaching and is reported on its own. The two schools are never ranked or added together. The principal can stop the pilot in their school on any day, and normal teaching goes on.</p>
+<p>No school has been chosen, and none has agreed.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=23" rel="nofollow">page&nbsp;23</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=24" rel="nofollow">page&nbsp;24</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=34" rel="nofollow">page&nbsp;34</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="teachers">
+          <summary class="accordion-button collapsed"><span class="acc-t">For teachers</span> <span class="acc-d">The time it would take, and the support that comes with it</span></summary>
+          <div class="accordion-body">
+<dl class="rows">
+<div><dt>Class teacher</dt><dd>About one extra hour a week, on top of normal planning. The class sheet has a limit of 15 minutes.</dd></div>
+<div><dt>Group teacher</dt><dd>About 10 hours a week, including two small groups a day, preparation and notes.</dd></div>
+<div><dt>Training</dt><dd>12 hours for each adult before the start.</dd></div>
+<div><dt>Coaching</dt><dd>A 20-minute visit and a short talk every two weeks. The coach does not appraise, or report on a named teacher unless a child may be at risk.</dd></div>
+</dl>
+<p>These are estimates and nobody has timed them yet. Teachers would log their time in weeks 2, 6 and 10. If the records take too long, the records are cut before the teaching is.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=23" rel="nofollow">page&nbsp;23</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=24" rel="nofollow">page&nbsp;24</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=25" rel="nofollow">page&nbsp;25</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="families">
+          <summary class="accordion-button collapsed"><span class="acc-t">For families</span> <span class="acc-d">Five minutes at home, not lessons</span></summary>
+          <div class="accordion-body">
+<p>Nothing here needs the internet, money, or a parent who reads easily. Children in small groups would bring home a short book they can already read.</p>
+<ul class="ticks">
+<li>Let your child read to you for five minutes. If a word is hard, just say it.</li>
+<li>Ask one thing: “What was the best part?”</li>
+<li>Tell a story yourself, from memory, in any language. That counts as reading help.</li>
+<li>If you are too tired, let your child read to a brother, a granny or the dog.</li>
+</ul>
+<p>We value the way your family speaks, including Trinidadian dialect, while building Standard English.<a class="src" href="sources.html#E21">Source E21</a></p>
+<h3 class="acc-h">Your permission comes first</h3>
+<p>Children are checked only if a parent or guardian consents in writing and the child also agrees. Saying no costs a child nothing. You could stop at any time without giving a reason. The school would offer to read the form aloud to every family, in private.</p>
+<p>School staff, the coach and the assessor would see names. The evaluator would see numbers. Sponsors would see neither, and no sponsor’s name, logo or gift would go on anything sent to children.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=29" rel="nofollow">page&nbsp;29</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="books">
+          <summary class="accordion-button collapsed"><span class="acc-t">Books and materials</span> <span class="acc-d">The largest hidden job in the plan</span></summary>
+          <div class="accordion-body">
+<p>The pilot cannot start without texts that match what children have been taught.</p>
+<ul class="ticks">
+<li>Ten to twenty short practice books, matched word by word to the lessons.</li>
+<li>At least 60 books in each class to choose from and enjoy, including Caribbean writers.</li>
+<li>Short books for children in small groups to take home and keep, at no charge.</li>
+<li>Letter tiles, cards, and large print made before week 1.</li>
+</ul>
+<p>A local teacher or writer would draft each text, and a language specialist would check it. Every text must be owned or licensed. Nothing is copied from a published scheme.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=28" rel="nofollow">page&nbsp;28</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="partners">
+          <summary class="accordion-button collapsed"><span class="acc-t">For partners and advisers</span> <span class="acc-d">What would help now: advice, not money</span></summary>
+          <div class="accordion-body">
+<p>This page does not ask for money or for endorsement. Three things would help most:</p>
+<ol class="plain-ol"><li>A named person in Trinidad and Tobago to advise us.</li><li>The right route to approval.</li><li>Later, two schools that volunteer.</li></ol>
+<p><strong>No partner has agreed.</strong> Organisations named in our documents are ones we may ask, or sources we used.</p>
+<p>There is no sign-up on this page. Contact details will be published when the campaign is approved.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=38" rel="nofollow">page&nbsp;38</a>.</p>
+          </div>
+        </details>
+      </div>
+  </div>
+</section>
+
+<section class="honest" id="honest">
+  <div class="wrap">
+    <div class="acc-head">
+      <h2 class="h2">Is it safe and honest?</h2>
+      <p class="lede">These four things stay true, whatever else changes.</p>
+    </div>
+    <ul class="truths" role="list">
+      <li>Children are checked only if a parent or guardian consents in writing and the child also agrees.</li>
+      <li>Two classes cannot show that the programme improves reading, and we will say so.</li>
+      <li>No school, Ministry, university or partner has approved this or joined it.</li>
+      <li>The founder has expressed interest in a paid role. Board members with no personal interest must decide on pay, and on whether the pilot goes ahead.</li>
+    </ul>
+      <div class="accordion" id="safe-and-honest">
+        <details class="accordion-item" id="safety">
+          <summary class="accordion-button collapsed"><span class="acc-t">Permission, safety and records</span> <span class="acc-d">Who must agree, and who can see what</span></summary>
+          <div class="accordion-body">
+<p>Nothing here is legal advice. A qualified person in Trinidad and Tobago must confirm each point before a child takes part.</p>
+<dl class="rows">
+<div><dt>Permission</dt><dd>Both principals, the Director of School Supervision and each school’s board, in writing. Tobago has a separate route. We have found no clear route yet for ethics approval, and that is an open risk.</dd></div>
+<div><dt>Safety</dt><dd>Every pilot adult is vetted. No adult is alone with a child out of sight. Each school names a contact and a second person for any worry about a child.</dd></div>
+<div><dt>Records</dt><dd>Numbers are used in place of names, and the list of names stays locked in the school. Only what is needed is collected.</dd></div>
+<div><dt>Technology</dt><dd>Paper first. The two-class pilot uses no software, and no real child’s details go into any app, email or AI tool.</dd></div>
+<div><dt>Pictures</dt><dd>No photographs or recordings of children.</dd></div>
+</dl>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=33" rel="nofollow">page&nbsp;33</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="evidence">
+          <summary class="accordion-button collapsed"><span class="acc-t">The evidence behind it</span> <span class="acc-d">What it supports, and how far it goes</span></summary>
+          <div class="accordion-body">
+<p>The evidence supports early, regular teaching in small groups. It does not show that this exact plan will work in Trinidad and Tobago.</p>
+<dl class="rows">
+<div><dt>Small groups</dt><dd>Help, but the benefit drops above six or seven children. Six is our limit, not a target.</dd></div>
+<div><dt>40-minute lessons</dt><dd>Twice a week, in twos and threes, helped readers aged 7 to 9 a little in a UK trial, mostly in Wales.</dd></div>
+<div><dt>Phonics</dt><dd>Suits short, regular teaching, four or five days a week. It helps accuracy, but not always understanding.</dd></div>
+<div><dt>Rereading alone</dt><dd>A programme for ages 10 and 11 made no overall difference to understanding.</dd></div>
+<div><dt>Coaching</dt><dd>Works slowly, so we expect small steps.</dd></div>
+</dl>
+<p>These studies shaped the plan. They do not predict results here, because the schools, languages and children differ. The programme lists every source and says how far we checked it.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=5" rel="nofollow">page&nbsp;5</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=6" rel="nofollow">page&nbsp;6</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=40" rel="nofollow">page&nbsp;40</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="judged">
+          <summary class="accordion-button collapsed"><span class="acc-t">How it would be judged</span> <span class="acc-d">Three possible answers: go on, change it, or stop</span></summary>
+          <div class="accordion-body">
+<p>One independent evaluator would judge how both schools went, and would not report to the founder. The limits are set before week 1.</p>
+<dl class="rows">
+<div><dt>What is judged</dt><dd>Children checked, lessons held, hours each child received, lesson quality, staff time and children left waiting.</dd></div>
+<div><dt>Every child counts</dt><dd>All 30 children in a class stay in the count. Missing results are counted and explained, never hidden.</dd></div>
+<div><dt>No target for reading</dt><dd>Reading results are described in full, but never turned into a pass mark. A target would tempt people to teach the test.</dd></div>
+<div><dt>Any red result</dt><dd>The programme does not expand until we know why.</dd></div>
+<div><dt>The report</dt><dd>It goes to both schools and the Ministry, whatever it says.</dd></div>
+</dl>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=30" rel="nofollow">page&nbsp;30</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=31" rel="nofollow">page&nbsp;31</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=32" rel="nofollow">page&nbsp;32</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="board">
+          <summary class="accordion-button collapsed"><span class="acc-t">For Board members: decisions before a start</span> <span class="acc-d">Five gates and sixteen conditions. None is met today</span></summary>
+          <div class="accordion-body">
+<p>Passing one gate does not promise the next. Each gate has its own decision-makers, named in the programme, and pay and approval need Board members with no personal interest.</p>
+<ol class="steps steps--gates">
+<li><strong>Agree the idea</strong> <span>By 17 January 2027</span><p>The design is read and corrected. Names, legal status and interests are stated.</p></li>
+<li><strong>Get it corrected</strong> <span>January to March 2027</span><p>Three Standard 1 teachers and a specialist correct the order, words, texts and marking.</p></li>
+<li><strong>Fund and permit</strong> <span>April to June 2027</span><p>Every cost is quoted and covered. Schools, their boards and the Ministry approve in writing.</p></li>
+<li><strong>Ready or not</strong> <span>Friday 30 July 2027</span><p>All sixteen conditions are met for each school, and an independent person has checked.</p></li>
+<li><strong>Continue, change or stop</strong> <span>Early 2028</span><p>The evaluator’s report, the full cost, and what children and families said.</p></li>
+</ol>
+<p>The sixteen conditions include full funding, written permission, trained staff, safeguarding, consent forms, insurance, licensed texts and the Foundation’s legal status.</p>
+<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=34" rel="nofollow">page&nbsp;34</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=35" rel="nofollow">page&nbsp;35</a>.</p>
+          </div>
+        </details>
+      </div>
+  </div>
+</section>
+
+<div class="statement-band">
+  <div class="wrap"><p class="statement">It takes a nation to raise a reader.</p></div>
+</div>
+
+<!-- Why reading: the one national figure, then the rights background -->
+<section class="case" id="why">
+  <div class="wrap">
+    <div class="acc-head">
+      <h2 class="h2">Why reading, and why now</h2>
+      <p class="lede">Reading serves the right to education. But we do not have an up-to-date picture of how well children here read compared with other countries.</p>
+    </div>
     <figure class="evidence">
       <figcaption class="evidence__text">
-        <h3 class="h3">The evidence gap</h3>
         <p class="evidence__num" aria-hidden="true">479</p>
-        <p class="evidence__label"><span class="vh">479: </span>Grade 4 reading, PIRLS 2016 — the latest comparable measure</p>
-        <p>Grade 4 reading in Trinidad and Tobago, average PIRLS score. The most recent internationally comparable measure is from 2016, now ten years old; Trinidad and Tobago is not listed among PIRLS 2021 participants.<span class="src">Sources <a href="sources.html#E11"><span class="vh">Source </span>E11</a>, <a href="sources.html#E12"><span class="vh">Source </span>E12</a>, <a href="sources.html#E13"><span class="vh">Source </span>E13</a>, <a href="sources.html#E35"><span class="vh">Source </span>E35</a></span></p>
-        <p class="evidence__response">Bloom therefore proposes to build its own baseline, using culturally and linguistically appropriate assessment.</p>
+        <p class="evidence__label"><span class="vh">479: </span>Average reading score at Standard 3 (average age about 10), PIRLS 2016</p>
+        <p>The last PIRLS result for Trinidad and Tobago is from 2016. It is not listed for PIRLS 2021 or 2026. A 2022 household survey also tested basic reading, but on a different scale, so the two cannot be compared.<span class="src">Sources <a href="sources.html#E11"><span class="vh">Source </span>E11</a>, <a href="sources.html#E12"><span class="vh">Source </span>E12</a>, <a href="sources.html#E13"><span class="vh">Source </span>E13</a>, <a href="sources.html#E35"><span class="vh">Source </span>E35</a>, <a href="sources.html#E39"><span class="vh">Source </span>E39</a>, <a href="sources.html#E42"><span class="vh">Source </span>E42</a>, <a href="sources.html#E43"><span class="vh">Source </span>E43</a></span></p>
       </figcaption>
       <div class="evidence__chart">
         <svg viewBox="0 0 560 440" width="560" height="440" aria-hidden="true" focusable="false">
@@ -116,7 +397,7 @@
         <details class="data">
           <summary>Show the data as a table</summary>
           <table>
-            <caption>PIRLS Grade 4 reading, Trinidad and Tobago, average score (centrepoint 500)</caption>
+            <caption>PIRLS reading at Standard 3, Trinidad and Tobago, average score (centrepoint 500)</caption>
             <thead><tr><th scope="col">Year</th><th scope="col">Score</th></tr></thead>
             <tbody>
               <tr><th scope="row">2006</th><td>436</td></tr>
@@ -127,81 +408,132 @@
           </table>
         </details>
       </div>
+
     </figure>
+      <div class="accordion" id="why-more">
+        <details class="accordion-item" id="right">
+          <summary class="accordion-button collapsed"><span class="acc-t">A right to education</span> <span class="acc-d">Access, ability, agency and rights</span></summary>
+          <div class="accordion-body">
+<dl class="terms">
+      <div><dt>Access</dt><dd>Books, time and a place to read for every child, without discrimination of any kind, including disability.<a class="src" href="sources.html#R06">Source R06</a></dd></div>
+      <div><dt>Ability</dt><dd>The skill to read confidently, built through effective teaching, regular coaching and support matched to need.</dd></div>
+      <div><dt>Agency</dt><dd>The wish to read. Children need both the skill to decode and the desire to choose a book. <span class="src">Sources <a href="sources.html#E23"><span class="vh">Source </span>E23</a>, <a href="sources.html#E27"><span class="vh">Source </span>E27</a></span></dd></div>
+      <div><dt>Rights</dt><dd>Every child, without discrimination, with their views heard. We claim no separate “right to read”: reading serves the right to education.<span class="src">Sources <a href="sources.html#R06"><span class="vh">Source </span>R06</a>, <a href="sources.html#R09"><span class="vh">Source </span>R09</a>, <a href="sources.html#R12"><span class="vh">Source </span>R12</a>, <a href="sources.html#R13"><span class="vh">Source </span>R13</a></span></dd></div>
+    </dl>
+
+          </div>
+        </details>
+        <details class="accordion-item" id="commitments">
+          <summary class="accordion-button collapsed"><span class="acc-t">International commitments</span> <span class="acc-d">The conventions and goals behind this work</span></summary>
+          <div class="accordion-body">
+<dl class="instruments">
+        <div>
+          <dt>UN Convention on the Rights of the Child</dt>
+          <dd>Ratified by Trinidad and Tobago in 1991. Articles 28 and 29 set out the right to education and its aims; Article 17 covers children’s books, and Article 31 cultural life and play.<span class="src">Sources <a href="sources.html#R01"><span class="vh">Source </span>R01</a>, <a href="sources.html#R10"><span class="vh">Source </span>R10</a>, <a href="sources.html#R12"><span class="vh">Source </span>R12</a>, <a href="sources.html#R13"><span class="vh">Source </span>R13</a>, <a href="sources.html#R15"><span class="vh">Source </span>R15</a></span></dd>
+        </div>
+        <div>
+          <dt>Convention on the Rights of Persons with Disabilities</dt>
+          <dd>Ratified by Trinidad and Tobago in 2015. Article 24 commits to inclusive education. <span class="src">Sources <a href="sources.html#R02"><span class="vh">Source </span>R02</a>, <a href="sources.html#R16"><span class="vh">Source </span>R16</a></span></dd>
+        </div>
+        <div>
+          <dt>Sustainable Development Goals 4, 10 and 17</dt>
+          <dd>Quality education (targets 4.1 and 4.5), reduced inequalities (10.2) and partnerships (17.17).<span class="src">Sources <a href="sources.html#S01"><span class="vh">Source </span>S01</a>, <a href="sources.html#S03"><span class="vh">Source </span>S03</a>, <a href="sources.html#S06"><span class="vh">Source </span>S06</a>, <a href="sources.html#S07"><span class="vh">Source </span>S07</a></span></dd>
+        </div>
+      </dl>
+
+<h3 class="acc-h">Read the original texts</h3>
+<ul class="link-list" role="list">
+        <li><a class="ext" href="https://www.unicef.org/child-rights-convention/convention-text" rel="noopener">Read the Convention on the Rights of the Child<span class="vh"> (UNICEF website)</span></a></li>
+        <li><a class="ext" href="https://social.desa.un.org/issues/disability/resources/handbook-for-parliamentarians/annex-i-convention-on-the-rights-of" rel="noopener">Read the Convention on the Rights of Persons with Disabilities<span class="vh"> (UN DESA website)</span></a></li>
+        <li><a class="ext" href="https://sdgs.un.org/goals/goal4" rel="noopener">Goal 4<span class="vh"> on the UN website</span></a></li>
+        <li><a class="ext" href="https://sdgs.un.org/goals/goal10" rel="noopener">Goal 10<span class="vh"> on the UN website</span></a></li>
+        <li><a class="ext" href="https://sdgs.un.org/goals/goal17" rel="noopener">Goal 17<span class="vh"> on the UN website</span></a></li>
+      </ul>
+
+          </div>
+        </details>
+      </div>
+    <p class="rights__disclaimer">READ AHEAD. is inspired by and aligned with these frameworks. It is not endorsed or funded by, or affiliated with, the United Nations, any government or any partner organisation. No UN emblem or official SDG icons are used. <span class="src">Sources <a href="sources.html#B01"><span class="vh">Source </span>B01</a>, <a href="sources.html#B02"><span class="vh">Source </span>B02</a></span></p>
   </div>
 </section>
 
-<!-- Statement: campaign poster copy, not a quotation. Lime band (it returns once more for the closing). -->
-<div class="statement-band">
+<!-- Documents: everything to read or download, in one place -->
+<section class="documents" id="documents">
   <div class="wrap">
-    <p class="statement">It takes a nation to raise a reader.</p>
-    <p class="statement__credit">Campaign line — Community poster</p>
-  </div>
-</div>
-
-<!-- Programme: nested-frame model, then one timeline -->
-<section class="programme">
-  <div class="programme__model">
-    <div class="wrap grid">
-      <div class="programme__intro">
-        <h2 class="h2">From reading campaigns to reading cultures.</h2>
-        <p class="lede">A campaign creates engagement. Lasting change needs something slower: stronger teaching, wider access to books and honest local measurement. READ AHEAD. is the public face of that work, Bloom Reading Futures 2030.</p>
-      </div>
-      <svg class="model__art" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" focusable="false">
-        <circle class="r3" cx="200" cy="200" r="194"/>
-        <circle class="r2" cx="200" cy="232" r="138"/>
-        <circle class="r1" cx="200" cy="268" r="80"/>
-        <text class="l-community" x="200" y="62">Community</text>
-        <text class="l-school" x="200" y="148">School</text>
-        <text class="l-child" x="200" y="284">Child</text>
-      </svg>
-      <div class="model__text">
-        <h3 class="h3">The child at the centre</h3>
-        <ol class="model__list" role="list">
-          <li><strong>Child reading.</strong> The child is our purpose: the ability to read, access to books and time, and the agency to choose to read.</li>
-          <li><strong>School support.</strong> The school is our foundation: effective teaching, regular coaching, inclusive provision and a whole-school reading culture.</li>
-          <li><strong>Community partnership.</strong> The community is our strength: families, libraries, businesses and universities lending time, books and expertise.</li>
-        </ol>
-      </div>
+    <div class="acc-head">
+      <h2 class="h2">Read the documents</h2>
+      <p class="lede">All three are drafts for review, not approved plans. Costs are left out while they are checked.</p>
     </div>
-  </div>
-
-  <div class="arc" id="impact">
-    <div class="wrap grid">
-      <h3 class="arc__title">Roots, Grow, Flourish</h3>
-      <p class="arc__lead">Nothing has been measured yet; this is how impact will be measured. Proposed: a small pilot, one class in each of two schools, from September 2027, tested and independently evaluated before anyone claims that it works.</p>
-      <ol class="timeline" role="list">
-        <li><h4>Roots</h4><p class="timeline__sub">Prepare and assess</p><p>Readiness checks, permissions, a baseline assessment, teacher training and access to books.</p></li>
-        <li><h4>Grow</h4><p class="timeline__sub">Deliver and coach</p><p>Daily instruction, small-group support, coaching, Caribbean texts and family reading.</p></li>
-        <li><h4>Flourish</h4><p class="timeline__sub">Evaluate and sustain</p><p>An endline assessment, independent evaluation, lessons learned and a plan to sustain what works.</p></li>
+    <ul class="docs" role="list">
+      <li class="doc">
+        <picture><source type="image/webp" srcset="pilot/summary-cover.webp"><img src="pilot/summary-cover.jpg" width="640" height="905" loading="lazy" decoding="async" alt="First page of the pilot summary"></picture>
+        <div class="doc__b"><h3 class="h3">Pilot summary</h3><p>The whole pilot on one page. Start here.</p>
+        <a class="btn btn--lime" href="pilot/READ_AHEAD_Pilot_Summary.pdf" rel="nofollow">Open the summary <span class="btn__meta">(PDF, 1 page)</span></a></div>
+      </li>
+      <li class="doc">
+        <picture><source type="image/webp" srcset="pilot/programme-cover.webp"><img src="pilot/programme-cover.jpg" width="640" height="905" loading="lazy" decoding="async" alt="Cover of the pilot programme"></picture>
+        <div class="doc__b"><h3 class="h3">Full pilot programme</h3><p>Lessons, checks, training, safeguards and evaluation. Page 3 shows which pages are for you.</p>
+        <a class="btn btn--ivory-line" href="pilot/READ_AHEAD_Pilot_Programme.pdf" rel="nofollow">Open the programme <span class="btn__meta">(PDF, 42 pages, 3 MB)</span></a></div>
+      </li>
+      <li class="doc">
+        <picture><source type="image/webp" srcset="assets/brand/prospectus-cover-460.webp 460w, assets/brand/prospectus-cover-920.webp 920w" sizes="(min-width: 640px) 30vw, 50vw"><img src="assets/brand/prospectus-cover.jpg" width="640" height="906" loading="lazy" decoding="async" alt="Cover of the Board prospectus"></picture>
+        <div class="doc__b"><h3 class="h3">Board prospectus</h3><p>Bloom Reading Futures 2030, the wider plan. A discussion draft in seven pages.</p>
+        <a class="btn btn--ivory-line" href="reader/index.html" rel="nofollow">Open the prospectus</a>
+        <a class="doc__alt" href="reader/Bloom_Reading_Futures_2030_Prospectus.pdf" rel="nofollow">Download the Board PDF (7 pages, A4)</a></div>
+      </li>
+    </ul>
+      <div class="accordion accordion--dark" id="prospectus-contents">
+        <details class="accordion-item" id="contents">
+          <summary class="accordion-button collapsed"><span class="acc-t">What is in the Board prospectus</span> <span class="acc-d">Seven pages, each with a direct link</span></summary>
+          <div class="accordion-body">
+<ol class="contents__rail" role="list">
+        <li><a href="reader/index.html#page-1" rel="nofollow"><img src="reader/assets/thumbs/page-1.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">01</span> Vision<span class="vh">, page 1 of the Board prospectus</span></span></a></li>
+        <li><a href="reader/index.html#page-2" rel="nofollow"><img src="reader/assets/thumbs/page-2.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">02</span> Why now<span class="vh">, page 2 of the Board prospectus</span></span></a></li>
+        <li><a href="reader/index.html#page-3" rel="nofollow"><img src="reader/assets/thumbs/page-3.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">03</span> A right to education<span class="vh">, page 3 of the Board prospectus</span></span></a></li>
+        <li><a href="reader/index.html#page-4" rel="nofollow"><img src="reader/assets/thumbs/page-4.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">04</span> How Bloom works<span class="vh">, page 4 of the Board prospectus</span></span></a></li>
+        <li><a href="reader/index.html#page-5" rel="nofollow"><img src="reader/assets/thumbs/page-5.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">05</span> Action<span class="vh">, page 5 of the Board prospectus</span></span></a></li>
+        <li><a href="reader/index.html#page-6" rel="nofollow"><img src="reader/assets/thumbs/page-6.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">06</span> Investment<span class="vh">, page 6 of the Board prospectus</span></span></a></li>
+        <li><a href="reader/index.html#page-7" rel="nofollow"><img src="reader/assets/thumbs/page-7.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">07</span> Decision<span class="vh">, page 7 of the Board prospectus</span></span></a></li>
       </ol>
-      <div class="measures">
-        <p class="kicker">What we propose to measure:</p>
-        <ul role="list">
-          <li>reading proficiency, enjoyment and access to books for children;</li>
-          <li>teaching practice and inclusive provision in schools;</li>
-          <li>active partnerships and family participation in communities.</li>
-        </ul>
+
+          </div>
+        </details>
       </div>
-    </div>
+    <p class="documents__src">Sources are listed for the main figures. Each entry in the <a href="sources.html">source register</a> shows the date it was checked. The programme has its own source list on <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=40" rel="nofollow">page 40</a>.</p>
+    <p class="documents__src">The pilot documents were written and checked with AI tools. No teacher, literacy specialist, lawyer or official in Trinidad and Tobago has reviewed them yet.</p>
   </div>
 </section>
 
-<!-- Bloom OS: how the value extends outward, from the campaign to the proposed infrastructure and back to the child.
-     Summarised from the owner's Bloom OS blueprint (December 2026). Everything here is a proposal. -->
-<section class="os" id="bloom-os">
-  <div class="wrap grid os__head">
-    <p class="os__kicker">The extended value of Bloom OS</p>
-    <h2 class="h2 os__title">Start with reading. Build for education. Connect a nation.</h2>
-    <div class="os__intro">
-      <p class="lede">READ AHEAD. is the public engagement campaign; Bloom Reading Futures 2030 is the educational strategy. Bloom OS is the proposed digital infrastructure: one connected product in which Bloom Read delivers, EduTrend informs and Bloom BSC directs.</p>
-      <p class="os__status">Proposed. Not yet built, funded or endorsed.</p>
+<section class="stories">
+  <div class="wrap">
+    <div class="acc-head">
+      <h2 class="h2">Every child, every school, every community</h2>
+      <p class="lede">Four campaign posters. Select one to see it full size.</p>
     </div>
+    <ul class="poster-row" role="list">
+      <li class="poster"><a href="assets/brand/poster-nation.svg"><img src="assets/brand/poster-nation.svg" width="600" height="800" loading="lazy" decoding="async" alt="Campaign poster on ivory: READ AHEAD. A Bloom Foundation initiative. Different stories. Shared futures. Together, a Nation of Readers. Trinidad &amp; Tobago / 2027."></a></li>
+      <li class="poster"><a href="assets/brand/poster-child.svg"><img src="assets/brand/poster-child.svg" width="600" height="800" loading="lazy" decoding="async" alt="Campaign poster on forest green: READ AHEAD. A Bloom Foundation initiative. Big dreams start with small words. Every Child Reading. Reading / Rights / Opportunity."></a></li>
+      <li class="poster"><a href="assets/brand/poster-school.svg"><img src="assets/brand/poster-school.svg" width="600" height="800" loading="lazy" decoding="async" alt="Campaign poster on lime: READ AHEAD. A Bloom Foundation initiative. Great readers need great support. Every School Supporting. Support / Teaching / Inclusion."></a></li>
+      <li class="poster"><a href="assets/brand/poster-community.svg"><img src="assets/brand/poster-community.svg" width="600" height="800" loading="lazy" decoding="async" alt="Campaign poster on blue: READ AHEAD. A Bloom Foundation initiative. It takes a nation to raise a reader. Every Community Partnering. Partnership / Access / Belonging."></a></li>
+    </ul>
   </div>
+</section>
 
-  <figure class="osd">
-    <figcaption class="wrap osd__cap"><span class="osd__cap-how">Read from top to bottom.</span> <span class="vh">How value extends outward: the READ AHEAD. campaign leads to the Bloom Reading Futures 2030 strategy, which is carried by Bloom OS. In Bloom OS, Bloom Read delivers, EduTrend informs and Bloom BSC directs, all on Bloom Core. A six-stage cycle connects them, and the value reaches the child, the school, the community, and the Board and funders through authorised aggregate reports. Proposed phasing runs from 2027 to 2030.</span></figcaption>
-    <ol class="osd__flow" role="list">
+<section class="os" id="bloom-os">
+  <div class="wrap">
+    <div class="acc-head">
+      <h2 class="h2">What might come later</h2>
+      <p class="lede">Paper comes first. Bloom OS is an idea for a digital system that schools could use one day. It is not part of the two-class pilot.</p>
+      <p class="os__status">Proposed. Not yet built, funded or endorsed.</p>
+      <p class="os__own">Its ownership, and any financial interest in it, must be declared before it is linked to this project.</p>
+    </div>
+      <div class="accordion" id="later">
+        <details class="accordion-item" id="bloom-os-plan">
+          <summary class="accordion-button collapsed"><span class="acc-t">See the Bloom OS idea in full</span> <span class="acc-d">How the parts would fit together, if it is ever built</span></summary>
+          <div class="accordion-body">
+<p>Bloom OS would be one connected system. Bloom Read would deliver, EduTrend would inform and Bloom BSC would direct.</p>
+<div class="osd">
+<ol class="osd__flow" role="list">
       <li class="osd__band">
         <div class="wrap grid">
           <h3 class="osd__step"><span class="osd__n">01</span> The campaign</h3>
@@ -273,7 +605,7 @@
           <div class="osd__body">
             <p class="osd__note">Conditional strategy: further work only after evidence gates. Any programme expansion follows the 2028 independent evaluation and a Board decision.</p>
             <ol class="osd__phases" role="list">
-              <li><p class="osd__yr">2027 <span>Reading</span></p><p>Validate reading improvement, intervention management and institutional reporting.</p></li>
+              <li><p class="osd__yr">2027 <span>Reading</span></p><p>Paper first. The two-class pilot uses no software.</p></li>
               <li><p class="osd__yr">2028 <span>Schools</span></p><p>Wider school improvement, inclusion and professional development, if demand is demonstrated.</p></li>
               <li><p class="osd__yr">2029 <span>Connect</span></p><p>Authorised integrations, community partnerships and education board infrastructure.</p></li>
               <li><p class="osd__yr">2030+ <span>Caribbean</span></p><p>Explore regional expansion and international development reporting.</p></li>
@@ -282,194 +614,28 @@
         </div>
       </li>
     </ol>
-  </figure>
 
-  <div class="wrap grid os__safe">
-    <h3 class="osd__step os__safe-title">Safeguards</h3>
-    <ul class="os__safe-list" role="list">
-      <li>Professional educators determine support needs.</li>
-      <li>The system does not diagnose automatically or make high-stakes educational decisions.</li>
-      <li>Not a public school league table: it supports improvement, not punishment.</li>
-      <li>All data access requires role, lawful purpose and permission.</li>
-    </ul>
-    <p class="os__src">Summarised from the Bloom OS blueprint (December 2026). Names, stages and dates are proposals.</p>
-  </div>
-</section>
+</div>
+<h3 class="acc-h">Safeguards</h3>
+<ul class="ticks">
+<li>Professional educators would determine support needs.</li>
+<li>Any system would not diagnose automatically or make high-stakes educational decisions.</li>
+<li>It would not be a public school league table. It would support improvement, not punishment.</li>
+<li>All data access would require role, lawful purpose and permission.</li>
+</ul>
+<p class="os__src">Summarised from the Bloom OS blueprint (December 2026). Names, stages and dates are proposals.</p>
 
-<!-- Participation: three doors, each its own full-bleed band: head and schools blue, families white, partners blue -->
-<section class="join" id="get-involved">
-  <div class="join__head">
-    <div class="wrap grid">
-      <h2 class="h2">Find your place in the movement.</h2>
-      <p class="lede">Three ways in, for schools, families and partners.</p>
-    </div>
-  </div>
-
-  <div class="routes">
-    <div class="route route--schools" id="schools">
-      <div class="wrap route__grid">
-        <p class="route__who kicker">For schools</p>
-        <h3 class="route__title">Build a reading culture. Support every reader.</h3>
-        <div class="route__body">
-          <p>Reading leads, coaching and Caribbean texts for whole-school reading, beginning with a small proposed pilot.</p>
-          <div class="route__cta"><span class="tag">Preview</span>
-            <details class="route__preview"><summary class="btn btn--lime">Register interest</summary>
-            <p class="route__note">Registration opens when the campaign is approved. This preview does not collect any information.</p></details>
           </div>
-        </div>
+        </details>
       </div>
-    </div>
-
-    <div class="route route--families" id="families">
-      <div class="wrap route__grid">
-        <p class="route__who kicker">For families</p>
-        <h3 class="route__title">Share a story. Make time to read together.</h3>
-        <div class="route__body">
-          <p>Ideas for reading at home that value the way your family speaks, including Trinidadian dialect, while building Standard English.<a class="src" href="sources.html#E21">Source E21</a></p>
-          <div class="route__cta"><span class="tag">Preview</span>
-            <details class="route__preview"><summary class="btn btn--forest">Explore reading ideas</summary>
-            <p class="route__note">Reading ideas will be published when the campaign is approved.</p></details>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="route route--partners" id="community">
-      <div class="wrap route__grid">
-        <p class="route__who kicker route__who--partners">For partners</p>
-        <h3 class="route__title">Open doors to reading.</h3>
-        <div class="route__body">
-          <p>Libraries, businesses, universities and community groups can lend time, books and expertise. Every partnership will be agreed openly; none is presumed.</p>
-          <div class="route__cta"><span class="tag">Preview</span>
-            <details class="route__preview"><summary class="btn btn--ivory">Become a partner</summary>
-            <p class="route__note">Partnership conversations open when the campaign is approved. No partner is announced or implied on this site.</p></details>
-          </div>
-        </div>
-        <p class="routes__note">These are previews: nothing on this page collects or sends information.</p>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- Stories: one poster at scale, honest photography placeholders, a poster rail (no carousel) -->
-<section class="stories">
-  <div class="wrap grid stories__grid">
-    <div class="stories__intro">
-      <h2 class="h2">Stories from home. Possibilities beyond.</h2>
-      <p class="lede">The movement will celebrate Caribbean stories, authors and illustrators. Until real stories are ready, the campaign posters carry its voice.</p>
-      <p class="pending"><strong>Story features coming soon.</strong> We will only publish real stories, with consent. Photography pending.</p>
-    </div>
-    <figure class="feature-poster">
-      <img src="assets/brand/poster-nation.svg" width="600" height="800" loading="lazy" decoding="async" alt="Campaign poster on ivory: READ AHEAD. A Bloom Foundation initiative. Different stories. Shared futures. Together, a Nation of Readers. Trinidad &amp; Tobago / 2027.">
-      <figcaption>Nation poster</figcaption>
-    </figure>
-    <ul class="poster-rail" role="list">
-      <li><figure class="poster">
-        <a href="assets/brand/poster-child.svg"><img src="assets/brand/poster-child.svg" width="600" height="800" loading="lazy" decoding="async" alt="Campaign poster on forest green: READ AHEAD. A Bloom Foundation initiative. Big dreams start with small words. Every Child Reading. Reading / Rights / Opportunity."></a>
-        <figcaption>Child poster</figcaption></figure></li>
-      <li><figure class="poster">
-        <a href="assets/brand/poster-school.svg"><img src="assets/brand/poster-school.svg" width="600" height="800" loading="lazy" decoding="async" alt="Campaign poster on lime: READ AHEAD. A Bloom Foundation initiative. Great readers need great support. Every School Supporting. Support / Teaching / Inclusion."></a>
-        <figcaption>School poster</figcaption></figure></li>
-      <li><figure class="poster">
-        <a href="assets/brand/poster-community.svg"><img src="assets/brand/poster-community.svg" width="600" height="800" loading="lazy" decoding="async" alt="Campaign poster on blue: READ AHEAD. A Bloom Foundation initiative. It takes a nation to raise a reader. Every Community Partnering. Partnership / Access / Belonging."></a>
-        <figcaption>Community poster</figcaption></figure></li>
-    </ul>
-    <div class="frames">
-      <figure class="frame">
-        <div class="frame__art" aria-hidden="true"></div>
-        <figcaption><span class="frame__label">Photograph pending — to be commissioned locally with consent</span> <span class="frame__brief"><span class="vh">Shot brief: </span>Standard 1 reader with a Caribbean picture book, own classroom, natural light, eye-level</span></figcaption>
-      </figure>
-      <figure class="frame">
-        <div class="frame__art" aria-hidden="true"></div>
-        <figcaption><span class="frame__label">Photograph pending — to be commissioned locally with consent</span> <span class="frame__brief"><span class="vh">Shot brief: </span>A family member reading aloud with a child at home, evening light, eye-level</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- Rights and partners -->
-<section class="rights">
-  <div class="wrap grid">
-    <h2 class="h2 rights__title">Global commitments. Caribbean solutions. Local action.</h2>
-    <div class="rights__col">
-      <h3 class="h3">Global commitments</h3>
-      <dl class="instruments">
-        <div>
-          <dt>UN Convention on the Rights of the Child</dt>
-          <dd>Ratified by Trinidad and Tobago in 1991. Articles 28 and 29 set out the right to education and its aims; Article 17 covers children’s books, and Article 31 cultural life and play.<span class="src">Sources <a href="sources.html#R01"><span class="vh">Source </span>R01</a>, <a href="sources.html#R10"><span class="vh">Source </span>R10</a>, <a href="sources.html#R12"><span class="vh">Source </span>R12</a>, <a href="sources.html#R13"><span class="vh">Source </span>R13</a>, <a href="sources.html#R15"><span class="vh">Source </span>R15</a></span></dd>
-        </div>
-        <div>
-          <dt>Convention on the Rights of Persons with Disabilities</dt>
-          <dd>Ratified by Trinidad and Tobago in 2015. Article 24 commits to inclusive education. <span class="src">Sources <a href="sources.html#R02"><span class="vh">Source </span>R02</a>, <a href="sources.html#R16"><span class="vh">Source </span>R16</a></span></dd>
-        </div>
-        <div>
-          <dt>Sustainable Development Goals 4, 10 and 17</dt>
-          <dd>Quality education (targets 4.1 and 4.5), reduced inequalities (10.2) and partnerships (17.17).<span class="src">Sources <a href="sources.html#S01"><span class="vh">Source </span>S01</a>, <a href="sources.html#S03"><span class="vh">Source </span>S03</a>, <a href="sources.html#S06"><span class="vh">Source </span>S06</a>, <a href="sources.html#S07"><span class="vh">Source </span>S07</a></span></dd>
-        </div>
-      </dl>
-    </div>
-    <div class="rights__col">
-      <h3 class="h3">Caribbean solutions</h3>
-      <p>Caribbean stories, authors and illustrators. Books in accessible formats. Respect for home languages while building Standard English literacy, co-designed with schools, families and children.</p>
-    </div>
-    <div class="rights__col">
-      <h3 class="h3">Local action</h3>
-      <p>Schools, families, libraries and community groups working together around each child, with progress measured locally and reported as local.</p>
-    </div>
-    <div class="primary-texts">
-      <h3 class="kicker">Primary texts</h3>
-      <ul role="list">
-        <li><a class="ext" href="https://www.unicef.org/child-rights-convention/convention-text" rel="noopener">Read the Convention on the Rights of the Child<span class="vh"> (UNICEF website)</span></a></li>
-        <li><a class="ext" href="https://social.desa.un.org/issues/disability/resources/handbook-for-parliamentarians/annex-i-convention-on-the-rights-of" rel="noopener">Read the Convention on the Rights of Persons with Disabilities<span class="vh"> (UN DESA website)</span></a></li>
-        <li><a class="ext" href="https://sdgs.un.org/goals/goal4" rel="noopener">Goal 4<span class="vh"> on the UN website</span></a></li>
-        <li><a class="ext" href="https://sdgs.un.org/goals/goal10" rel="noopener">Goal 10<span class="vh"> on the UN website</span></a></li>
-        <li><a class="ext" href="https://sdgs.un.org/goals/goal17" rel="noopener">Goal 17<span class="vh"> on the UN website</span></a></li>
-      </ul>
-    </div>
-    <p class="rights__disclaimer">READ AHEAD. is inspired by and aligned with these frameworks. It is not endorsed or funded by, or affiliated with, the United Nations, any government or any partner organisation. No UN emblem or official SDG icons are used. <span class="src">Sources <a href="sources.html#B01"><span class="vh">Source </span>B01</a>, <a href="sources.html#B02"><span class="vh">Source </span>B02</a></span></p>
-  </div>
-</section>
-
-<!-- Prospectus: the publication as an object, with a contents rail into the reader -->
-<section class="prospectus" id="resources">
-  <div class="wrap grid">
-    <figure class="cover">
-      <picture>
-        <source type="image/webp" srcset="assets/brand/prospectus-cover-460.webp 460w, assets/brand/prospectus-cover-920.webp 920w" sizes="(min-width: 1024px) 420px, (min-width: 640px) 34vw, calc(100vw - 96px)">
-        <img src="assets/brand/prospectus-cover.jpg" width="640" height="906" loading="lazy" decoding="async" alt="Cover of the Board prospectus">
-      </picture>
-    </figure>
-    <div class="prospectus__body">
-      <p class="status">Board discussion draft</p>
-      <h2 class="h2">Bloom Reading Futures 2030: the Board prospectus</h2>
-      <p>This seven-page prospectus is shared with the Bloom Foundation Board for review. It is a discussion draft, not an approved plan: pilot figures are planning assumptions, costs are left out while they are checked, and nothing is funded or committed.</p>
-      <div class="actions">
-        <a class="btn btn--lime" href="reader/index.html" rel="nofollow">Open the Board prospectus</a>
-        <a class="btn btn--ivory-line" href="reader/Bloom_Reading_Futures_2030_Prospectus.pdf" rel="nofollow">Download the Board PDF <span class="btn__meta">(7 pages, A4)</span></a>
-      </div>
-      <p class="prospectus__src">Every external fact on this page carries a reference to the <a href="sources.html">source register</a>, checked 5&nbsp;December 2026.</p>
-    </div>
-    <div class="contents">
-      <h3 class="kicker contents__title">Contents</h3>
-      <ol class="contents__rail" role="list">
-        <li><a href="reader/index.html#page-1" rel="nofollow"><img src="reader/assets/thumbs/page-1.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">01</span> Vision<span class="vh">, page 1 of the Board prospectus</span></span></a></li>
-        <li><a href="reader/index.html#page-2" rel="nofollow"><img src="reader/assets/thumbs/page-2.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">02</span> Why now<span class="vh">, page 2 of the Board prospectus</span></span></a></li>
-        <li><a href="reader/index.html#page-3" rel="nofollow"><img src="reader/assets/thumbs/page-3.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">03</span> A right to education<span class="vh">, page 3 of the Board prospectus</span></span></a></li>
-        <li><a href="reader/index.html#page-4" rel="nofollow"><img src="reader/assets/thumbs/page-4.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">04</span> How Bloom works<span class="vh">, page 4 of the Board prospectus</span></span></a></li>
-        <li><a href="reader/index.html#page-5" rel="nofollow"><img src="reader/assets/thumbs/page-5.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">05</span> Action<span class="vh">, page 5 of the Board prospectus</span></span></a></li>
-        <li><a href="reader/index.html#page-6" rel="nofollow"><img src="reader/assets/thumbs/page-6.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">06</span> Investment<span class="vh">, page 6 of the Board prospectus</span></span></a></li>
-        <li><a href="reader/index.html#page-7" rel="nofollow"><img src="reader/assets/thumbs/page-7.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">07</span> Decision<span class="vh">, page 7 of the Board prospectus</span></span></a></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- Closing -->
 <section class="closing">
   <div class="wrap grid">
     <h2 class="closing__title">Together, a Nation of Readers.</h2>
     <p class="closing__values">Read. Belong. Flourish.</p>
-    <a class="btn btn--forest closing__cta" href="#get-involved">Join the movement</a>
+    <a class="btn btn--forest closing__cta" href="#documents">Read the documents</a>
     <svg class="closing__arrow" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><path d="M25 135 L135 25 M52.5 25 H135 V107.5"/></svg>
   </div>
 </section>
@@ -485,9 +651,9 @@
     </div>
     <div class="footer__notes">
       <div id="contact"><h2>Contact</h2><p>Contact details will be published when the campaign is approved.</p></div>
-      <div id="accessibility"><h2>Accessibility</h2><p>We aim for WCAG 2.2 AA; tested so far in Chromium only. In those tests the page works with a keyboard, reflows to 320 pixels and respects reduced-motion settings. Campaign posters have text descriptions, and the evidence chart has a table.</p></div>
+      <div id="accessibility"><h2>Accessibility</h2><p>We aim for WCAG 2.2 AA; tested so far in Chromium only. In those tests the page works with a keyboard, reflows to 320 pixels, respects reduced-motion settings and opens every section without JavaScript. Campaign posters have text descriptions, and the evidence chart has a table. The PDFs have not been fully tested with a screen reader.</p></div>
       <div id="privacy"><h2>Privacy</h2><p>This page sets no cookies, runs no analytics or tracking and collects no personal information. Nothing you select is sent anywhere.</p></div>
-      <div id="terms"><h2>Terms</h2><p>Content is shared for information while the campaign is proposed. Typefaces are Noto Sans and Noto Sans Display, under the SIL Open Font License.</p></div>
+      <div id="terms"><h2>Terms</h2><p>Content is shared for information while the campaign is proposed. Typefaces are Noto Sans and Noto Sans Display, under the SIL Open Font License. The accordions and menu use Bootstrap, under the MIT License. The picture of children reading, also on the pilot document covers, is an illustration made with ChatGPT.</p></div>
     </div>
     <nav class="footer__nav" aria-label="Footer">
       <ul role="list">
@@ -496,6 +662,8 @@
         <li><a href="#terms">Terms</a></li>
         <li><a href="sources.html">Source register</a></li>
         <li><a href="reader/index.html" rel="nofollow">Board prospectus</a></li>
+        <li><a href="#pilot">The pilot</a></li>
+        <li><a href="#documents">Documents</a></li>
       </ul>
     </nav>
     <p class="footer__status">READ AHEAD. is a proposed Bloom Foundation campaign. The name is not yet trademark-cleared and the Year of Reading, from September 2027, is a proposal. Nothing is funded, endorsed or committed by any government, the United Nations or any partner.</p>
