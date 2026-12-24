@@ -152,12 +152,11 @@ const server = http.createServer((req, res) => {
     rec("404: page styled and footer carries the copyright line", await b.evalJS('document.body.classList.contains("notfound") && getComputedStyle(document.querySelector(".masthead")).backgroundColor!=="rgba(0, 0, 0, 0)" && /© 2026 The Bloom Foundation/.test(document.querySelector("footer").textContent)'));
   }, true);
   const figs = async name => {
-    const f = await b.evalJS(`(()=>{const bars=[...document.querySelectorAll(".bars .bar")].map(e=>getComputedStyle(e).width);
-      const sw=getComputedStyle(document.querySelector(".mix-labels .sw.mx1")).backgroundColor;
-      return {rects:document.querySelectorAll(".mix-bar rect").length, bars, sw, hb:[...document.querySelectorAll(".hbars .hb")].map(e=>getComputedStyle(e).width),
+    const f = await b.evalJS(`(()=>{const sw=getComputedStyle(document.querySelector(".src-row li.hl")).backgroundColor;
+      return {boxes:document.querySelectorAll(".src-row li").length, sw, hb:[...document.querySelectorAll(".hbars .hb")].map(e=>getComputedStyle(e).width),
         x:getComputedStyle(document.querySelector(".treaties li.ty-1991")).getPropertyValue("--x").trim(), t:getComputedStyle(document.querySelector(".kb--t80")).getPropertyValue("--t").trim()}})()`);
-    rec(`${name}: charts and figure geometry render (6 mix rects incl. pattern, 9 budget bars with widths, lime swatch, TTNLA bars, treaty and target positions from CSS)`,
-      f.rects === 6 && f.bars.length === 9 && parseFloat(f.bars[0]) > parseFloat(f.bars[1]) && f.bars.every(w => parseFloat(w) > 0) && f.sw === "rgb(217, 246, 83)" && f.hb.length === 3 && f.hb.every(w => parseFloat(w) > 0) && f.x === "61.33%" && f.t === "80%", f);
+    rec(`${name}: charts and figure geometry render (5 funding-source boxes, lime highlight, TTNLA bars, treaty and target positions from CSS)`,
+      f.boxes === 5 && f.sw === "rgb(217, 246, 83)" && f.hb.length === 3 && f.hb.every(w => parseFloat(w) > 0) && f.x === "61.33%" && f.t === "80%", f);
   };
   await visit("reader single 1440", "/reader/index.html", 1440, 900, async () => {
     rec("reader: --s0 scale set by js/boot.js before paint, html.js", await b.evalJS('document.documentElement.classList.contains("js") && +getComputedStyle(document.documentElement).getPropertyValue("--s0") > 0'));

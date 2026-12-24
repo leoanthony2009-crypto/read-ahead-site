@@ -2,7 +2,7 @@
 
 Source for the READ AHEAD. landing page and the Bloom Reading Futures 2030 Board prospectus. Everything described is a proposal.
 
-Keep this repository private: the prospectus holds budget figures and a conflict of interest note.
+Keep this repository private: its history holds budget figures that are no longer published. The current files carry no costs.
 
 - `site/`: the files to publish. This is the only folder Netlify should serve (`netlify.toml`).
 - `reader/`: source, data and build tools for the prospectus. Its pages and PDF are copied into `site/reader/`.

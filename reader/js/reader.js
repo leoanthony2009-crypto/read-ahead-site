@@ -342,26 +342,20 @@
         if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow === "hidden" && el.clientWidth > 0) issues.push("clipX:" + (el.className || el.tagName));
       });
       // Fixed-height boxes must hold their text (no clipping or spill); direct labels must not collide.
-      Array.prototype.forEach.call(p.querySelectorAll(".gap-panel, .nest--child, .band-text, .cv-mast, .mix-labels, .treaties"), function (el) {
+      Array.prototype.forEach.call(p.querySelectorAll(".gap-panel, .nest--child, .band-text, .cv-mast, .treaties"), function (el) {
         var r = el.getBoundingClientRect();
         Array.prototype.forEach.call(el.querySelectorAll("p, li, span, b"), function (c) {
-          if (c.closest(".vh") || c.classList.contains("mlead") || c.classList.contains("cv-rule")) return;
+          if (c.closest(".vh") || c.classList.contains("cv-rule")) return;
           var cr = c.getBoundingClientRect(); if (!cr.height) return;
           if (cr.bottom > r.bottom + 1.5) issues.push("spill:" + (c.className || c.tagName) + " in " + el.className.split(" ")[0] + " by " + Math.round(cr.bottom - r.bottom));
         });
       });
-      [".ml", ".treaties > li", ".closing > .close-line, .closing > .close-copy"].forEach(function (sel) {
+      [".treaties > li", ".closing > .close-line, .closing > .close-copy"].forEach(function (sel) {
         var els = Array.prototype.slice.call(p.querySelectorAll(sel)), rs = els.map(function (e) { return e.getBoundingClientRect(); });
         for (var i = 0; i < rs.length; i++) for (var j = i + 1; j < rs.length; j++) {
           var a = rs[i], b = rs[j];
           if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) issues.push("collide:" + sel + " " + i + "/" + j);
         }
-      });
-      // Leaders must not cross a label they do not belong to
-      var leads = Array.prototype.slice.call(p.querySelectorAll(".mlead")), labs = Array.prototype.slice.call(p.querySelectorAll(".ml"));
-      leads.forEach(function (l, i) {
-        var lr = l.getBoundingClientRect();
-        labs.forEach(function (lab, j) { if (i === j) return; var r = lab.getBoundingClientRect(); if (lr.left > r.left && lr.left < r.right && lr.bottom > r.top + 1 && lr.top < r.bottom) issues.push("leader " + i + " crosses label " + j); });
       });
       // spare height: free space above the Notes strip (or the closing band)
       var anchor = p.querySelector(".page > .notes") || p.querySelector(".closing");

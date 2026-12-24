@@ -128,7 +128,7 @@ const hash = b => b.evalJS("location.hash");
     rec("Running header: section on pages 2–7, document line on pages 2, 4 and 6", await b.evalJS('document.querySelectorAll(".runhead .rh-sec").length===6 && [...document.querySelectorAll(".runhead .rh-doc")].map(s=>s.closest(".page").dataset.page).join()==="2,4,6" && [...document.querySelectorAll(".runhead .rh-doc")].every(s=>s.textContent==="READ AHEAD. · Bloom Reading Futures 2030 · Board discussion draft")'));
     rec("Every image has alt; logos are the supplied SVGs", await b.evalJS('[...document.images].every(i=>i.hasAttribute("alt")) && [...document.querySelectorAll("img.cv-logo, img.close-logo, .rbar-home img")].every(i=>/assets\\/brand\\/read-ahead-(primary|reverse)\\.svg$/.test(i.src))'));
     rec("All images load (naturalWidth > 0; lazy Contents thumbnails excepted)", await b.evalJS('Promise.all([...document.images].filter(i=>i.loading!=="lazy").map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>[...document.images].filter(i=>i.loading!=="lazy").every(i=>i.naturalWidth>0))'));
-    rec("Charts: SVG charts have title+desc; budget table rendered (9 lines + total; one combined staffing line)", await b.evalJS('[...document.querySelectorAll("svg[role=img]")].every(s=>s.querySelector("title")&&s.querySelector("desc")) && document.querySelectorAll("#budgetTable tbody tr").length===10'));
+    rec("Charts: SVG charts have title+desc; p6 needs table has 5 areas; 5 possible funding sources", await b.evalJS('[...document.querySelectorAll("svg[role=img]")].every(s=>s.querySelector("title")&&s.querySelector("desc")) && document.querySelectorAll(".needs tbody tr").length===5 && document.querySelectorAll(".src-row li").length===5'));
     rec("Old working name 'Trinidad & Tobago Reads' absent from the page", await b.evalJS('!document.body.textContent.includes("Tobago Reads")'));
     await b.evalJS('document.activeElement.blur()'); await b.key("Tab", "Tab", 9); await b.key("Tab", "Tab", 9);
     rec("Visible focus (keyboard): 3px outline on reader controls", await b.evalJS('(s=>s.outlineStyle!=="none"&&parseFloat(s.outlineWidth)>=3)(getComputedStyle(document.activeElement))'));
@@ -220,13 +220,13 @@ const hash = b => b.evalJS("location.hash");
     rec("S3: live region names the page title in plain text", st4 === "Page 4 of 7: The child at the centre", st4);
     rec("S4: every source tag's accessible name contains its visible text", await b.evalJS('[...document.querySelectorAll("a.src")].every(a=>(a.getAttribute("aria-label")||a.textContent).includes(a.textContent.trim()))'));
     const raw = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-    rec("S2: budget rows (10 lines + total) and funding mix are static HTML", (raw.split("<!--bake:budget-->")[1] || "").split("<!--/bake:budget-->")[0].split("<tr").length - 1 >= 10 && />Total</.test(raw) && raw.includes('<!--bake:mix--><div class="mix-wrap"><svg'));
+    rec("S2: needs table and funding sources are static HTML", /<table class="needs"/.test(raw) && /<ul class="src-row"/.test(raw));
     await b.send("Emulation.setScriptExecutionDisabled", { value: true });
     await b.open(U, 390, 844, { wait: 400 });
-    const nj = await b.send("Runtime.evaluate", { expression: 'JSON.stringify({sw: document.documentElement.scrollWidth, pages: [...document.querySelectorAll(".page")].filter(p => p.getBoundingClientRect().height > 300).length, rows: document.querySelectorAll("#budgetTable tbody tr").length})', returnByValue: true });
+    const nj = await b.send("Runtime.evaluate", { expression: 'JSON.stringify({sw: document.documentElement.scrollWidth, pages: [...document.querySelectorAll(".page")].filter(p => p.getBoundingClientRect().height > 300).length, rows: document.querySelectorAll(".needs tbody tr").length})', returnByValue: true });
     await b.send("Emulation.setScriptExecutionDisabled", { value: false });
     const njv = JSON.parse(nj.result.value);
-    rec("S2: without JavaScript at 390px all 7 pages reflow, no sideways scroll, budget rows present", njv.sw <= 390 && njv.pages === 7 && njv.rows >= 10, njv);
+    rec("S2: without JavaScript at 390px all 7 pages reflow, no sideways scroll, needs table present", njv.sw <= 390 && njv.pages === 7 && njv.rows === 5, njv);
     await b.open(U + "?view=single", 1440, 900, { wait: 400, motion: "no-preference" });
     await b.evalJS('document.getElementById("next").click()');
     const an = await b.evalJS('(f=>({n:getComputedStyle(f).animationName,d:parseFloat(getComputedStyle(f).animationDuration)*1000}))(document.querySelector(".frame:not([hidden]).turn-next")||document.querySelector(".frame.turn-next")||document.body)');
@@ -282,7 +282,7 @@ const hash = b => b.evalJS("location.hash");
     rec("O-d: Spreads with Fit page in a short window (1440×700) keep the 0.75 floor and fit the width", sp42b.spread && !sp42b.fit && sp42b.s > 0.85, sp42b);
     await b.open(U, 1440, 900, { wait: 300 });
     rec("O-g: no '01 Vision' kicker on the cover; the cover title is the first heading on page 1", await b.evalJS('!document.querySelector("#page-1 .cv-kicker") && !/01\\s*Vision/.test(document.getElementById("page-1").textContent) && document.querySelector("#page-1 h2, #page-1 h3").id==="p1-title"'));
-    rec("v4.2: p6 Notes strip carries the rounding note; the p6 Leadership paragraph is gone", await b.evalJS('/Shares are rounded to one decimal place, so they may not add to exactly 100%\\./.test(document.querySelector("#page-6 > .notes").textContent) && !document.querySelector("#page-6 .coi") && !/Paid professional leadership/.test(document.getElementById("page-6").textContent)'));
+    rec("v5.0: no money amounts anywhere in the reader; pilot is one class in each of two schools", await b.evalJS('!/TT\\$|\\d{2,3},\\d{3}|six-school|six schools/i.test(document.getElementById("book").textContent) && /one class in each of two schools/.test(document.getElementById("page-5").textContent)'));
     /* ---------- v4.5 highlight system (sharpened tables and diagrams) ---------- */
     await b.open(U + "?print", 1000, 1200, { wait: 500, media: "print" });
     const hs = await b.evalJS(`(() => {
@@ -295,17 +295,15 @@ const hash = b => b.evalJS("location.hash");
       const nth = k => seq.filter(t => t.startsWith(k)).map(t => +t.split(" ")[1]);
       const inOrder = a => a.every((n, i) => n === i + 1);
       const stray = [...document.querySelectorAll(".page .hl")].filter(h => !h.closest(".hl-fig")).length;
-      const amts = [...document.querySelectorAll("#budgetTable tbody .amt")].map(a => Math.round(a.getBoundingClientRect().right * 2) / 2);
-      const tot = getComputedStyle(document.querySelector("#budgetTable .total th"));
-      const head = getComputedStyle(document.querySelector("#budgetTable thead th"));
+      const head = getComputedStyle(document.querySelector(".needs thead th"));
       const os = document.querySelector("#page-4 .osx");
       return { n: figs.length, rows, seq, figs: nth("Figure"), tables: nth("Table"), inOrder: inOrder(nth("Figure")) && inOrder(nth("Table")), stray,
-        amtAligned: Math.max(...amts) - Math.min(...amts) <= 1, total: tot.borderTopStyle + " " + tot.fontWeight, head: head.backgroundColor + " / " + head.color + " / " + head.position,
+        head: head.backgroundColor + " / " + head.color + " / " + head.position,
         os: os ? { label: /Proposed digital infrastructure\. Not yet built, funded or endorsed\./.test(os.textContent), money: /TT\$|\d{2},\d{3}/.test(os.textContent), engines: [...os.querySelectorAll(".osx-row li")].map(l => l.textContent.trim()).join(" | "), stages: os.querySelectorAll(".osx-cycle > span:not(.vh):not(.osx-back)").length } : null };
     })()`);
     rec("v4.5: every numbered table and chart has exactly one lime highlight (class hl), and no highlight sits outside them", hs.rows.every(r => r.hl === 1 && r.lime) && hs.stray === 0 && hs.n === 14, hs.rows.filter(r => r.hl !== 1 || !r.lime).concat([{ stray: hs.stray, n: hs.n }]));
     rec("v4.5: every numbered table and chart carries one number chip; Figures 1–9 and Tables 1–5 run in reading order", hs.rows.every(r => r.no.length === 1) && hs.inOrder && hs.figs.length === 9 && hs.tables.length === 5, hs.seq.join(", "));
-    rec("v4.5: p6 budget table: visible forest header band, amounts right-aligned in one column, total bold over a double rule", hs.amtAligned && /^double (700|bold)$/.test(hs.total) && hs.head.startsWith("rgb(24, 63, 50) / rgb(244, 238, 226)") && !/absolute/.test(hs.head), { amt: hs.amtAligned, total: hs.total, head: hs.head });
+    rec("v5.0: p6 needs table: visible forest header band", hs.head.startsWith("rgb(24, 63, 50) / rgb(244, 238, 226)") && !/absolute/.test(hs.head), hs.head);
     rec("v4.5: p4 Figure 5 Bloom OS: labelled proposed and not built, funded or endorsed; no money; three engines on Bloom Core; six-stage cycle", !!hs.os && hs.os.label && !hs.os.money && hs.os.stages === 6 && /^Bloom Read delivers \| EduTrend informs \| Bloom BSC directs \| All on Bloom Core$/.test(hs.os.engines), hs.os);
     await b.open(U, 390, 844, { wait: 400 });
     const os390 = await b.evalJS('(o=>{const r=o.getBoundingClientRect(); return {w:Math.round(r.width), sw:document.documentElement.scrollWidth, cells:[...o.querySelectorAll(".osx-row li")].every(l=>l.scrollWidth<=l.clientWidth+1), px:parseFloat(getComputedStyle(o.querySelector(".osx-row li")).fontSize)}})(document.querySelector("#page-4 .osx"))');

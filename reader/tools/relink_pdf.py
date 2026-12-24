@@ -3,7 +3,7 @@
 (file:///…/reader/sources.html#E01), which break once the PDF is shared or downloaded on its own.
 Every /URI that points into this folder is rewritten to BASE + path (and links into the parent folder to
 SITE + path), so a source tag in a downloaded PDF opens the register entry on the live site:
-    https://unique-bienenstitch-3cf709.netlify.app/reader/sources.html#E01
+    https://curious-lolly-e5784c.netlify.app/reader/sources.html#E01
 Change BASE (and SITE) here if the site moves; it is the only place the address is set.
 Each rewritten link also gets a /Contents description (PDF/UA: links need alternate text).
 Bookmarks: Chrome drops the space at a soft line break in heading text ("Nationof Readers"), so each
@@ -16,7 +16,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, TextStringObject, StreamObject
 from xml.sax.saxutils import escape as xesc
 
-BASE = "https://unique-bienenstitch-3cf709.netlify.app/reader/"   # the reader folder on the live site
+BASE = "https://curious-lolly-e5784c.netlify.app/reader/"   # the reader folder on the live site
 SITE = BASE.rsplit("/reader/", 1)[0] + "/"                         # the landing page (parent folder)
 
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

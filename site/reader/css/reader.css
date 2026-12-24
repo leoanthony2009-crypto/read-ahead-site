@@ -436,94 +436,27 @@ a.src:hover { background: var(--lime); }
 .outcomes-line .fig-k { margin-bottom: 2px; }
 .p5-right .board-note { margin-top: 14px; display: block; }
 
-/* ===================== Page 6: one number, one bar ===================== */
-.page[data-page="6"] .opener h2 { margin-bottom: 0; }
-.money { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 6px; align-items: start; }
-.money-main { grid-column: 1 / 5; padding-top: 8px; border-top: 3px solid var(--lime); }
-.fig-n--hero .n { font-size: 80px; line-height: .82; letter-spacing: -.015em; }
-.fig-n--hero .l { font: 700 var(--b)/1.3 var(--text); color: var(--forest); margin-top: 8px; }
-.money .standfirst { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 8px; }
-.money .dek { grid-column: 1 / 2; padding-top: 0; border-top: 0; font-size: var(--b); line-height: 1.25; }
-.money .lead { grid-column: 2 / -1; padding-top: 0; border-top: 0; }
-.money-2 { grid-column: 5 / -1; border-top: 3px solid var(--forest); }
-.money-2 .fig-n { padding: 3px 0 4px; border-bottom: 1px solid var(--rule); }
-.money-2 .n { font: 700 21.33px/1 var(--display); font-stretch: 87.5%; }
-.money-2 .l { margin: 1px 0 0; }
-.mix { margin-top: 10px; }
-.mix > .fig-k { display: flex; align-items: baseline; gap: 12px; }
-.mix-no { font: 700 var(--tab)/1.3 var(--text); color: var(--forest); }
-.mix-wrap { line-height: 0; margin-top: 4px; }
-.mix-bar { display: block; width: 100%; height: 48px; overflow: visible; }
-.mix-chart { position: relative; }
-.mix-labels { position: relative; height: 42px; }
-.ml { position: absolute; max-width: 22%; padding-top: 2px; font: 400 var(--tab)/1.22 var(--text); }
-.ml b { display: block; color: var(--forest); }
-.ml--t0 { top: 8px; } .ml--r { text-align: right; max-width: 30%; }
-.ml--tup { bottom: calc(100% + 58px); max-width: none; white-space: nowrap; }
-.ml--tup b { display: inline; }
-.ml .sw { display: none; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; outline: 1px solid var(--forest); }
-.sw--hatch { background-image: repeating-linear-gradient(45deg, var(--forest) 0 1.5px, transparent 1.5px 4px) !important; }
-.mlead { position: absolute; top: 0; width: 0; border-left: 1.5px solid var(--forest); }
-.mlead--t0 { height: 7px; } .mlead--tup { top: -58px; height: 6px; }
-.ml:nth-child(1) { left: 0 !important; }
-/* Figure geometry generated from js/data.js by tools/bake_static.js (v4.4: rules here, not style="" attributes,
-   so the Content-Security-Policy needs no 'unsafe-inline'). Do not edit between the markers. */
-/*bake:figures*/
-.bars .bar.bar--staffing { width: 100.00%; }
-.bars .bar.bar--coaching { width: 25.64%; }
-.bars .bar.bar--resources { width: 12.82%; }
-.bars .bar.bar--evaluation { width: 12.82%; }
-.bars .bar.bar--travel { width: 7.69%; }
-.bars .bar.bar--comms { width: 4.81%; }
-.bars .bar.bar--governance { width: 7.69%; }
-.bars .bar.bar--oncosts { width: 12.82%; }
-.bars .bar.bar--contingency { width: 18.43%; }
-.mix-labels .ml.mx1 { left: 0.00%; }
-.mix-labels .sw.mx1 { background: #D9F653; }
-.mix-labels .mlead.mx1 { left: 19.53%; }
-.mix-labels .ml.mx2 { left: 39.95%; }
-.mix-labels .sw.mx2 { background: #183F32; }
-.mix-labels .mlead.mx2 { left: 51.07%; }
-.mix-labels .ml.mx3 { right: 21.90%; }
-.mix-labels .sw.mx3 { background: #7FA394; }
-.mix-labels .mlead.mx3 { left: 70.89%; }
-.mix-labels .ml.mx4 { left: 79.60%; }
-.mix-labels .sw.mx4 { background: #DFE8DE; }
-.mix-labels .mlead.mx4 { left: 86.81%; }
-.mix-labels .ml.mx5 { right: 0; }
-.mix-labels .sw.mx5 { background: #4F7A69; }
-.mix-labels .mlead.mx5 { left: 97.46%; }
-/*/bake:figures*/
-/* On screen, in the A4 views, the funding-mix labels are a five-column row in the flow under the bar, each with its
-   swatch, so they can grow with user text spacing without colliding (v4.1, N1). Print keeps the leader-line labels. */
-@media screen and (min-width: 760px) {
-  html:not(.print-preview):not(.is-narrow) .mix-labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 14px; height: auto; margin-top: 6px; }
-  html:not(.print-preview):not(.is-narrow) .ml, html:not(.print-preview):not(.is-narrow) .ml--r { position: static; max-width: none; text-align: left; white-space: normal; padding-top: 0; }
-  html:not(.print-preview):not(.is-narrow) .ml b { display: inline; }
-  html:not(.print-preview):not(.is-narrow) .ml .mv::before { content: ""; display: block; }
-  html:not(.print-preview):not(.is-narrow) .ml .sw { display: inline-block; }
-  html:not(.print-preview):not(.is-narrow) .mlead { display: none; }
-}
-.p6-body { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 6px; align-items: start; }
+/* ===================== Page 6: what the pilot would need, and possible sources ===================== */
+.page[data-page="6"] .opener h2 { margin-bottom: 12px; }
+.sources { margin-top: 24px; }
+.src-note { font: 400 var(--tab)/1.3 var(--text); color: var(--muted); margin-left: 6px; }
+.src-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+.src-row li { display: flex; align-items: center; min-height: 72px; padding: 8px 10px; border: 1px solid var(--forest); background: var(--sage); color: var(--forest); font: 700 var(--b)/1.25 var(--text); }
+.src-row li.hl { background: var(--lime); }
+.needs { width: 100%; margin-top: 4px; border-collapse: collapse; font: 400 var(--b)/1.32 var(--text); }
+.needs th, .needs td { padding: 9px 8px; text-align: left; vertical-align: top; }
+.needs thead th { padding: 3px 8px 2px; background: var(--forest); color: var(--ivory); font: 700 var(--tab)/1.3 var(--text); }
+.needs tbody th { width: 128px; font-weight: 700; color: var(--forest); }
+.needs tbody tr:nth-child(even) > * { background: rgba(24, 63, 50, .055); }
+.needs tbody tr.hl > * { background: var(--lime); color: var(--forest); }
+.board-note--p6 { margin-top: 24px; }
+.p6-body { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 26px; align-items: start; }
 .p6-main { grid-column: 1 / 5; }
-.bars { width: 100%; font: 400 var(--tab)/1.18 var(--text); }
-.bars th { text-align: left; font-weight: 400; padding: 1px 10px 1px 0; width: 236px; vertical-align: middle; }
-.bars .sub { color: var(--muted); }
-.bars .bar-cell { white-space: nowrap; padding: 1px 0; }
-.bars .bar { display: inline-block; height: 11px; background: var(--forest); vertical-align: middle; margin-right: 6px; }
-.bars .is-reserve .bar { background: repeating-linear-gradient(45deg, var(--forest) 0 2px, var(--ivory-deep) 2px 5px); }
-.bars .amt { font-variant-numeric: tabular-nums; }
-.bars .pct { width: 48px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); padding: 1px 0; }
-.bars .total th, .bars .total td { border-top: 1.5px solid var(--forest); font-weight: 700; color: var(--forest); padding-top: 3px; font-size: var(--b); }
-.bars .total .pct { color: var(--forest); }
-.fn-line { margin-top: 5px !important; }
 
 .side-notes { grid-column: 5 / -1; }
-.side-notes > * + * { margin-top: 8px; }
+.side-notes .fine + .fine { margin-top: 18px; }
 .side-notes .fine { line-height: 1.32; }
 .side-notes .fig-k { display: block; margin-bottom: 2px; padding-top: 5px; border-top: 1px solid var(--forest); }
-.board-note--side { display: block; margin-top: 8px; }
-.board-note--side .bn-label { margin-bottom: 1px; }
 .p6-low { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 22px; align-items: start; }
 /* v4.2: the p6 "Leadership" paragraph is gone (it repeated the p7 conflict-of-interest note), so the pathways run the
    full width at 11 pt, two items per row. */
@@ -594,7 +527,6 @@ a.src:hover { background: var(--lime); }
 .dash .fig-head { margin-bottom: 1px; }
 .road .fig-head { margin-bottom: 3px; }
 .tiers > .fig-no { vertical-align: baseline; }
-.mix > .fig-k .fig-no { margin-right: -6px; }
 .mark { background: var(--lime); color: var(--forest); padding: 0 .18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .decision .mark { font-weight: 700; }
 
@@ -664,26 +596,7 @@ a.src:hover { background: var(--lime); }
 .gate-out { display: table; margin-top: 8px !important; padding: 3px 6px 2px; background: var(--lime); color: var(--forest); }
 .gate { padding-bottom: 12px; }
 
-/* p6: the TT$632,500 hero is a lime-marker callout. Figure 8: the anchor sponsor segment is the lime highlight (baked).
-   Table 4: visible forest header band, amounts right-aligned in their own column before the bars, zebra rows, the
-   largest line (programme staffing) is the lime row, and the total is bold over a double rule. */
-.fig-n--hero .n { display: inline-block; position: relative; z-index: 0; }
-.fig-n--hero .n::before { content: ""; position: absolute; left: -4px; right: -6px; bottom: -3px; height: 34%; background: var(--lime); z-index: -1; }
-.bars thead th { background: var(--forest); color: var(--ivory); font-weight: 700; padding: 2px 6px 1px; text-align: left; }
-.bars thead th.amt-h { padding-left: 0; padding-right: 0; }
-.bars thead th.amt-h span { display: inline-block; width: 86px; margin-left: -20px; text-align: right; white-space: nowrap; }
-.bars thead th.pct { text-align: right; padding-right: 4px; color: var(--ivory); }
-.bars th { padding-left: 6px; width: 226px; }
-.bars .amt { display: inline-block; width: 66px; margin-right: 8px; text-align: right; font-variant-numeric: tabular-nums lining-nums; }
-.bars .bar-track { display: inline-block; width: calc(100% - 84px); vertical-align: middle; line-height: 0; }
-.bars .bar { margin-right: 0; }
-.bars .pct { padding-right: 4px; }
-.bars tbody tr:nth-child(even) > * { background: rgba(24, 63, 50, .055); }
-.bars tbody tr.hl > * { background: var(--lime); color: var(--forest); }
-.bars tbody tr.hl .sub { color: var(--forest); }
-.bars .total th, .bars .total td { border-top: 3px double var(--forest); background: transparent !important; }
-/* v4.5.1: the budget table's one highlight is the Total figure (lime marker), not any cost line. */
-.bars .total.hl .amt, .bars .total.hl .pct { background: var(--lime); color: var(--forest); box-shadow: none; }
+/* p6 Figure 8: the anchor sponsor box is the lime highlight. Table 4: forest header band, zebra rows, one lime row. */
 
 /* p7 Table 5: the 61–90 day band (investment case, report to the Board) is the lime highlight. Figure 9: 2028, the
    independent evaluation that decides expansion, is the highlight. */
@@ -735,10 +648,10 @@ a.src:hover { background: var(--lime); }
   .frame[hidden] { display: block; }
   .frame > .page, .js .frame > .page { position: static; transform: none; }
   .page { width: auto; height: auto; min-height: 0; overflow: visible; padding: 22px 18px 26px; outline: none; font-size: 16px; line-height: 1.55; border-bottom: 1px solid var(--rule); scroll-margin-top: 0; }
-  .page p, .page li, .page td, .page th, .fine, .td, .kl, .lead, .gap-b, .cover-sub, .board-note--cover p, .pdesc, .pmotto, .innov-list li, .ph p:last-child, .coi-note, .decision li, .stop, .close-line, .path-list li, .outcomes-line, .checks li, .road-cols li, .hz li, .risk-list li, .ml, .bars, .matrix, .sdg-list li, .treaties li, .charter-intro, .charter-foot, .ev, .fig-cap, .caveat, .scale, .dash-cap, .pull footer, .fig-n .l, .fig-n--hero .l, .money-2 .l { font-size: 16px; line-height: 1.5; }
+  .page p, .page li, .page td, .page th, .fine, .td, .kl, .lead, .gap-b, .cover-sub, .board-note--cover p, .pdesc, .pmotto, .innov-list li, .ph p:last-child, .coi-note, .decision li, .stop, .close-line, .path-list li, .outcomes-line, .checks li, .road-cols li, .hz li, .risk-list li, .matrix, .sdg-list li, .treaties li, .charter-intro, .charter-foot, .ev, .fig-cap, .caveat, .scale, .dash-cap, .pull footer, .fig-n .l { font-size: 16px; line-height: 1.5; }
   .fig-k, .bn-label, .notes, .notes p, .runhead, .mile, .st-all, .hz-note, .arc-note, .lai-note, .tiers-note, .dig-l, .band-text--digital .pl, .charter-k, .cv-kicker, .cv-top, .gap-s, .kpi-head, .innov-list .pl { font-size: 14.5px !important; line-height: 1.4; }
   a.src { font-size: 12.5px; padding: .25em .4em .2em; }
-  .g, .opener, .standfirst, .board-note, .notes, .p2-low, .p3-grid, .model, .p4-low, .p5-lower, .money, .p6-mid, .p6-low, .p7-low, .closing, .cv-foot, .cv-pledge, .lai, .band, .arc { display: block; }
+  .g, .opener, .standfirst, .board-note, .notes, .p2-low, .p3-grid, .model, .p4-low, .p5-lower, .p6-mid, .p6-low, .p7-low, .closing, .cv-foot, .cv-pledge, .lai, .band, .arc { display: block; }
   .page h2 { font-size: 40px !important; line-height: 1; margin-bottom: 14px; max-width: none !important; }
   .dek { font-size: 19px; margin-bottom: 10px; }
   .lead { font-size: 18px !important; }
@@ -795,16 +708,14 @@ a.src:hover { background: var(--lime); }
   .matrix td:nth-child(2) { width: auto; }
   .matrix, .matrix td, .matrix th { font-size: 14.5px; hyphens: auto; overflow-wrap: break-word; }
   .sdg-list { display: block; }
-  .ml--tup, .close-line span { white-space: normal; }
+  .close-line span { white-space: normal; }
   .treaties::after { display: none; }
   .page > .notes:not(.notes--cover),
   html:not(.print-preview) .page > .notes:not(.notes--cover) { position: static; margin: 28px 0 0; left: auto; right: auto; bottom: auto; }
   .p6-body, .p6-main, .side-notes, .p6-low { display: block; }
-  .side-notes, .board-note--side { margin-top: 22px; }
+  .side-notes { margin-top: 22px; }
   .decision ol, .risk-list { columns: auto; }
-  .money .standfirst, .money-main, .money-2, .road-cols, .hz, .path-list { display: block; }
-  .money .dek { margin-bottom: 8px; }
-  .money-2 { margin-top: 18px; }
+  .road-cols, .hz, .path-list { display: block; }
   .road-cols li + li, .hz li + li { margin-top: 14px; }
   .road-cols .days { margin-right: 0; }
   .hz { border-top: 0; padding-top: 0; }
@@ -842,25 +753,14 @@ a.src:hover { background: var(--lime); }
   .kpis .kb { grid-column: 1 / -1; grid-row: 2; }
   .kpis .kpi-head .kb-h { display: none; }
   /* p6 */
-  .fig-n--hero .n { font-size: min(72px, 15.5vw); }
-  .money-2 { margin-top: 18px; }
-  .money-2 .fig-n { grid-template-columns: 110px 1fr; }
   /* v4.1 (S10): each cost line is a full-width label over its bar, amount and share (no four-line label column) */
-  .bars, .bars tbody { display: block; }
-  .bars tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--rule); }
-  .bars tbody th { grid-column: 1 / -1; width: auto; white-space: normal; padding: 0 0 3px; }
-  .bars .bar-cell { white-space: nowrap; }
-  .bars .pct { width: auto; }
-  .bars tbody tr.total { border-top: 1.5px solid var(--forest); }
-  .bars .total th, .bars .total td { border-top: 0; padding-top: 0; }
-  .mix-labels { height: auto; margin-top: 10px; }
-  .ml, .ml--r { position: static; max-width: none; text-align: left; padding: 4px 0; }
-  .ml b { display: inline; margin-right: 6px; }
-  .ml .sw { display: inline-block; }
-  .mlead { display: none; }
-  .mix > .fig-k { display: block; }
-  .mix-no { display: block; margin: 8px 0 0; }
   .paths-head { display: block; }
+  .src-row { grid-template-columns: 1fr 1fr; }
+  .src-note { display: block; margin: 4px 0 0; }
+  .needs, .needs tbody { display: block; }
+  .needs thead { display: none; }
+  .needs tr { display: block; padding: 4px 0; border-top: 1px solid var(--rule); }
+  .needs tbody th, .needs td { display: block; width: auto; padding: 4px 8px; }
   .path-list li { grid-template-columns: 30px 1fr; }
   /* p7 */
   .decision { margin: 22px -18px 0; padding: 20px 18px; }
@@ -881,18 +781,6 @@ a.src:hover { background: var(--lime); }
   .close-logo { display: block; width: 180px; margin: 14px 0 0 -10px; }
   /* v4.5 highlight system on phones */
   .fig-no { font-size: 13px; }
-  .bars thead { display: block; }
-  .bars thead tr { display: flex; flex-wrap: wrap; background: var(--forest); }
-  .bars thead th { width: auto; padding: 4px 6px; font-size: 14.5px; }
-  .bars thead th:first-child { flex: 1 1 auto; }
-  .bars thead th.amt-h span { width: auto; margin: 0; }
-  .bars .amt { width: auto; min-width: 64px; }
-  .bars .bar-track { width: calc(100% - 76px); }
-  .bars tbody tr:nth-child(even) > * { background: transparent; }
-  .bars tbody tr.hl { background: var(--lime); padding-left: 6px; padding-right: 6px; }
-  .bars tbody tr.hl > * { background: transparent; }
-  .bars .total th, .bars .total td { border-top: 0; }
-  .bars tbody tr.total { border-top: 3px double var(--forest); }
   .osx { margin-top: 26px; }
   .osx-k { display: block; }
   .osx-status { display: block; margin: 4px 0 0; }
@@ -942,6 +830,6 @@ html.no-js .rbar-nav { display: none; }
   .rb[aria-pressed="true"], .rb[aria-expanded="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
   .rbar-home, .page--cover, .closing, .rights-band, .charter, .decision, .gate, .pilot { forced-color-adjust: none; }
   .rbar-home { background: #183F32; }
-  .kb, .tbar, .hbars .hb, .bars .bar, .mix-bar { forced-color-adjust: none; }
+  .kb, .tbar, .hbars .hb { forced-color-adjust: none; }
   a.src { forced-color-adjust: auto; border: 1px solid LinkText; }
 }
