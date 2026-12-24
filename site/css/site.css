@@ -418,6 +418,8 @@ html:has(body.home) { scroll-padding-top: 80px; }
 .rv__guide .rows { margin-top: var(--s5); max-width: 60em; }
 .rv__cols { display: grid; gap: var(--s6) var(--gut); }
 .rv__cols p, .rv__cols ul { margin-top: var(--s2); max-width: 36em; }
+.rv__tip { margin-top: var(--s4); max-width: 40em; }
+.rv__pre { margin: 0; padding: var(--s2) var(--pad); background: var(--lime); color: var(--forest); font-weight: 700; }
 .rv__go { margin-top: var(--s4); }
 /* Reviewer page tabs: always in view, two large targets. */
 .rv .masthead { position: sticky; top: 0; z-index: 20; outline: 1px solid var(--rule-dark); }

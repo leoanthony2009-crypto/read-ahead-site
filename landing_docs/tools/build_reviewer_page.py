@@ -38,6 +38,10 @@ html, n = re.subn(r'action="/thank-you\.html"', f'action="{LIVE}thank-you.html" 
 html, m = re.subn(r"</form>", lambda _: BACK, html)
 if (n, m) != (1, 1): sys.exit("feedback form not found")
 html = re.sub(r'<script src="(js/reviewers\.js)[^"]*"></script>', lambda m: "<script>\n" + (SITE / m[1]).read_text() + (pathlib.Path(__file__).parent / "offline_form.js").read_text() + "</script>", html)
+# Phones often show an emailed page in a preview that cannot save files or run the form, so say where to go instead.
+html, k = re.subn(r'(</ul>\n)(  </div>\n</section>\n<section class="rv__guide">)', lambda m: m[1] + '    <p class="rv__tip">On a phone or tablet, if a download does not start, press <strong>Open</strong> instead. It needs an internet connection.</p>\n' + m[2], html, count=1)
+html, l = re.subn(r'(<main[^>]*>\n)', lambda m: m[1] + f'<noscript><p class="rv__pre">This is a preview, so downloads and the form may not work here. <a href="{LIVE}reviewers.html">Open the web page instead</a>.</p></noscript>\n', html, count=1)
+if (k, l) != (1, 1): sys.exit("page layout has changed")
 left = re.findall(r'(?:src|href)="(?!data:|#|https:)[^"]{1,80}', html)
 if left or 'url("../' in html: sys.exit(f"still points at local files: {left}")
 pathlib.Path(sys.argv[1]).write_text(html)
