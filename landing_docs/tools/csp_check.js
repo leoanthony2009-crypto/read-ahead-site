@@ -32,7 +32,10 @@ for (const f of files.filter(f => f.endsWith(".html"))) {
   rec(`${n}: no off-site resource loads (only links leave the site)`, !/<(?:img|script|source|link|iframe|embed|object|audio|video)[^>]*\s(?:src|srcset|href)="(?:https?:)?\/\//i.test(h));
   const blank = h.match(/<a\s[^>]*target="_blank"[^>]*>/g) || [], bad = blank.filter(a => !/rel="[^"]*\bnoopener\b[^"]*\bnoreferrer\b|rel="[^"]*\bnoreferrer\b[^"]*\bnoopener\b/.test(a));
   rec(`${n}: every target="_blank" (${blank.length}) has rel="noopener noreferrer"`, bad.length === 0, bad.slice(0, 2));
-  rec(`${n}: no <iframe>, <object>, <embed>, <form> or <base>`, !/<(iframe|object|embed|form|base)[\s>]/i.test(h));
+  rec(`${n}: no <iframe>, <object>, <embed> or <base>`, !/<(iframe|object|embed|base)[\s>]/i.test(h));
+  const forms = h.match(/<form[^>]*>/gi) || [];
+  rec(`${n}: ${n === "/reviewers.html" ? "one form, the feedback form, sent to this site only, with a spam trap" : "no form"}`,
+    n === "/reviewers.html" ? forms.length === 1 && /action="\/thank-you\.html"/.test(forms[0]) && /data-netlify="true"/.test(forms[0]) && /data-netlify-honeypot="website"/.test(forms[0]) && /name="website"/.test(h) : !forms.length, forms);
 }
 /* Bootstrap is shipped exactly as published (bootstrap@5.3.9 dist/js/bootstrap.min.js), so it is pinned by its hash instead of
    being read line by line. Only its Collapse is used, on the phone menu, with no HTML passed to it. */
@@ -79,7 +82,7 @@ function vercelFor(p) {
   for (const r of vercel.headers) if (new RegExp("^" + r.source + "$").test(p)) for (const { key, value } of r.headers) out[key.toLowerCase()] = value;
   return out;
 }
-const SAMPLE = ["/", "/index.html", "/sources.html", "/reviewers.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/js/bootstrap.min.js", "/css/bootstrap-subset.css", "/assets/photos/girl-reading.jpg", "/assets/brand/favicon.svg",
+const SAMPLE = ["/", "/index.html", "/sources.html", "/reviewers.html", "/thank-you.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/js/bootstrap.min.js", "/css/bootstrap-subset.css", "/assets/photos/girl-reading.jpg", "/assets/brand/favicon.svg",
   "/reader", "/reader/", "/reader/index.html", "/reader/sources.html", "/reader/js/reader.js", "/reader/assets/fonts/noto-sans-latin-400-normal.woff2",
   "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/pilot/READ_AHEAD_Pilot_Summary.pdf", "/pilot/READ_AHEAD_Pilot_Programme.pdf", "/robots.txt"];
 for (const p of SAMPLE) {
@@ -90,8 +93,8 @@ const CSP = headersFor("/")["content-security-policy"] || "";
 const dir = n => (CSP.split(";").map(s => s.trim()).find(s => s.split(/\s+/)[0] === n) || "").split(/\s+/).slice(1).join(" ");
 rec("CSP: default-src 'none'; script-src and style-src 'self' only (no 'unsafe-inline', no 'unsafe-eval', no hashes, no hosts)",
   dir("default-src") === "'none'" && dir("script-src") === "'self'" && dir("style-src") === "'self'", CSP);
-rec("CSP: object-src 'none', base-uri 'none', form-action 'none', frame-ancestors 'none', upgrade-insecure-requests",
-  dir("object-src") === "'none'" && dir("base-uri") === "'none'" && dir("form-action") === "'none'" && dir("frame-ancestors") === "'none'" && /(^|;\s*)upgrade-insecure-requests(\s*;|$)/.test(CSP), CSP);
+rec("CSP: object-src 'none', base-uri 'none', form-action 'self', frame-ancestors 'none', upgrade-insecure-requests",
+  dir("object-src") === "'none'" && dir("base-uri") === "'none'" && dir("form-action") === "'self'" && dir("frame-ancestors") === "'none'" && /(^|;\s*)upgrade-insecure-requests(\s*;|$)/.test(CSP), CSP);
 
 /* ---------- 3. a static server that applies _headers ---------- */
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml",
@@ -157,6 +160,16 @@ const server = http.createServer((req, res) => {
   });
   await visit("sources 1440", "/sources.html", 1440, 900, async () => {
     rec("sources: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
+  });
+  await visit("reviewers 390 (feedback form)", "/reviewers.html", 390, 844, async () => {
+    rec("reviewers: Documents tab first, form hidden", await b.evalJS('!document.getElementById("documents").hidden && document.getElementById("feedback").hidden'));
+    await b.evalJS('document.getElementById("tab-feedback").click()'); await sleep(200);
+    rec("reviewers: the Give feedback tab shows the form", await b.evalJS('document.getElementById("documents").hidden && !document.getElementById("feedback").hidden && document.getElementById("tab-feedback").getAttribute("aria-selected")==="true"'));
+    rec("reviewers: five ratings of 1 to 5 or not enough information, two open questions", await b.evalJS('document.querySelectorAll(".fb__rate").length===5 && [...document.querySelectorAll(".fb__rate")].every(f=>[...f.querySelectorAll("input")].map(i=>i.value).join()==="1,2,3,4,5,Not enough information") && document.querySelectorAll(".fb__form textarea").length===2'));
+    await b.evalJS('document.getElementById("fb-role").selectedIndex=1');
+    rec("reviewers: the form will not send without the ratings", await b.evalJS('!document.querySelector(".fb__form").checkValidity()'));
+    await b.evalJS('document.querySelectorAll(".fb__rate").forEach((f,i)=>f.querySelectorAll("input")[i+1].click()); document.querySelector(".fb__send").click()'); await sleep(700);
+    rec("reviewers: sending is allowed by the policy and lands on the thank-you page", await b.evalJS('location.pathname==="/thank-you.html" && /Your feedback has been sent/.test(document.body.textContent)'));
   });
   await visit("404 (unknown path)", "/no-such-page", 1440, 900, async () => {
     rec("404: page styled and footer carries the copyright line", await b.evalJS('document.body.classList.contains("notfound") && getComputedStyle(document.querySelector(".masthead")).backgroundColor!=="rgba(0, 0, 0, 0)" && /© 2026 W\\. Gopaul/.test(document.querySelector("footer").textContent)'));

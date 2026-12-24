@@ -396,6 +396,8 @@ html:has(body.home) { scroll-padding-top: 80px; }
 .doc__meta { margin-top: var(--s1); font-size: .9375rem; font-weight: 700; color: var(--ivory-soft); }
 .doc__acts { display: grid; gap: 12px; margin-top: var(--s2); max-width: 280px; }
 .doc .btn { justify-content: center; text-align: center; padding-inline: 8px; }
+/* Phones: the two buttons run the full width under the cover and text, so they are easy to tap. */
+@media (max-width: 767px) { .doc > .doc__acts { grid-column: 1 / -1; max-width: none; } .doc .btn { min-height: 52px; } }
 @media (min-width: 768px) {
   .docs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); row-gap: 0; }
   .doc { grid-template-columns: minmax(0, 1fr); grid-row: span 5; grid-template-rows: subgrid; }
@@ -416,6 +418,46 @@ html:has(body.home) { scroll-padding-top: 80px; }
 .rv__guide .rows { margin-top: var(--s5); max-width: 60em; }
 .rv__cols { display: grid; gap: var(--s6) var(--gut); }
 .rv__cols p, .rv__cols ul { margin-top: var(--s2); max-width: 36em; }
+.rv__go { margin-top: var(--s4); }
+/* Reviewer page tabs: always in view, two large targets. */
+.rv .masthead { position: sticky; top: 0; z-index: 20; outline: 1px solid var(--rule-dark); }
+html:has(body.rv) { scroll-padding-top: 112px; }
+.rv [hidden] { display: none; }
+.rv__tabs { display: flex; align-self: stretch; gap: var(--s1); }
+.rv__tabs a { display: flex; align-items: center; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 1rem; text-decoration: none; color: var(--ivory); border-bottom: 4px solid transparent; }
+.rv__tabs a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; }
+.rv__tabs a[aria-selected="true"] { color: var(--lime); border-bottom-color: var(--lime); }
+/* Feedback form: one column; 16px text so phones do not zoom in when a box is tapped. */
+.fb .rv__go + p, .fb .ticks { margin-block: var(--s3); max-width: 36em; }
+.fb__form { max-width: 44em; margin-top: var(--s5); }
+.fb__q { margin: 0 0 var(--s5); padding: 0; border: 0; min-width: 0; }
+.fb__q > label:not(.fb__pick), .fb__q > legend { display: block; margin-bottom: 8px; padding: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.35; color: var(--forest); }
+.fb__need { font-weight: 400; color: var(--muted); }
+.fb__hint { display: block; margin-bottom: 8px; color: var(--muted); }
+.fb select, .fb textarea, .fb input[type="text"], .fb input[type="email"] { display: block; width: 100%; min-height: 52px; padding: 12px 14px; font: 400 1rem/1.5 var(--body); color: var(--ink); background: var(--white); border: 2px solid var(--forest); border-radius: 0; }
+.fb textarea { resize: vertical; }
+.fb__pick { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; cursor: pointer; }
+.fb__pick input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--forest); }
+.fb__form > h2 { margin: var(--s6) 0 var(--s3); padding-top: var(--s4); border-top: 2px solid var(--forest); }
+.fb__scale { margin-bottom: var(--s4); }
+/* Ratings: five equal squares, then "Not enough information"; the real radio buttons sit under the boxes. */
+.fb__opts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.fb__opts label { position: relative; display: block; cursor: pointer; }
+.fb__opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fb__box { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 52px; padding: 8px 10px; font-weight: 700; text-align: center; color: var(--forest); background: var(--white); border: 2px solid var(--forest); }
+.fb__opts label:hover .fb__box { background: var(--sage); }
+.fb__opts input:checked + .fb__box { background: var(--forest); color: var(--lime); }
+.fb__opts input:focus-visible + .fb__box { outline: 3px solid var(--blue); outline-offset: 2px; }
+.fb__nei { grid-column: 1 / -1; grid-row: 3; }
+.fb__rate { position: relative; }
+.fb__ends { grid-column: 1 / 6; display: flex; justify-content: space-between; margin: 0; color: var(--muted); font-size: .9375rem; }
+@media (min-width: 640px) { .fb__opts { grid-template-columns: repeat(5, minmax(0, 1fr)) 2.6fr; } .fb__nei { grid-column: 6; grid-row: 1; } }
+.fb__note { margin-bottom: var(--s4); padding: var(--s3); background: var(--sage); }
+.fb__note p + p { margin-top: var(--s1); }
+.fb__send { min-height: 56px; }
+.fb__trap { position: absolute; left: -9999px; }
+@media (max-width: 639px) { .fb__send, .rv__go .btn { width: 100%; justify-content: center; } }
+@media print { .rv .masthead { position: static; } }
 @media (min-width: 1024px) { .rv__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rv__cols > div:first-child { grid-column: 1 / -1; } }
 
 /* 8 Posters: one row */
