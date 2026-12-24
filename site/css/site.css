@@ -1,4 +1,4 @@
-/* READ AHEAD. public landing page, v5.1 (pilot first, accordions).
+/* READ AHEAD. public landing page, v5.2 (pilot first, accordions).
    Loads after css/bootstrap-subset.css (Bootstrap 5.3.9: Collapse and Accordion only) and gives it the brand.
    Bands: forest hero with the picture / white pilot and "how it would work" / blue "what it asks", for each reader / white "safe and honest" /
    lime statement with a photograph / white why / forest documents / blue posters / white Bloom OS / lime closing / forest footer.
@@ -385,15 +385,38 @@ html:has(body.home) { scroll-padding-top: 80px; }
 
 /* 7 Documents */
 .documents { background: var(--forest); color: var(--ivory); padding-block: var(--band); }
-.docs { display: grid; gap: var(--s6) var(--gut); margin-bottom: var(--s8); }
-.doc { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--s2); align-items: start; align-content: start; }
+/* Every card shares the same five rows (cover, title, text, file details, buttons), so they line up whatever the text length.
+   Colour means the same on each card: lime opens the document, outline downloads it. */
+.docs { display: grid; gap: var(--s8) var(--gut); margin-bottom: var(--s8); }
+.doc { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: var(--s2); align-content: start; }
+.doc picture { grid-row: 1 / span 4; }
+.doc > :not(picture) { grid-column: 2; }
 .doc img { width: 100%; outline: 1px solid rgba(244, 238, 226, .45); }
-.doc p { margin-top: var(--s1); }
-.doc .btn { display: inline-block; margin-top: var(--s2); padding-block: 11px; line-height: 1.3; }
-.doc__alt { display: flex; flex-wrap: wrap; align-items: center; column-gap: .4em; margin-top: 8px; min-height: 44px; font-weight: 700; font-size: .9375rem; }
-@media (min-width: 768px) { .docs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .doc { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } .doc picture { max-width: 280px; } }
+.doc__t { margin-top: var(--s1); }
+.doc__meta { margin-top: var(--s1); font-size: .9375rem; font-weight: 700; color: var(--ivory-soft); }
+.doc__acts { display: grid; gap: 12px; margin-top: var(--s2); max-width: 280px; }
+.doc .btn { justify-content: center; text-align: center; padding-inline: 8px; }
+@media (min-width: 768px) {
+  .docs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); row-gap: 0; }
+  .doc { grid-template-columns: minmax(0, 1fr); grid-row: span 5; grid-template-rows: subgrid; }
+  .doc picture, .doc > :not(picture) { grid-column: 1; grid-row: auto; }
+  .doc picture { max-width: 280px; margin-bottom: var(--s3); }
+  .doc__t { max-width: 22em; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .doc .btn { font-size: .9375rem; white-space: nowrap; }
+}
 .documents__src { margin-top: var(--s3); max-width: 46em; font-size: .9375rem; color: var(--ivory-soft); }
 .documents__src a { color: var(--ivory); font-weight: 700; }
+
+/* Reviewer page (reviewers.html) */
+.rv .documents { padding-top: var(--s6); }
+.rv__title { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: clamp(2.75rem, 6vw, 5rem); line-height: .98; letter-spacing: -.018em; color: var(--ivory); text-wrap: balance; }
+.rv .hero__status { margin: var(--s4) 0 var(--s8); max-width: 46em; }
+.rv__guide { background: var(--white); padding-block: var(--band); --title: var(--forest); }
+.rv__guide .rows { margin-top: var(--s5); max-width: 60em; }
+.rv__cols { display: grid; gap: var(--s6) var(--gut); }
+.rv__cols p, .rv__cols ul { margin-top: var(--s2); max-width: 36em; }
+@media (min-width: 1024px) { .rv__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rv__cols > div:first-child { grid-column: 1 / -1; } }
 
 /* 8 Posters: one row */
 .stories { background: var(--blue); color: var(--ivory); padding-block: var(--band); }

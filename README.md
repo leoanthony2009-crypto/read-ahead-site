@@ -26,3 +26,7 @@ The pilot: `site/pilot/` holds the public programme and summary PDFs and their c
 Photographs in `site/assets/photos/` are licensed stock (Adobe Stock 172779202 and 576011546). Keep the credit under each one.
 
 The accordions are native `<details>` with Bootstrap 5.3.9 accordion classes; Bootstrap's own script runs the phone menu. When CSS or JavaScript changes, raise the `?v=` number on every page.
+
+`site/reviewers.html` is the page to share with reviewers (not linked from the home page, not listed by search engines). `python3 -I landing_docs/tools/build_reviewer_page.py OUT.html` makes the one-file version with the three PDFs inside it.
+
+Copyright line: the website pages say "© 2026 W. Gopaul" (owner's instruction, 24 December 2026). The Board prospectus, web and PDF, still says "© 2026 The Bloom Foundation".

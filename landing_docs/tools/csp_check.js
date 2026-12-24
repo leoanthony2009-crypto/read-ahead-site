@@ -79,7 +79,7 @@ function vercelFor(p) {
   for (const r of vercel.headers) if (new RegExp("^" + r.source + "$").test(p)) for (const { key, value } of r.headers) out[key.toLowerCase()] = value;
   return out;
 }
-const SAMPLE = ["/", "/index.html", "/sources.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/js/bootstrap.min.js", "/css/bootstrap-subset.css", "/assets/photos/girl-reading.jpg", "/assets/brand/favicon.svg",
+const SAMPLE = ["/", "/index.html", "/sources.html", "/reviewers.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/js/bootstrap.min.js", "/css/bootstrap-subset.css", "/assets/photos/girl-reading.jpg", "/assets/brand/favicon.svg",
   "/reader", "/reader/", "/reader/index.html", "/reader/sources.html", "/reader/js/reader.js", "/reader/assets/fonts/noto-sans-latin-400-normal.woff2",
   "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/pilot/READ_AHEAD_Pilot_Summary.pdf", "/pilot/READ_AHEAD_Pilot_Programme.pdf", "/robots.txt"];
 for (const p of SAMPLE) {
@@ -111,7 +111,7 @@ const server = http.createServer((req, res) => {
   await new Promise(r => server.listen(0, "127.0.0.1", r));
   const BASE = "http://127.0.0.1:" + server.address().port;
   // Header arrival over HTTP
-  for (const p of ["/", "/sources.html", "/no-such-page", "/reader/index.html", "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/pilot/READ_AHEAD_Pilot_Programme.pdf"]) {
+  for (const p of ["/", "/sources.html", "/reviewers.html", "/no-such-page", "/reader/index.html", "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/pilot/READ_AHEAD_Pilot_Programme.pdf"]) {
     const r = await fetch(BASE + p);
     const need = ["content-security-policy", "strict-transport-security", "x-frame-options", "x-content-type-options", "referrer-policy", "permissions-policy", "cross-origin-opener-policy", "cross-origin-resource-policy"];
     const miss = need.filter(k => !r.headers.get(k));
@@ -148,7 +148,7 @@ const server = http.createServer((req, res) => {
   await visit("landing 1440", "/", 1440, 900, async () => {
     rec("landing 1440: stylesheet, fonts and images applied (html.js set by js/boot.js, webfont loaded, cover image decoded)",
       await b.evalJS('document.documentElement.classList.contains("js") && document.fonts.check("700 16px \\"Noto Sans\\"") && [...document.images].filter(i=>i.loading!=="lazy").every(i=>i.complete&&i.naturalWidth>0) && getComputedStyle(document.body).fontFamily.includes("Noto")'));
-    rec("landing 1440: footer carries the copyright line", await b.evalJS('/© 2026 The Bloom Foundation\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
+    rec("landing 1440: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
     rec("landing: the Download/Board prospectus links are same-origin", await b.evalJS('[...document.querySelectorAll("a[href*=\\"reader/\\"]")].every(a=>new URL(a.href).origin===location.origin)'));
   });
   await visit("landing 390 (menu)", "/", 390, 844, async () => {
@@ -156,10 +156,10 @@ const server = http.createServer((req, res) => {
     rec("landing 390: menu opens (Bootstrap Collapse runs under the CSP)", await b.evalJS('document.querySelector(".menu-btn").getAttribute("aria-expanded")==="true" && document.getElementById("site-nav").classList.contains("show")'));
   });
   await visit("sources 1440", "/sources.html", 1440, 900, async () => {
-    rec("sources: footer carries the copyright line", await b.evalJS('/© 2026 The Bloom Foundation\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
+    rec("sources: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
   });
   await visit("404 (unknown path)", "/no-such-page", 1440, 900, async () => {
-    rec("404: page styled and footer carries the copyright line", await b.evalJS('document.body.classList.contains("notfound") && getComputedStyle(document.querySelector(".masthead")).backgroundColor!=="rgba(0, 0, 0, 0)" && /© 2026 The Bloom Foundation/.test(document.querySelector("footer").textContent)'));
+    rec("404: page styled and footer carries the copyright line", await b.evalJS('document.body.classList.contains("notfound") && getComputedStyle(document.querySelector(".masthead")).backgroundColor!=="rgba(0, 0, 0, 0)" && /© 2026 W\\. Gopaul/.test(document.querySelector("footer").textContent)'));
   }, true);
   const figs = async name => {
     const f = await b.evalJS(`(()=>{const sw=getComputedStyle(document.querySelector(".src-row li.hl")).backgroundColor;

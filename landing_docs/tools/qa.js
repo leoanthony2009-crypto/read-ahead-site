@@ -251,6 +251,11 @@ print("ok")`, OUT], { encoding: "utf8" });
       const nv = await ev(`(() => { const n = document.querySelector('.nav__in').getBoundingClientRect(), m = document.querySelector('.masthead').getBoundingClientRect(), l = document.querySelector('.masthead__logo').getBoundingClientRect(); return { bar: Math.round(m.height), gap: Math.round(n.left - l.right), over: n.right > document.documentElement.clientWidth }; })()`);
       record(`desktop menu @${w}: one row, clear of the logo`, nv.bar <= 80 && nv.gap >= 8 && !nv.over, nv);
     }
+    for (const page of ["index.html", "reviewers.html"]) for (const w of [390, 768, 1024, 1440]) {
+      await open(w, 900, { url: BASE + "/" + page });
+      const al = await ev(`(() => { const top = (d, s) => Math.round(d.querySelector(s).getBoundingClientRect().top); const c = [...document.querySelectorAll('.doc')], one = s => new Set(c.map(d => top(d, s))).size === 1, d = document.documentElement; return { n: c.length, rows: innerWidth < 768 || ['picture', 'h3', '.doc__t', '.doc__meta', '.btn--lime', '.btn--ivory-line'].every(one), widths: new Set([...document.querySelectorAll('.doc .btn')].map(b => Math.round(b.getBoundingClientRect().width))).size, colours: c.every(x => x.querySelectorAll('.btn--lime').length === 1 && x.querySelectorAll('.btn--ivory-line[download]').length === 1), over: d.scrollWidth > d.clientWidth }; })()`);
+      record(`document cards line up, ${page} @${w}: same rows, button widths and colours`, al.n === 3 && al.rows && al.widths === 1 && al.colours && !al.over, al);
+    }
     /* Menu links with default (smooth) motion: the menu closes while the page scrolls, and must not move the target. */
     for (const id of ["schools", "documents"]) {
       await open(390, 844); await ev(`document.querySelector('.menu-btn').click()`); await sleep(700);
@@ -347,11 +352,11 @@ print("ok")`, OUT], { encoding: "utf8" });
     const pdfPages = +((spawnSync("pdfinfo", [path.join(ROOT, "pilot", "READ_AHEAD_Pilot_Programme.pdf")], { encoding: "utf8" }).stdout || "").match(/Pages:\s+(\d+)/) || [])[1];
     record("programme: stated length matches the PDF and every page link is inside it", cf.body.includes(`PDF, ${pdfPages} pages, 2 MB`) && pages.length >= 30 && Math.max(...pages) <= pdfPages, { pdfPages, links: pages.length });
     record("the pilot is twelve months everywhere on the page", /12 months/.test(cf.body) && !/12 weeks|twelve[- ]week pilot|later term/i.test(cf.body), "");
-    record("documents: summary, programme, prospectus and its PDF, in that order", cf.docs.join() === "pilot/READ_AHEAD_Pilot_Summary.pdf,pilot/READ_AHEAD_Pilot_Programme.pdf,reader/index.html,reader/Bloom_Reading_Futures_2030_Prospectus.pdf", cf.docs);
+    record("documents: summary, programme, prospectus, each with an open and a download link", cf.docs.join() === "pilot/READ_AHEAD_Pilot_Summary.pdf,pilot/READ_AHEAD_Pilot_Summary.pdf,pilot/READ_AHEAD_Pilot_Programme.pdf,pilot/READ_AHEAD_Pilot_Programme.pdf,reader/index.html,reader/Bloom_Reading_Futures_2030_Prospectus.pdf", cf.docs);
     const words = fs.readFileSync(path.join(ROOT, "index.html"), "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     record("always-visible statements: consent, no proof of effect, founder's interest", /Children are checked only if a parent or guardian consents in writing and the child also agrees/.test(cf.body) && /cannot show that the programme improves reading/.test(cf.body) && /The founder has expressed interest in a paid role/.test(cf.body), "");
     record("no costs, withdrawn figures or old wording", !/TT\$|£|37%|10\.5:1|147 children|six[- ]school|six schools|Grade 4|Photograph pending|Shot brief/i.test(words), "");
-    record("Download name has spacing", cf.btnNames.some(n => n === "Download the Board PDF (7 pages)"), cf.btnNames);
+    record("document buttons: the same two names on every card", cf.btnNames.join() === ["summary", "programme", "prospectus"].flatMap(n => [`Open the ${n}`, `Download the ${n}`]).join(), cf.btnNames);
     record("multi-source tags: one link per named ID", cf.multi.every(m => m.links.length === new Set(m.txt.match(/[ERSB]\d\d/g)).size), cf.multi.map(m => m.txt));
     record("E35 caveat under the dot plot, with its source tag", cf.e35note && cf.e35note.text === "The 2011 to 2016 change was not statistically significant.Source E35" && cf.e35note.href === "sources.html#E35", cf.e35note);
     const rheads = (() => { try { return [...fs.readFileSync(path.join(ROOT, "reader", "index.html"), "utf8").matchAll(/class="rh-sec"><b>(\d\d)<\/b> ([^<]+)</g)].map(m => m[1] + " " + m[2].trim()); } catch (e) { return []; } })();
@@ -418,7 +423,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     const pagesMeta = ["index.html", "sources.html", "404.html"].filter(f => !/<meta name="description" content="[^"]{20,}">/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
     record("sources.html skip target #evidence is focusable (tabindex=-1); every landing-side page has a meta description", /<a class="skip" href="#evidence">/.test(regHtml) && /<section id="evidence" tabindex="-1"/.test(regHtml) && pagesMeta.length === 0, pagesMeta);
     const verStr = ["index.html", "sources.html", "404.html"].map(f => [...fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/(?:css|js)\/[a-z.-]+\.(?:css|js)(\?v=[\d.]+)?/g)].map(m => m[0])).flat();
-    record("css/js cache-bust strings are ?v=5.1 on every page", verStr.length >= 8 && verStr.every(v => v.endsWith("?v=5.1")), verStr);
+    record("css/js cache-bust strings are ?v=5.2 on every page", verStr.length >= 8 && verStr.every(v => v.endsWith("?v=5.2")), verStr);
 
     /* 13. Colour share vs plan budgets */
     await open(1440, 900); await ev(`document.querySelectorAll(".hero__pic img, .doc img").forEach(i => i.style.visibility = "hidden")`); await shot("landing-1440-flat.png", true); /* measure the design, not the colours inside pictures */
