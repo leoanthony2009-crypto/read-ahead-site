@@ -12,11 +12,11 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<link rel="stylesheet" href="css/bootstrap-subset.css?v=5.0">
-<link rel="stylesheet" href="css/site.css?v=5.0">
-<script src="js/boot.js?v=5.0"></script>
-<script src="js/bootstrap.min.js?v=5.0" defer></script>
-<script src="js/site.js?v=5.0" defer></script>
+<link rel="stylesheet" href="css/bootstrap-subset.css?v=5.1">
+<link rel="stylesheet" href="css/site.css?v=5.1">
+<script src="js/boot.js?v=5.1"></script>
+<script src="js/bootstrap.min.js?v=5.1" defer></script>
+<script src="js/site.js?v=5.1" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,8 +30,10 @@
         <ul class="nav__list">
           <li><a href="#pilot">The pilot</a></li>
           <li><a href="#schools">Schools</a></li>
+          <li><a href="#teachers">Teachers</a></li>
           <li><a href="#families">Families</a></li>
           <li><a href="#partners">Partners</a></li>
+          <li><a href="#board">Board</a></li>
           <li><a href="#documents">Documents</a></li>
         </ul>
         <a class="btn btn--lime-line nav__cta" href="pilot/READ_AHEAD_Pilot_Summary.pdf" rel="nofollow">One-page summary</a>
@@ -64,10 +66,10 @@
   </div>
   <figure class="hero__pic">
     <picture>
-      <source type="image/webp" srcset="pilot/children-reading-800.webp 800w, pilot/children-reading-1600.webp 1600w, pilot/children-reading-2400.webp 2400w" sizes="100vw">
-      <img src="pilot/children-reading.jpg" width="1600" height="1067" decoding="async" alt="Illustration of four primary school children in blue and white uniforms reading together under a tree. One child uses a wheelchair.">
+      <source type="image/webp" srcset="assets/photos/girl-reading-800.webp 800w, assets/photos/girl-reading-1400.webp 1400w, assets/photos/girl-reading-2100.webp 2100w" sizes="100vw">
+      <img src="assets/photos/girl-reading.jpg" width="1400" height="1000" decoding="async" alt="A girl with her hair in two ponytails looks over the top of an open book.">
     </picture>
-    <figcaption class="wrap">Illustration made with ChatGPT. It does not show a real school or real children.</figcaption>
+    <figcaption class="wrap">Licensed stock photograph. It does not show the pilot, its schools or its children.</figcaption>
   </figure>
 </section>
 
@@ -76,19 +78,9 @@
   <div class="wrap">
     <div class="grid">
       <div class="sec-head">
-        <h2 class="h2">Find what each child needs next. Teach it. Check again.</h2>
+        <h2 class="h2">Find what each child needs next. <span class="nb">Teach it.</span> <span class="nb">Check again.</span></h2>
         <p class="lede">The first pilot asks one question: can two real schools do this well for every child, without wearing out their teachers?</p>
       </div>
-    </div>
-    <ul class="facts" role="list">
-      <li><strong>2 schools</strong> <span>One Standard 1 class in each, about 60 children in all</span></li>
-      <li><strong>12 weeks</strong> <span>One to check, ten to teach, one to check again</span></li>
-      <li><strong>4 kinds of help</strong> <span>A daily lesson for all, and more for those who need it</span></li>
-      <li><strong>0 claims</strong> <span>Two classes cannot prove the programme raises reading</span></li>
-    </ul>
-    <div class="can">
-      <div><h3 class="h3">What it can show</h3><p>Whether each school can check every child who takes part, reach those who need help most, keep every child in the count, and keep staff time fair.</p></div>
-      <div><h3 class="h3">What it cannot show</h3><p>The pilot would show whether two schools can run the programme well. It cannot show that the programme improves reading. That needs more schools and a fair comparison.</p></div>
     </div>
     <div class="iam">
       <p class="iam__t">I am a…</p>
@@ -100,26 +92,36 @@
         <li><a href="#board">Board member</a></li>
       </ul>
     </div>
+    <ul class="facts" role="list">
+      <li><strong>2 schools</strong> <span>One Standard 1 class in each, about 60 children in all</span></li>
+      <li><strong>12 months</strong> <span>Three school terms from September 2027, then a report by the end of August 2028</span></li>
+      <li><strong>4 kinds of help</strong> <span>A daily lesson for all, and more for those who need it</span></li>
+      <li><strong>A first test</strong> <span>Two classes cannot prove the programme raises reading</span></li>
+    </ul>
+    <div class="can">
+      <div><h3 class="h3">What it can show</h3><p>Whether each school can check every child who takes part, reach those who need help most, keep every child in the count, and keep staff time fair.</p></div>
+      <div><h3 class="h3">What it cannot show</h3><p>The pilot would show whether two schools can run the programme well. It cannot show that the programme improves reading. That needs more schools and a fair comparison.</p></div>
+    </div>
     <div class="acc-head" id="how">
       <h3 class="h2 h2--sub">How it would work</h3>
     </div>
-      <div class="accordion" id="how-it-works">
+      <div class="accordion" id="how-it-works" data-name="How it would work">
         <details class="accordion-item" id="four-kinds">
-          <summary class="accordion-button collapsed"><span class="acc-t">Four kinds of help</span> <span class="acc-d">One lesson for everyone, then more for children who need it</span></summary>
+          <summary class="accordion-button collapsed"><h4 class="acc-t">Four kinds of help</h4> <span class="acc-d">One lesson for everyone, then more for children who need it</span></summary>
           <div class="accordion-body">
-<p>Every child has the core lesson, every day. The other three are added when a child needs them and taken away when they do not. They describe the help, never the child.</p>
+<p>Every child has the core lesson, every day, all year. The other three are added when a child needs them and taken away when they do not. They describe the help, never the child.</p>
 <ul class="kinds">
-<li class="kind kind--core"><h4>Core lesson</h4><p class="kind__who">All 30 children, every day</p><p>40 minutes with the class teacher: phonics and spelling, then story, talk and meaning.</p></li>
-<li class="kind kind--keep"><h4>Keep-up</h4><p class="kind__who">Up to 5 children, one group a day</p><p>10 minutes on the same or next school day, for the exact sound, word or step they missed.</p></li>
-<li class="kind kind--group"><h4>Small group</h4><p class="kind__who">Up to 12 children, in two groups of up to six</p><p>40 minutes, Monday to Thursday, in weeks 2 to 11, with a second trained adult.</p></li>
-<li class="kind kind--one"><h4>Individual</h4><p class="kind__who">A few children, case by case</p><p>10 minutes, three times a week, from a named adult. It never waits for a diagnosis.</p></li>
+<li class="kind kind--core"><h5 class="acc-h">Core lesson</h5><p class="kind__who">All 30 children, every day</p><p>40 minutes with the class teacher: phonics and spelling, then story, talk and meaning.</p></li>
+<li class="kind kind--keep"><h5 class="acc-h">Keep-up</h5><p class="kind__who">Up to 5 children, one group a day</p><p>10 minutes on the same or next school day, for the exact sound, word or step they missed.</p></li>
+<li class="kind kind--group"><h5 class="acc-h">Small group</h5><p class="kind__who">Up to 12 children, in two groups of up to six</p><p>40 minutes, Monday to Thursday, for ten weeks a term, with a second trained adult called the group teacher.</p></li>
+<li class="kind kind--one"><h5 class="acc-h">Individual</h5><p class="kind__who">A few children, case by case</p><p>10 minutes, three times a week, from a named adult. It never waits for a diagnosis.</p></li>
 </ul>
-<p>No single score decides who gets a place. Places are looked at again in weeks 4, 7 and 10. If more children need help than there are places, each child who waits gets a named adult and a review within three weeks.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=9" rel="nofollow">page&nbsp;9</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=21" rel="nofollow">page&nbsp;21</a>.</p>
+<p>No single score decides who gets a place in a small group. A place lasts one term at most, then is decided afresh, so more than 12 children can be helped in a year. More children may well need help than there are places. Each child who waits gets a named adult and a review within three weeks.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=9" rel="nofollow">page&nbsp;9</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=22" rel="nofollow">page&nbsp;22</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="what-is-taught">
-          <summary class="accordion-button collapsed"><span class="acc-t">What is taught</span> <span class="acc-d">Six reading skills, and wanting to read</span></summary>
+          <summary class="accordion-button collapsed"><h4 class="acc-t">What is taught</h4> <span class="acc-d">Six reading skills, and wanting to read</span></summary>
           <div class="accordion-body">
 <p>Phonics alone is not the programme. Six skills are checked and taught, and enjoyment sits beside them.</p>
 <dl class="rows">
@@ -132,11 +134,11 @@
 <div><dt>Enjoyment</dt><dd>Choosing to read. It is never marked, but a programme that lost it would have failed.</dd></div>
 </dl>
 <p>Accent and dialect pronunciation are not reading errors. A word counts as read when the child says it in their own way and knows it.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=10" rel="nofollow">page&nbsp;10</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=11" rel="nofollow">page&nbsp;11</a>.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=10" rel="nofollow">page&nbsp;10</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=11" rel="nofollow">page&nbsp;11</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="the-lesson">
-          <summary class="accordion-button collapsed"><span class="acc-t">The 40-minute lesson</span> <span class="acc-d">The same six steps in every small group</span></summary>
+          <summary class="accordion-button collapsed"><h4 class="acc-t">The 40&#8209;minute lesson</h4> <span class="acc-d">The same six steps in every small group</span></summary>
           <div class="accordion-body">
 <p>The steps stay the same, so children spend their effort on reading and not on working out what to do.</p>
 <ol class="steps">
@@ -148,42 +150,45 @@
 <li><strong>Apply</strong> <span>3 minutes</span><p>Say a short sentence, then write it.</p></li>
 </ol>
 <p>This is our own routine. It contains no lesson plan, script, picture or story from any published scheme.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=17" rel="nofollow">page&nbsp;17</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=18" rel="nofollow">page&nbsp;18</a>.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=18" rel="nofollow">page&nbsp;18</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=19" rel="nofollow">page&nbsp;19</a>.</p>
           </div>
         </details>
-        <details class="accordion-item" id="twelve-weeks">
-          <summary class="accordion-button collapsed"><span class="acc-t">Twelve weeks</span> <span class="acc-d">When children are checked and when groups are taught</span></summary>
+        <details class="accordion-item" id="the-year">
+          <summary class="accordion-button collapsed"><h4 class="acc-t">The twelve months</h4> <span class="acc-d">Three school terms, one repeating routine, and a review between them</span></summary>
           <div class="accordion-body">
-<ol class="weeks" aria-label="The twelve weeks"><li class="wk wk--check"><span class="vh">Week </span>1<span class="vh">: check</span></li><li class="wk wk--teach"><span class="vh">Week </span>2<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>3<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>4<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>5<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>6<span class="vh">: small groups</span></li><li class="wk wk--both"><span class="vh">Week </span>7<span class="vh">: word reading check and small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>8<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>9<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>10<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>11<span class="vh">: small groups</span></li><li class="wk wk--check"><span class="vh">Week </span>12<span class="vh">: check</span></li></ol>
-<ul class="weeks-key"><li class="key key--check">Class check</li><li class="key key--both">Word reading check, and groups go on</li><li class="key key--teach">Small groups</li></ul>
+<p>Each term runs the same 12-week cycle, so teachers learn one routine and repeat it. The pilot would run from September 2027, with the report by 31 August 2028.</p>
+<div class="year">
+<div class="term"><h5 class="acc-h">Term I</h5><p>6 September to 26 November 2027</p><ol class="weeks" aria-label="Term I, twelve weeks"><li class="wk wk--check"><span class="vh">Week </span>1<span class="vh">: full check</span></li><li class="wk wk--teach"><span class="vh">Week </span>2<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>3<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>4<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>5<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>6<span class="vh">: small groups</span></li><li class="wk wk--both"><span class="vh">Week </span>7<span class="vh">: word reading check, and small groups go on</span></li><li class="wk wk--teach"><span class="vh">Week </span>8<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>9<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>10<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>11<span class="vh">: small groups</span></li><li class="wk wk--check"><span class="vh">Week </span>12<span class="vh">: full check</span></li></ol></div>
+<div class="term"><h5 class="acc-h">Term II</h5><p>Early January to late March 2028</p><ol class="weeks" aria-label="Term II, twelve weeks"><li class="wk wk--choose"><span class="vh">Week </span>1<span class="vh">: groups chosen again</span></li><li class="wk wk--teach"><span class="vh">Week </span>2<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>3<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>4<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>5<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>6<span class="vh">: small groups</span></li><li class="wk wk--both"><span class="vh">Week </span>7<span class="vh">: word reading check, and small groups go on</span></li><li class="wk wk--teach"><span class="vh">Week </span>8<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>9<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>10<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>11<span class="vh">: small groups</span></li><li class="wk wk--word"><span class="vh">Week </span>12<span class="vh">: word reading check</span></li></ol></div>
+<div class="term"><h5 class="acc-h">Term III</h5><p>Mid April to early July 2028</p><ol class="weeks" aria-label="Term III, twelve weeks"><li class="wk wk--choose"><span class="vh">Week </span>1<span class="vh">: groups chosen again</span></li><li class="wk wk--teach"><span class="vh">Week </span>2<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>3<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>4<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>5<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>6<span class="vh">: small groups</span></li><li class="wk wk--both"><span class="vh">Week </span>7<span class="vh">: word reading check, and small groups go on</span></li><li class="wk wk--teach"><span class="vh">Week </span>8<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>9<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>10<span class="vh">: small groups</span></li><li class="wk wk--teach"><span class="vh">Week </span>11<span class="vh">: small groups</span></li><li class="wk wk--check"><span class="vh">Week </span>12<span class="vh">: full check</span></li></ol></div>
+</div>
+<ul class="weeks-key"><li class="key key--check">Full check</li><li class="key key--teach">Small groups</li><li class="key key--both">Small groups, with a short word reading check</li><li class="key key--word">Word reading check</li><li class="key key--choose">Groups chosen again</li></ul>
 <dl class="rows">
-<div><dt>Week 1</dt><dd>Children are checked, and groups are formed.</dd></div>
-<div><dt>Weeks 2 to 11</dt><dd>Ten weeks of teaching: 40 lessons for each small group, looked at again in weeks 4, 7 and 10.</dd></div>
-<div><dt>Week 7</dt><dd>A short word reading check. Groups carry on.</dd></div>
-<div><dt>Week 12</dt><dd>Children are checked again.</dd></div>
-<div><dt>Next term</dt><dd>One more check, to see what lasted.</dd></div>
+<div><dt>Teaching</dt><dd>30 weeks of small groups: 40 lessons a term for each group, and up to 240 group sessions a year in each school.</dd></div>
+<div><dt>Places change</dt><dd>A child who is ready leaves the group. A child who is waiting may start next term. The child and family are asked again before a second or third term.</dd></div>
+<div><dt>Term review</dt><dd>After Terms I and II, each school and the evaluator mark every limit green, amber or red. After a red, that school does not start the next term until the cause is put right, and its principal and Board members with no personal interest agree.</dd></div>
 </dl>
-<p>The dates assume that term starts on Monday 6 September 2027. The 2027 to 2028 term dates have not been published yet. If September cannot be ready, the pilot moves to a later term. It is not shortened to fit.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=12" rel="nofollow">page&nbsp;12</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=34" rel="nofollow">page&nbsp;34</a>.</p>
+<p>These dates are our assumption, because the 2027 to 2028 term dates have not been published. The pilot cannot start late: a school that is not ready waits until September 2028. It is not shortened to fit.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=12" rel="nofollow">page&nbsp;12</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=13" rel="nofollow">page&nbsp;13</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="the-checks">
-          <summary class="accordion-button collapsed"><span class="acc-t">The checks</span> <span class="acc-d">Short, kind, and only with permission</span></summary>
+          <summary class="accordion-button collapsed"><h4 class="acc-t">The checks</h4> <span class="acc-d">Short, kind, and only with permission</span></summary>
           <div class="accordion-body">
-<p><strong>Children are checked only if a parent or guardian consents in writing and the child also agrees.</strong> A child can say no, or stop. They still count in the class of 30, and they still get good teaching.</p>
-<ul class="ticks">
-<li>About 18 minutes a child at most, with someone who does not teach them.</li>
-<li>It covers talk, letter sounds, word reading, hearing sounds, a short passage, understanding, and what the child likes to read.</li>
-<li>The whole class also spells five words and writes one sentence. No child is made to share or explain their writing.</li>
-<li>The assessor stops kindly when something is too hard.</li>
-<li>Children get the same help in a check as they get in lessons, such as larger print or a quiet room.</li>
-</ul>
+<p><strong>Children are checked only if a parent or guardian consents in writing and the child also agrees.</strong> The child is asked before every check, and can say no, or stop. They still count in the class of 30, and they still get good teaching.</p>
+<dl class="rows">
+<div><dt>Full check</dt><dd>Three times in the year: at the start and end of Term I, and at the end of Term III. About 18 minutes a child at most, plus 15 minutes of writing with the whole class.</dd></div>
+<div><dt>Word reading check</dt><dd>Four times in the year. About 3 minutes a child.</dd></div>
+<div><dt>Who does it</dt><dd>An independent assessor who does not teach the children does all seven class checks. Children in small groups also have short word checks from their group teacher in weeks 4, 7 and 10 of a term.</dd></div>
+<div><dt>What it covers</dt><dd>Talk, letter sounds, word reading, hearing sounds, a short passage, understanding, and what the child likes to read. In a full check, the class also spells five words and writes one sentence.</dd></div>
+<div><dt>Kindness</dt><dd>The assessor stops when something is too hard. Children get the same help as in lessons, such as larger print or a quiet room.</dd></div>
+</dl>
 <p>The checks are not final. An independent evaluator and local specialists would still choose the words, passages and marking.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=11" rel="nofollow">page&nbsp;11</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=13" rel="nofollow">page&nbsp;13</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=14" rel="nofollow">page&nbsp;14</a>.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=12" rel="nofollow">page&nbsp;12</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=14" rel="nofollow">page&nbsp;14</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=15" rel="nofollow">page&nbsp;15</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="every-child">
-          <summary class="accordion-button collapsed"><span class="acc-t">Every child can take part</span> <span class="acc-d">Changes planned before week 1, not after a child struggles</span></summary>
+          <summary class="accordion-button collapsed"><h4 class="acc-t">Every child can take part</h4> <span class="acc-d">Changes planned before week 1, not after a child struggles</span></summary>
           <div class="accordion-body">
 <p>Changes are planned with the child and family, and used in lessons and in checks. The record says what helps, not what is wrong.</p>
 <dl class="rows">
@@ -193,9 +198,9 @@
 <div><dt>Confidence</dt><dd>Start with success. No child is made to read cold in front of the class.</dd></div>
 <div><dt>Missed school</dt><dd>A place is kept, with a short catch-up on Friday and a call home that starts with something good.</dd></div>
 </dl>
-<p>Taking children out of class has a cost. A child in a small group misses 50 minutes, four times a week, counting the walk each way. Half of that comes from practice time and half from other lessons. The principal agrees which lessons can give way. It is never PE, lunch or break.</p>
+<p>Taking children out of class has a cost. A child in a small group misses 50 minutes, four times a week, counting the walk each way. Half of that comes from practice time. The other half, about 17 hours a term, comes from other lessons. That is about 50 hours of other lessons for a child who kept a place all year. The principal agrees which lessons can give way. It is never PE, lunch or break.</p>
 <p>An inclusion specialist from Trinidad and Tobago should review this part before it is used.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=22" rel="nofollow">page&nbsp;22</a>.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=12" rel="nofollow">page&nbsp;12</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=23" rel="nofollow">page&nbsp;23</a>.</p>
           </div>
         </details>
       </div>
@@ -208,12 +213,12 @@
       <h2 class="h2">What it asks of people</h2>
       <p class="lede">Find your part. Each section says what would be needed, and what is not settled yet.</p>
     </div>
-      <div class="accordion accordion--dark" id="what-it-asks">
+      <div class="accordion accordion--dark" id="what-it-asks" data-name="What it asks of people">
         <details class="accordion-item" id="schools">
-          <summary class="accordion-button collapsed"><span class="acc-t">For principals and schools</span> <span class="acc-d">What a school would need before it could say yes</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">For principals and schools</h3> <span class="acc-d">What a school would need before it could say yes</span></summary>
           <div class="accordion-body">
 <ul class="ticks">
-<li>A second trained adult at the same times, Monday to Thursday, and trained cover if they are ill.</li>
+<li>A second trained adult, the group teacher, at the same times Monday to Thursday, all year, and trained cover if they are ill.</li>
 <li>A protected 50-minute practice block after the core lesson.</li>
 <li>A quiet space for six children where they can be seen.</li>
 <li>A timetable the principal has signed, showing which lessons give way.</li>
@@ -221,26 +226,26 @@
 </ul>
 <p>Each school leads its own teaching and is reported on its own. The two schools are never ranked or added together. The principal can stop the pilot in their school on any day, and normal teaching goes on.</p>
 <p>No school has been chosen, and none has agreed.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=23" rel="nofollow">page&nbsp;23</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=24" rel="nofollow">page&nbsp;24</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=34" rel="nofollow">page&nbsp;34</a>.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=24" rel="nofollow">page&nbsp;24</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=25" rel="nofollow">page&nbsp;25</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=31" rel="nofollow">page&nbsp;31</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=35" rel="nofollow">page&nbsp;35</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="teachers">
-          <summary class="accordion-button collapsed"><span class="acc-t">For teachers</span> <span class="acc-d">The time it would take, and the support that comes with it</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">For teachers</h3> <span class="acc-d">The time it would take, and the support that comes with it</span></summary>
           <div class="accordion-body">
 <dl class="rows">
-<div><dt>Class teacher</dt><dd>About one extra hour a week, on top of normal planning. The class sheet has a limit of 15 minutes.</dd></div>
-<div><dt>Group teacher</dt><dd>About 10 hours a week, including two small groups a day, preparation and notes.</dd></div>
-<div><dt>Training</dt><dd>12 hours for each adult before the start.</dd></div>
-<div><dt>Coaching</dt><dd>A 20-minute visit and a short talk every two weeks. The coach does not appraise, or report on a named teacher unless a child may be at risk.</dd></div>
+<div><dt>Class teacher</dt><dd>About one extra hour a week, on top of normal planning. The weekly class record has a limit of 15 minutes. Preparing keep-up and practice tasks is not included, because nobody has timed it.</dd></div>
+<div><dt>Group teacher</dt><dd>About 10 hours a week, including two small groups a day, preparation and notes. They may need to be on site for about 17.5 hours, so paid hours must be agreed first. Individual teaching, if used, adds up to an hour a week.</dd></div>
+<div><dt>Training</dt><dd>12 hours for each adult, over two days in July 2027. That is in the school holidays, so dates must be agreed early.</dd></div>
+<div><dt>Coaching</dt><dd>60 minutes every two weeks for each teacher: a short visit, a talk and time to practise. Principals do not use pilot records to judge a teacher. The coach does not appraise, or report on a named teacher unless a child may be at risk.</dd></div>
 </dl>
-<p>These are estimates and nobody has timed them yet. Teachers would log their time in weeks 2, 6 and 10. If the records take too long, the records are cut before the teaching is.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=23" rel="nofollow">page&nbsp;23</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=24" rel="nofollow">page&nbsp;24</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=25" rel="nofollow">page&nbsp;25</a>.</p>
+<p>These are estimates for 30 teaching weeks, and nobody has timed them yet. Teachers would log their time in weeks 2, 6 and 10 of a term. If the records take too long, the records are cut before the teaching is.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=24" rel="nofollow">page&nbsp;24</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=25" rel="nofollow">page&nbsp;25</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=26" rel="nofollow">page&nbsp;26</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="families">
-          <summary class="accordion-button collapsed"><span class="acc-t">For families</span> <span class="acc-d">Five minutes at home, not lessons</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">For families</h3> <span class="acc-d">Five minutes at home, not lessons</span></summary>
           <div class="accordion-body">
-<p>Nothing here needs the internet, money, or a parent who reads easily. Children in small groups would bring home a short book they can already read.</p>
+<p><strong>No school has been chosen, so no child can join yet.</strong> If the pilot goes ahead, nothing here needs the internet, money, or a parent who reads easily. Children in small groups would bring home a short book they can already read.</p>
 <ul class="ticks">
 <li>Let your child read to you for five minutes. If a word is hard, just say it.</li>
 <li>Ask one thing: “What was the best part?”</li>
@@ -248,34 +253,52 @@
 <li>If you are too tired, let your child read to a brother, a granny or the dog.</li>
 </ul>
 <p>We value the way your family speaks, including Trinidadian dialect, while building Standard English.<a class="src" href="sources.html#E21">Source E21</a></p>
-<h3 class="acc-h">Your permission comes first</h3>
-<p>Children are checked only if a parent or guardian consents in writing and the child also agrees. Saying no costs a child nothing. You could stop at any time without giving a reason. The school would offer to read the form aloud to every family, in private.</p>
-<p>School staff, the coach and the assessor would see names. The evaluator would see numbers. Sponsors would see neither, and no sponsor’s name, logo or gift would go on anything sent to children.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=29" rel="nofollow">page&nbsp;29</a>.</p>
+<h4 class="acc-h">Your permission comes first</h4>
+<p>Children are checked only if a parent or guardian consents in writing and the child also agrees. You would be asked separately about the checks, a small group place, your child’s records, the evaluation and the note for next year’s teacher. A group place is for one term, and you would be asked again before another. A child in a group would miss about 17 hours of other lessons a term, but never PE, lunch or break.</p>
+<p>Saying no costs a child nothing. You could stop at any time without giving a reason. The school would offer to read the form aloud to every family, in private.</p>
+<p>School staff, the coach and the assessor would see names. The evaluator would see numbers. The Ministry would see class totals, and may ask for more. That must be settled before any form is sent home. Sponsors would see neither names nor numbers, and no sponsor’s name, logo or gift would go on anything sent to children.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=30" rel="nofollow">page&nbsp;30</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="books">
-          <summary class="accordion-button collapsed"><span class="acc-t">Books and materials</span> <span class="acc-d">The largest hidden job in the plan</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">Books and materials</h3> <span class="acc-d">What must be written, borrowed or bought first</span></summary>
           <div class="accordion-body">
 <p>The pilot cannot start without texts that match what children have been taught.</p>
 <ul class="ticks">
-<li>Ten to twenty short practice books, matched word by word to the lessons.</li>
+<li>At least 30 short practice books, ten for each term, matched word by word to the lessons.</li>
 <li>At least 60 books in each class to choose from and enjoy, including Caribbean writers.</li>
 <li>Short books for children in small groups to take home and keep, at no charge.</li>
-<li>Letter tiles, cards, and large print made before week 1.</li>
+<li>Letter tiles and cards, and large print of every item, ready before each term.</li>
 </ul>
-<p>A local teacher or writer would draft each text, and a language specialist would check it. Every text must be owned or licensed. Nothing is copied from a published scheme.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=28" rel="nofollow">page&nbsp;28</a>.</p>
+<p>Term I’s texts must be ready before the final go or no-go decision on 30 July 2027. A local teacher or writer would draft each text, and a language specialist would check it. Every text must be owned or licensed. Nothing is copied from a published scheme.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=29" rel="nofollow">page&nbsp;29</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="partners">
-          <summary class="accordion-button collapsed"><span class="acc-t">For partners and advisers</span> <span class="acc-d">What would help now: advice, not money</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">For partners and advisers</h3> <span class="acc-d">What would help now: advice, not money</span></summary>
           <div class="accordion-body">
 <p>This page does not ask for money or for endorsement. Three things would help most:</p>
 <ol class="plain-ol"><li>A named person in Trinidad and Tobago to advise us.</li><li>The right route to approval.</li><li>Later, two schools that volunteer.</li></ol>
+<p>These are also on the <a href="pilot/READ_AHEAD_Pilot_Summary.pdf" rel="nofollow">one-page summary</a> (PDF).</p>
 <p><strong>No partner has agreed.</strong> Organisations named in our documents are ones we may ask, or sources we used.</p>
 <p>There is no sign-up on this page. Contact details will be published when the campaign is approved.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=38" rel="nofollow">page&nbsp;38</a>.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=34" rel="nofollow">page&nbsp;34</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=39" rel="nofollow">page&nbsp;39</a>.</p>
+          </div>
+        </details>
+        <details class="accordion-item" id="board">
+          <summary class="accordion-button collapsed"><h3 class="acc-t">For Board members</h3> <span class="acc-d">What you are asked now, and the five decisions before and after a pilot</span></summary>
+          <div class="accordion-body">
+<p><strong>For this pilot, the Board is asked for one thing now: approval to seek local review of the design.</strong> That approval does not start the pilot, allow contact with schools before the January review, or allow spending.</p>
+<p>The <a href="reader/index.html" rel="nofollow">Board prospectus</a> makes separate requests about the wider plan, including a 90-day development phase with a spending limit and a founding-director consultancy. They need their own decision, by Board members with no personal interest.</p>
+<ol class="steps steps--gates">
+<li><strong>Agree the idea</strong> <span>Mid January 2027</span><p>The design is read and corrected. Names, legal status and interests are stated.</p></li>
+<li><strong>Get it corrected</strong> <span>January to March 2027</span><p>Three Standard 1 teachers and a specialist correct the order, words, texts and marking.</p></li>
+<li><strong>Fund and permit</strong> <span>April to June 2027</span><p>Every cost is quoted and covered. Schools, their boards and the Ministry approve in writing. Ethics is cleared, or ruled not needed.</p></li>
+<li><strong>Ready or not</strong> <span>Friday 30 July 2027</span><p>All sixteen conditions are met for each school, and an independent person has checked.</p></li>
+<li><strong>Continue, change or stop</strong> <span>September 2028</span><p>The evaluator’s report, the full cost, and what children and families said.</p></li>
+</ol>
+<p>Passing one gate does not promise the next. Pay and approval need Board members with no personal interest. The sixteen conditions include full funding, written permission, trained staff, safeguarding, ethics, consent forms, insurance, licensed texts and the Foundation’s legal status. None is met today.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=2" rel="nofollow">page&nbsp;2</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=35" rel="nofollow">page&nbsp;35</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=36" rel="nofollow">page&nbsp;36</a>.</p>
           </div>
         </details>
       </div>
@@ -286,71 +309,59 @@
   <div class="wrap">
     <div class="acc-head">
       <h2 class="h2">Is it safe and honest?</h2>
-      <p class="lede">These four things stay true, whatever else changes.</p>
+      <p class="lede">Five things to know today.</p>
     </div>
     <ul class="truths" role="list">
       <li>Children are checked only if a parent or guardian consents in writing and the child also agrees.</li>
       <li>Two classes cannot show that the programme improves reading, and we will say so.</li>
       <li>No school, Ministry, university or partner has approved this or joined it.</li>
+      <li>The Bloom Foundation’s legal status is still to be confirmed.</li>
       <li>The founder has expressed interest in a paid role. Board members with no personal interest must decide on pay, and on whether the pilot goes ahead.</li>
     </ul>
-      <div class="accordion" id="safe-and-honest">
+      <div class="accordion" id="safe-and-honest" data-name="Is it safe and honest?">
         <details class="accordion-item" id="safety">
-          <summary class="accordion-button collapsed"><span class="acc-t">Permission, safety and records</span> <span class="acc-d">Who must agree, and who can see what</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">Permission, safety and records</h3> <span class="acc-d">Who must agree, and who can see what</span></summary>
           <div class="accordion-body">
-<p>Nothing here is legal advice. A qualified person in Trinidad and Tobago must confirm each point before a child takes part.</p>
+<p>Nothing here is legal advice. A qualified person in Trinidad and Tobago must confirm each point before a child takes part. <strong>None of these safeguards is in place yet.</strong> They would have to be before the pilot could start.</p>
 <dl class="rows">
 <div><dt>Permission</dt><dd>Both principals, the Director of School Supervision and each school’s board, in writing. Tobago has a separate route. We have found no clear route yet for ethics approval, and that is an open risk.</dd></div>
-<div><dt>Safety</dt><dd>Every pilot adult is vetted. No adult is alone with a child out of sight. Each school names a contact and a second person for any worry about a child.</dd></div>
-<div><dt>Records</dt><dd>Numbers are used in place of names, and the list of names stays locked in the school. Only what is needed is collected.</dd></div>
+<div><dt>Safety</dt><dd>Every pilot adult would be vetted. No adult would be alone with a child out of sight. Each school would name a contact and a second person for any worry about a child.</dd></div>
+<div><dt>Urgent worries</dt><dd>If a child is in danger now, call the police on 999. For any other worry, call the Children’s Authority on 996 or 800-2014. During a pilot, the school’s named contact would be told at once too.</dd></div>
+<div><dt>Records</dt><dd>Numbers would be used in place of names, and the list of names would stay locked in the school. Only what is needed would be collected. The Ministry would see class totals. Its policy may also require the full research data to be stored with it, and this must be settled before any family is asked for consent.</dd></div>
 <div><dt>Technology</dt><dd>Paper first. The two-class pilot uses no software, and no real child’s details go into any app, email or AI tool.</dd></div>
-<div><dt>Pictures</dt><dd>No photographs or recordings of children.</dd></div>
+<div><dt>Pictures</dt><dd>No photographs or recordings of children would be taken.</dd></div>
 </dl>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=33" rel="nofollow">page&nbsp;33</a>.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=34" rel="nofollow">page&nbsp;34</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="evidence">
-          <summary class="accordion-button collapsed"><span class="acc-t">The evidence behind it</span> <span class="acc-d">What it supports, and how far it goes</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">The evidence behind it</h3> <span class="acc-d">What it supports, and how far it goes</span></summary>
           <div class="accordion-body">
 <p>The evidence supports early, regular teaching in small groups. It does not show that this exact plan will work in Trinidad and Tobago.</p>
 <dl class="rows">
 <div><dt>Small groups</dt><dd>Help, but the benefit drops above six or seven children. Six is our limit, not a target.</dd></div>
-<div><dt>40-minute lessons</dt><dd>Twice a week, in twos and threes, helped readers aged 7 to 9 a little in a UK trial, mostly in Wales.</dd></div>
+<div><dt>40-minute lessons</dt><dd>Twice a week, in twos and threes, helped weak readers aged 7 to 9 a little in a UK trial, mostly in Wales. Those groups were half the size of ours, and the researchers had worked on the programme before.</dd></div>
 <div><dt>Phonics</dt><dd>Suits short, regular teaching, four or five days a week. It helps accuracy, but not always understanding.</dd></div>
 <div><dt>Rereading alone</dt><dd>A programme for ages 10 and 11 made no overall difference to understanding.</dd></div>
 <div><dt>Coaching</dt><dd>Works slowly, so we expect small steps.</dd></div>
 </dl>
 <p>These studies shaped the plan. They do not predict results here, because the schools, languages and children differ. The programme lists every source and says how far we checked it.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=5" rel="nofollow">page&nbsp;5</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=6" rel="nofollow">page&nbsp;6</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=40" rel="nofollow">page&nbsp;40</a>.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=5" rel="nofollow">page&nbsp;5</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=6" rel="nofollow">page&nbsp;6</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=41" rel="nofollow">page&nbsp;41</a>.</p>
           </div>
         </details>
         <details class="accordion-item" id="judged">
-          <summary class="accordion-button collapsed"><span class="acc-t">How it would be judged</span> <span class="acc-d">Three possible answers: go on, change it, or stop</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">How it would be judged</h3> <span class="acc-d">Three possible answers: go on, change it, or stop</span></summary>
           <div class="accordion-body">
-<p>One independent evaluator would judge how both schools went, and would not report to the founder. The limits are set before week 1.</p>
+<p>One independent evaluator would judge how both schools went, and would not report to the founder. The limits are agreed before Term I and filled in at the end of each term.</p>
 <dl class="rows">
 <div><dt>What is judged</dt><dd>Children checked, lessons held, hours each child received, lesson quality, staff time and children left waiting.</dd></div>
 <div><dt>Every child counts</dt><dd>All 30 children in a class stay in the count. Missing results are counted and explained, never hidden.</dd></div>
 <div><dt>No target for reading</dt><dd>Reading results are described in full, but never turned into a pass mark. A target would tempt people to teach the test.</dd></div>
-<div><dt>Any red result</dt><dd>The programme does not expand until we know why.</dd></div>
-<div><dt>The report</dt><dd>It goes to both schools and the Ministry, whatever it says.</dd></div>
+<div><dt>Green, amber or red</dt><dd>Amber after Term I or II means agree one change, then go on. Red means that school waits until the cause is put right. In Term III, amber means change it and try again. Red means do not expand until we know why.</dd></div>
+<div><dt>If a child is harmed</dt><dd>The principal stops the pilot in that school at once, without waiting for the Board.</dd></div>
+<div><dt>The report</dt><dd>It goes to both schools and the Ministry, whatever it says. Ministry policy may require approval before it is made public, and we need to settle that before choosing an evaluator.</dd></div>
 </dl>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=30" rel="nofollow">page&nbsp;30</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=31" rel="nofollow">page&nbsp;31</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=32" rel="nofollow">page&nbsp;32</a>.</p>
-          </div>
-        </details>
-        <details class="accordion-item" id="board">
-          <summary class="accordion-button collapsed"><span class="acc-t">For Board members: decisions before a start</span> <span class="acc-d">Five gates and sixteen conditions. None is met today</span></summary>
-          <div class="accordion-body">
-<p>Passing one gate does not promise the next. Each gate has its own decision-makers, named in the programme, and pay and approval need Board members with no personal interest.</p>
-<ol class="steps steps--gates">
-<li><strong>Agree the idea</strong> <span>By 17 January 2027</span><p>The design is read and corrected. Names, legal status and interests are stated.</p></li>
-<li><strong>Get it corrected</strong> <span>January to March 2027</span><p>Three Standard 1 teachers and a specialist correct the order, words, texts and marking.</p></li>
-<li><strong>Fund and permit</strong> <span>April to June 2027</span><p>Every cost is quoted and covered. Schools, their boards and the Ministry approve in writing.</p></li>
-<li><strong>Ready or not</strong> <span>Friday 30 July 2027</span><p>All sixteen conditions are met for each school, and an independent person has checked.</p></li>
-<li><strong>Continue, change or stop</strong> <span>Early 2028</span><p>The evaluator’s report, the full cost, and what children and families said.</p></li>
-</ol>
-<p>The sixteen conditions include full funding, written permission, trained staff, safeguarding, consent forms, insurance, licensed texts and the Foundation’s legal status.</p>
-<p class="acc-more">Read more in the full programme: <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=34" rel="nofollow">page&nbsp;34</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=35" rel="nofollow">page&nbsp;35</a>.</p>
+<p class="acc-more">Read more in the full programme (PDF, 2 MB): <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=31" rel="nofollow">page&nbsp;31</a>, <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=32" rel="nofollow">page&nbsp;32</a> and <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=33" rel="nofollow">page&nbsp;33</a>.</p>
           </div>
         </details>
       </div>
@@ -358,7 +369,13 @@
 </section>
 
 <div class="statement-band">
-  <div class="wrap"><p class="statement">It takes a nation to raise a reader.</p></div>
+  <div class="wrap statement-band__in">
+    <p class="statement">It takes a nation to raise a reader.</p>
+    <figure class="statement-band__pic">
+      <picture><source type="image/webp" srcset="assets/photos/story-time-750.webp 750w, assets/photos/story-time-1500.webp 1500w" sizes="(min-width: 1024px) 42vw, 100vw"><img src="assets/photos/story-time.jpg" width="1500" height="976" loading="lazy" decoding="async" alt="Four children sit together on a classroom floor, smiling as they listen to a story from a picture book."></picture>
+      <figcaption>Licensed stock photograph. It does not show the pilot, its schools or its children.</figcaption>
+    </figure>
+  </div>
 </div>
 
 <!-- Why reading: the one national figure, then the rights background -->
@@ -410,9 +427,9 @@
       </div>
 
     </figure>
-      <div class="accordion" id="why-more">
+      <div class="accordion" id="why-more" data-name="Why reading">
         <details class="accordion-item" id="right">
-          <summary class="accordion-button collapsed"><span class="acc-t">A right to education</span> <span class="acc-d">Access, ability, agency and rights</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">A right to education</h3> <span class="acc-d">Access, ability, agency and rights</span></summary>
           <div class="accordion-body">
 <dl class="terms">
       <div><dt>Access</dt><dd>Books, time and a place to read for every child, without discrimination of any kind, including disability.<a class="src" href="sources.html#R06">Source R06</a></dd></div>
@@ -424,7 +441,7 @@
           </div>
         </details>
         <details class="accordion-item" id="commitments">
-          <summary class="accordion-button collapsed"><span class="acc-t">International commitments</span> <span class="acc-d">The conventions and goals behind this work</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">International commitments</h3> <span class="acc-d">The conventions and goals behind this work</span></summary>
           <div class="accordion-body">
 <dl class="instruments">
         <div>
@@ -441,7 +458,7 @@
         </div>
       </dl>
 
-<h3 class="acc-h">Read the original texts</h3>
+<h4 class="acc-h">Read the original texts</h4>
 <ul class="link-list" role="list">
         <li><a class="ext" href="https://www.unicef.org/child-rights-convention/convention-text" rel="noopener">Read the Convention on the Rights of the Child<span class="vh"> (UNICEF website)</span></a></li>
         <li><a class="ext" href="https://social.desa.un.org/issues/disability/resources/handbook-for-parliamentarians/annex-i-convention-on-the-rights-of" rel="noopener">Read the Convention on the Rights of Persons with Disabilities<span class="vh"> (UN DESA website)</span></a></li>
@@ -462,29 +479,29 @@
   <div class="wrap">
     <div class="acc-head">
       <h2 class="h2">Read the documents</h2>
-      <p class="lede">All three are drafts for review, not approved plans. Costs are left out while they are checked.</p>
+      <p class="lede">All three are drafts for review, not approved plans. They give no costs, because most have not been quoted yet.</p>
     </div>
     <ul class="docs" role="list">
       <li class="doc">
-        <picture><source type="image/webp" srcset="pilot/summary-cover.webp"><img src="pilot/summary-cover.jpg" width="640" height="905" loading="lazy" decoding="async" alt="First page of the pilot summary"></picture>
+        <picture><source type="image/webp" srcset="pilot/summary-cover-320.webp 320w, pilot/summary-cover.webp 640w" sizes="(min-width: 768px) 280px, 104px"><img src="pilot/summary-cover.jpg" width="640" height="905" loading="lazy" decoding="async" alt="First page of the pilot summary"></picture>
         <div class="doc__b"><h3 class="h3">Pilot summary</h3><p>The whole pilot on one page. Start here.</p>
         <a class="btn btn--lime" href="pilot/READ_AHEAD_Pilot_Summary.pdf" rel="nofollow">Open the summary <span class="btn__meta">(PDF, 1 page)</span></a></div>
       </li>
       <li class="doc">
-        <picture><source type="image/webp" srcset="pilot/programme-cover.webp"><img src="pilot/programme-cover.jpg" width="640" height="905" loading="lazy" decoding="async" alt="Cover of the pilot programme"></picture>
-        <div class="doc__b"><h3 class="h3">Full pilot programme</h3><p>Lessons, checks, training, safeguards and evaluation. Page 3 shows which pages are for you.</p>
-        <a class="btn btn--ivory-line" href="pilot/READ_AHEAD_Pilot_Programme.pdf" rel="nofollow">Open the programme <span class="btn__meta">(PDF, 42 pages, 3 MB)</span></a></div>
+        <picture><source type="image/webp" srcset="pilot/programme-cover-320.webp 320w, pilot/programme-cover.webp 640w" sizes="(min-width: 768px) 280px, 104px"><img src="pilot/programme-cover.jpg" width="640" height="905" loading="lazy" decoding="async" alt="Cover of the pilot programme"></picture>
+        <div class="doc__b"><h3 class="h3">Full pilot programme</h3><p>The whole year: lessons, checks, training, safeguards and evaluation. Page 3 shows which pages are for you.</p>
+        <a class="btn btn--ivory-line" href="pilot/READ_AHEAD_Pilot_Programme.pdf" rel="nofollow">Open the programme <span class="btn__meta">(PDF, 43 pages, 2 MB)</span></a></div>
       </li>
       <li class="doc">
         <picture><source type="image/webp" srcset="assets/brand/prospectus-cover-460.webp 460w, assets/brand/prospectus-cover-920.webp 920w" sizes="(min-width: 640px) 30vw, 50vw"><img src="assets/brand/prospectus-cover.jpg" width="640" height="906" loading="lazy" decoding="async" alt="Cover of the Board prospectus"></picture>
         <div class="doc__b"><h3 class="h3">Board prospectus</h3><p>Bloom Reading Futures 2030, the wider plan. A discussion draft in seven pages.</p>
         <a class="btn btn--ivory-line" href="reader/index.html" rel="nofollow">Open the prospectus</a>
-        <a class="doc__alt" href="reader/Bloom_Reading_Futures_2030_Prospectus.pdf" rel="nofollow">Download the Board PDF (7 pages, A4)</a></div>
+        <a class="doc__alt" href="reader/Bloom_Reading_Futures_2030_Prospectus.pdf" rel="nofollow">Download the Board PDF <span class="btn__meta">(7 pages)</span></a></div>
       </li>
     </ul>
-      <div class="accordion accordion--dark" id="prospectus-contents">
+      <div class="accordion accordion--dark" id="prospectus-contents" data-name="Board prospectus">
         <details class="accordion-item" id="contents">
-          <summary class="accordion-button collapsed"><span class="acc-t">What is in the Board prospectus</span> <span class="acc-d">Seven pages, each with a direct link</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">What is in the Board prospectus</h3> <span class="acc-d">Seven pages, each with a direct link</span></summary>
           <div class="accordion-body">
 <ol class="contents__rail" role="list">
         <li><a href="reader/index.html#page-1" rel="nofollow"><img src="reader/assets/thumbs/page-1.jpg" width="192" height="272" loading="lazy" decoding="async" alt=""><span class="contents__label"><span class="contents__n">01</span> Vision<span class="vh">, page 1 of the Board prospectus</span></span></a></li>
@@ -499,7 +516,7 @@
           </div>
         </details>
       </div>
-    <p class="documents__src">Sources are listed for the main figures. Each entry in the <a href="sources.html">source register</a> shows the date it was checked. The programme has its own source list on <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=40" rel="nofollow">page 40</a>.</p>
+    <p class="documents__src">Sources are listed for the main figures. Each entry in the <a href="sources.html">source register</a> shows the date it was checked. The programme has its own source list on <a href="pilot/READ_AHEAD_Pilot_Programme.pdf#page=41" rel="nofollow">page 41</a>.</p>
     <p class="documents__src">The pilot documents were written and checked with AI tools. No teacher, literacy specialist, lawyer or official in Trinidad and Tobago has reviewed them yet.</p>
   </div>
 </section>
@@ -527,16 +544,16 @@
       <p class="os__status">Proposed. Not yet built, funded or endorsed.</p>
       <p class="os__own">Its ownership, and any financial interest in it, must be declared before it is linked to this project.</p>
     </div>
-      <div class="accordion" id="later">
+      <div class="accordion" id="later" data-name="What might come later">
         <details class="accordion-item" id="bloom-os-plan">
-          <summary class="accordion-button collapsed"><span class="acc-t">See the Bloom OS idea in full</span> <span class="acc-d">How the parts would fit together, if it is ever built</span></summary>
+          <summary class="accordion-button collapsed"><h3 class="acc-t">See the Bloom OS idea in full</h3> <span class="acc-d">How the parts would fit together, if it is ever built</span></summary>
           <div class="accordion-body">
 <p>Bloom OS would be one connected system. Bloom Read would deliver, EduTrend would inform and Bloom BSC would direct.</p>
 <div class="osd">
 <ol class="osd__flow" role="list">
       <li class="osd__band">
         <div class="wrap grid">
-          <h3 class="osd__step"><span class="osd__n">01</span> The campaign</h3>
+          <h4 class="osd__step"><span class="osd__n">01</span> The campaign</h4>
           <div class="osd__body">
             <p class="osd__name">READ AHEAD.</p>
             <p class="osd__role">Public engagement campaign</p>
@@ -546,7 +563,7 @@
       </li>
       <li class="osd__band">
         <div class="wrap grid">
-          <h3 class="osd__step"><span class="osd__n">02</span> The strategy</h3>
+          <h4 class="osd__step"><span class="osd__n">02</span> The strategy</h4>
           <div class="osd__body">
             <p class="osd__name">Bloom Reading Futures 2030</p>
             <p class="osd__role">Educational strategy</p>
@@ -556,14 +573,14 @@
       </li>
       <li class="osd__band osd__band--os">
         <div class="wrap grid">
-          <h3 class="osd__step"><span class="osd__n">03</span> The infrastructure</h3>
+          <h4 class="osd__step"><span class="osd__n">03</span> The infrastructure</h4>
           <div class="osd__body">
             <p class="osd__name">Bloom OS</p>
             <p class="osd__role">Proposed digital infrastructure</p>
             <ul class="osd__engines" role="list">
-              <li><p class="osd__engine">Bloom Read <span class="osd__verb">delivers</span></p><p class="osd__does">Assess&nbsp;· plan&nbsp;· support&nbsp;· review</p></li>
-              <li><p class="osd__engine">EduTrend <span class="osd__verb">informs</span></p><p class="osd__does">Measure&nbsp;· compare&nbsp;· explain</p></li>
-              <li><p class="osd__engine">Bloom BSC <span class="osd__verb">directs</span></p><p class="osd__does">Objectives&nbsp;· indicators&nbsp;· actions <span class="osd__aside">(BSC: Balanced Scorecard)</span></p></li>
+              <li><p class="osd__engine">Bloom Read <span class="osd__verb">would deliver</span></p><p class="osd__does">Assess&nbsp;· plan&nbsp;· support&nbsp;· review</p></li>
+              <li><p class="osd__engine">EduTrend <span class="osd__verb">would inform</span></p><p class="osd__does">Measure&nbsp;· compare&nbsp;· explain</p></li>
+              <li><p class="osd__engine">Bloom BSC <span class="osd__verb">would direct</span></p><p class="osd__does">Objectives&nbsp;· indicators&nbsp;· actions <span class="osd__aside">(BSC: Balanced Scorecard)</span></p></li>
             </ul>
             <p class="osd__core"><strong>All on Bloom Core</strong> <span>Identity&nbsp;· data&nbsp;· audit&nbsp;· exports</span></p>
           </div>
@@ -571,7 +588,7 @@
       </li>
       <li class="osd__band osd__band--os osd__band--cycle">
         <div class="wrap grid">
-          <h3 class="osd__step"><span class="osd__n">04</span> The cycle</h3>
+          <h4 class="osd__step"><span class="osd__n">04</span> The cycle</h4>
           <div class="osd__body">
             <p class="osd__note">Human review links EduTrend findings to Bloom BSC objectives and assigned actions; revised evidence feeds the next cycle.</p>
             <ol class="osd__cycle" role="list">
@@ -588,7 +605,7 @@
       </li>
       <li class="osd__band">
         <div class="wrap grid">
-          <h3 class="osd__step"><span class="osd__n">05</span> The reach</h3>
+          <h4 class="osd__step"><span class="osd__n">05</span> The reach</h4>
           <div class="osd__body">
             <ul class="osd__reach" role="list">
               <li><p class="osd__who">Child <span>Reading</span></p><p>Provision matched to assessed needs.</p></li>
@@ -601,7 +618,7 @@
       </li>
       <li class="osd__band osd__band--last">
         <div class="wrap grid">
-          <h3 class="osd__step"><span class="osd__n">06</span> The phasing</h3>
+          <h4 class="osd__step"><span class="osd__n">06</span> The phasing</h4>
           <div class="osd__body">
             <p class="osd__note">Conditional strategy: further work only after evidence gates. Any programme expansion follows the 2028 independent evaluation and a Board decision.</p>
             <ol class="osd__phases" role="list">
@@ -616,7 +633,7 @@
     </ol>
 
 </div>
-<h3 class="acc-h">Safeguards</h3>
+<h4 class="acc-h">Safeguards</h4>
 <ul class="ticks">
 <li>Professional educators would determine support needs.</li>
 <li>Any system would not diagnose automatically or make high-stakes educational decisions.</li>
@@ -653,7 +670,7 @@
       <div id="contact"><h2>Contact</h2><p>Contact details will be published when the campaign is approved.</p></div>
       <div id="accessibility"><h2>Accessibility</h2><p>We aim for WCAG 2.2 AA; tested so far in Chromium only. In those tests the page works with a keyboard, reflows to 320 pixels, respects reduced-motion settings and opens every section without JavaScript. Campaign posters have text descriptions, and the evidence chart has a table. The PDFs have not been fully tested with a screen reader.</p></div>
       <div id="privacy"><h2>Privacy</h2><p>This page sets no cookies, runs no analytics or tracking and collects no personal information. Nothing you select is sent anywhere.</p></div>
-      <div id="terms"><h2>Terms</h2><p>Content is shared for information while the campaign is proposed. Typefaces are Noto Sans and Noto Sans Display, under the SIL Open Font License. The accordions and menu use Bootstrap, under the MIT License. The picture of children reading, also on the pilot document covers, is an illustration made with ChatGPT.</p></div>
+      <div id="terms"><h2>Terms</h2><p>Content is shared for information while the campaign is proposed. Typefaces are Noto Sans and Noto Sans Display, under the SIL Open Font License. The accordions and menu use Bootstrap, under the MIT License. The photographs are licensed stock (Adobe Stock 172779202 and 576011546) and do not show the pilot, its schools or its children.</p></div>
     </div>
     <nav class="footer__nav" aria-label="Footer">
       <ul role="list">
@@ -666,7 +683,7 @@
         <li><a href="#documents">Documents</a></li>
       </ul>
     </nav>
-    <p class="footer__status">READ AHEAD. is a proposed Bloom Foundation campaign. The name is not yet trademark-cleared and the Year of Reading, from September 2027, is a proposal. Nothing is funded, endorsed or committed by any government, the United Nations or any partner.</p>
+    <p class="footer__status">READ AHEAD. is a proposed Bloom Foundation campaign. The Foundation’s legal status is still to be confirmed. The name is not yet trademark-cleared and the Year of Reading, from September 2027, is a proposal. Nothing is funded, endorsed or committed by any government, the United Nations or any partner.</p>
     <p class="footer__copy">© 2026 The Bloom Foundation. All rights reserved.</p>
   </div>
 </footer>

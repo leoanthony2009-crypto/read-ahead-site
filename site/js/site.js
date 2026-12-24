@@ -12,9 +12,15 @@
   if (!window.bootstrap) root.classList.remove("js");
   else if (btn && nav) {
     var menu = window.bootstrap.Collapse.getOrCreateInstance(nav, { toggle: false });
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) menu.hide(); });
+    /* Bootstrap ignores hide() while the menu is still opening, so wait for it to finish. */
+    var close = function () {
+      if (nav.classList.contains("collapsing") && btn.getAttribute("aria-expanded") === "true")
+        nav.addEventListener("shown.bs.collapse", function () { menu.hide(); }, { once: true });
+      else menu.hide();
+    };
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { menu.hide(); btn.focus(); }
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { close(); btn.focus(); }
     });
   }
 
@@ -30,11 +36,8 @@
     var summary = target.matches("details") && target.querySelector("summary");
     if (summary) summary.focus({ preventScroll: true });
   }
-  window.addEventListener("hashchange", reveal);
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest('a[href^="#"]');
-    if (a && a.hash === location.hash) setTimeout(reveal, 0); /* same link pressed again: no hashchange fires */
-  });
+  /* On a link press and on arrival only: Back and Forward keep the place the browser remembers. */
+  document.addEventListener("click", function (e) { if (e.target.closest('a[href^="#"]')) setTimeout(reveal, 0); });
   reveal();
 
   /* "Open all / Close all" on the longer groups. */
@@ -47,6 +50,7 @@
     var label = function () {
       var open = group.querySelectorAll(":scope > details[open]").length === items.length;
       all.textContent = open ? "Close all" : "Open all";
+      all.setAttribute("aria-label", all.textContent + ": " + group.getAttribute("data-name"));
       return open;
     };
     all.addEventListener("click", function () { var open = label(); each(items, function (d) { d.open = !open; }); label(); });

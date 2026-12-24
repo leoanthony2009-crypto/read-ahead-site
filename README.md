@@ -20,3 +20,9 @@ Tests (Node 22, Chrome); the landing tests need the site served over HTTP:
     node reader/tools/cdp_qa.js
 
 Wording rule: our own text says "Trinidadian dialect". Published source titles stay as printed.
+
+The pilot: `site/pilot/` holds the public programme and summary PDFs and their cover images. They come from the READ AHEAD 2.0 programme. When either changes, replace the PDF, remake the cover images, and check the page numbers, page count and file size on the home page (`qa.js` checks the first two).
+
+Photographs in `site/assets/photos/` are licensed stock (Adobe Stock 172779202 and 576011546). Keep the credit under each one.
+
+The accordions are native `<details>` with Bootstrap 5.3.9 accordion classes; Bootstrap's own script runs the phone menu. When CSS or JavaScript changes, raise the `?v=` number on every page.

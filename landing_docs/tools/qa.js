@@ -230,14 +230,14 @@ print("ok")`, OUT], { encoding: "utf8" });
     await open(1440, 900);
     const ac = await ev(`(() => { const it = [...document.querySelectorAll('.accordion > details.accordion-item')]; return { n: it.length, groups: document.querySelectorAll('.accordion').length, open: it.filter(d => d.open).length,
       shape: it.every(d => d.id && d.querySelector(':scope > summary.accordion-button .acc-t') && d.querySelector(':scope > summary .acc-d') && d.querySelector(':scope > .accordion-body')), exclusive: it.filter(d => d.hasAttribute('name')).length,
-      headInSummary: document.querySelectorAll('summary h2, summary h3, summary h4').length, minH: Math.min(...it.map(d => d.querySelector('summary').getBoundingClientRect().height)),
+      headInSummary: it.filter(d => d.querySelectorAll(':scope > summary > :is(h3, h4).acc-t').length === 1).length, minH: Math.min(...it.map(d => d.querySelector('summary').getBoundingClientRect().height)),
       all: [...document.querySelectorAll('.acc-all')].map(b => ({ t: b.textContent, h: Math.round(b.getBoundingClientRect().height) })) }; })()`);
-    record("accordions: every item is a closed native <details> with Bootstrap classes, a title, a description and an id; none closes another", ac.n >= 18 && ac.open === 0 && ac.shape && ac.exclusive === 0 && ac.headInSummary === 0 && ac.minH >= 72, ac);
+    record("accordions: every item is a closed native <details> with Bootstrap classes, one heading as its title, a description and an id; none closes another", ac.n >= 18 && ac.open === 0 && ac.shape && ac.exclusive === 0 && ac.headInSummary === ac.n && ac.minH >= 72, ac);
     await ev(`document.querySelector('#schools summary').focus()`); await key("Enter", "Enter", 13);
     record("accordion opens from the keyboard (Enter on the title)", await ev(`document.querySelector('#schools').open && document.querySelector('#schools .accordion-body').checkVisibility()`));
     await ev(`document.getElementById('schools').scrollIntoView({ block: 'start', behavior: 'instant' })`); await sleep(300); await shot("accordion-open-1440.png", false);
     const oa = await ev(`(async () => { const g = document.getElementById('how-it-works'), b = g.previousElementSibling, n = () => g.querySelectorAll(':scope > details[open]').length, w = () => new Promise(r => setTimeout(r, 60)); const out = [b.textContent]; b.click(); await w(); out.push(n(), b.textContent); b.click(); await w(); out.push(n(), b.textContent); return out; })()`);
-    record("Open all / Close all: 44px button, opens and closes its whole group, label follows", oa.join() === "Open all,6,Close all,0,Open all" && ac.all.length >= 3 && ac.all.every(a => a.h >= 44), oa);
+    record("Open all / Close all: 44px button, opens and closes its whole group, label follows", oa.join() === "Open all,6,Close all,0,Open all" && ac.all.length === 2 && ac.all.every(a => a.h >= 44), oa);
     for (const [w, h] of [[1440, 900], [390, 844]]) for (const id of ["schools", "families", "partners", "board", "four-kinds"]) {
       await open(w, h, { hash: "#" + id, noscroll: true, motion: "reduce" }); await sleep(300);
       const dlk = await ev(`(() => { const d = document.getElementById('${id}'), r = d.getBoundingClientRect(), m = document.querySelector('.masthead').getBoundingClientRect(); return { open: d.open, top: Math.round(r.top), bar: Math.round(m.bottom) }; })()`);
@@ -246,6 +246,20 @@ print("ok")`, OUT], { encoding: "utf8" });
     await open(390, 844, { motion: "reduce" });
     const again = await ev(`(async () => { const a = document.querySelector('.iam a[href="#teachers"]'), d = document.getElementById('teachers'), w = () => new Promise(r => setTimeout(r, 250)); a.click(); await w(); const one = d.open; d.open = false; await w(); a.click(); await w(); return [one, d.open, document.activeElement === d.querySelector('summary')]; })()`);
     record("'I am a…' link opens the panel, opens it again after it was closed, and moves focus to its title", again.join() === "true,true,true", again);
+    for (const w of [1024, 1100, 1200, 1440]) {
+      await open(w, 800);
+      const nv = await ev(`(() => { const n = document.querySelector('.nav__in').getBoundingClientRect(), m = document.querySelector('.masthead').getBoundingClientRect(), l = document.querySelector('.masthead__logo').getBoundingClientRect(); return { bar: Math.round(m.height), gap: Math.round(n.left - l.right), over: n.right > document.documentElement.clientWidth }; })()`);
+      record(`desktop menu @${w}: one row, clear of the logo`, nv.bar <= 80 && nv.gap >= 8 && !nv.over, nv);
+    }
+    /* Menu links with default (smooth) motion: the menu closes while the page scrolls, and must not move the target. */
+    for (const id of ["schools", "documents"]) {
+      await open(390, 844); await ev(`document.querySelector('.menu-btn').click()`); await sleep(700);
+      await ev(`document.querySelector('.nav__list a[href="#${id}"]').click()`); await sleep(2500);
+      const ml = await ev(`(() => { const r = document.getElementById('${id}').getBoundingClientRect(), m = document.querySelector('.masthead').getBoundingClientRect(); return { top: Math.round(r.top), bar: Math.round(m.bottom), menu: document.querySelector('.menu-btn').getAttribute('aria-expanded') }; })()`);
+      record(`phone menu link #${id}, smooth scrolling: lands below the bar and the menu closes`, ml.menu === "false" && ml.top >= ml.bar - 1 && ml.top < ml.bar + 60, ml);
+    }
+    await open(390, 844); await ev(`document.querySelector('.menu-btn').click()`); await sleep(80); await key("Escape", "Escape", 27); await sleep(1200);
+    record("Escape pressed while the menu is still opening closes it", await ev(`document.querySelector('.menu-btn').getAttribute('aria-expanded') === 'false' && !document.getElementById('site-nav').classList.contains('show')`));
     await open(1440, 900, { nojs: true, noscroll: true });
     const nojs = await ev(`(() => { const d = document.querySelector('#families'); const before = d.querySelector('.accordion-body').checkVisibility(); d.querySelector('summary').click(); return { js: document.documentElement.classList.contains('js'), before, open: d.open, body: d.querySelector('.accordion-body').checkVisibility(), nav: document.querySelector('.nav__list').checkVisibility(), menuBtn: getComputedStyle(document.querySelector('.menu-btn')).display }; })()`);
     record("no-JS: accordions still open, nav visible, menu button hidden", !nojs.js && !nojs.before && nojs.open && nojs.body && nojs.nav && nojs.menuBtn === "none", nojs);
@@ -308,7 +322,7 @@ print("ok")`, OUT], { encoding: "utf8" });
         favicon: [...document.querySelectorAll('link[rel~="icon"]')].map(l => l.getAttribute('href')),
         dateline: t(document.querySelector('.hero__dateline') && document.querySelector('.hero__dateline').textContent),
         falseDoors: [...document.querySelectorAll('a,button,summary')].map(a => t(a.textContent)).filter(x => /register interest|become a partner|join the movement|sign up/i.test(x)),
-        picCredit: t((document.querySelector('.hero__pic figcaption') || {}).textContent),
+        picCredit: [...document.querySelectorAll('main figure:has(picture) figcaption')].map(c => t(c.textContent)),
         docs: [...document.querySelectorAll('.docs a')].map(a => a.getAttribute('href')),
         statement: t(document.querySelector('.statement') && document.querySelector('.statement').textContent),
         limeSurfaces: [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 600 && r.height > 200 && /217, 246, 83/.test(getComputedStyle(e).backgroundColor); }).map(e => e.className),
@@ -328,12 +342,16 @@ print("ok")`, OUT], { encoding: "utf8" });
     record("contents rail: 7 thumbnails deep-link to reader/index.html#page-1..7", cf.thumbs.length === 7 && cf.thumbs.every((th, i) => th.href === `reader/index.html#page-${i + 1}` && th.img === `reader/assets/thumbs/page-${i + 1}.jpg` && th.name.startsWith(String(i + 1).padStart(2, "0"))), cf.thumbs.map(th => th.name));
     record("status is on the first screen: proposed only, nothing approved, no school or partner agreed", cf.status === "Proposed only. Not approved, funded or tested. No school or partner has agreed.", cf.status);
     record("no false doors (register interest, become a partner, join, sign up)", cf.falseDoors.length === 0, cf.falseDoors);
-    record("the ChatGPT illustration is credited where it is shown", /Illustration made with ChatGPT\. It does not show a real school or real children\./.test(cf.picCredit), cf.picCredit);
+    record("both stock photographs are credited where they are shown, and nothing is credited to ChatGPT", cf.picCredit.length === 2 && cf.picCredit.every(c => c === "Licensed stock photograph. It does not show the pilot, its schools or its children.") && !/ChatGPT/i.test(cf.body), cf.picCredit);
+    const pages = [...fs.readFileSync(path.join(ROOT, "index.html"), "utf8").matchAll(/Pilot_Programme\.pdf#page=(\d+)/g)].map(m => +m[1]);
+    const pdfPages = +((spawnSync("pdfinfo", [path.join(ROOT, "pilot", "READ_AHEAD_Pilot_Programme.pdf")], { encoding: "utf8" }).stdout || "").match(/Pages:\s+(\d+)/) || [])[1];
+    record("programme: stated length matches the PDF and every page link is inside it", cf.body.includes(`PDF, ${pdfPages} pages, 2 MB`) && pages.length >= 30 && Math.max(...pages) <= pdfPages, { pdfPages, links: pages.length });
+    record("the pilot is twelve months everywhere on the page", /12 months/.test(cf.body) && !/12 weeks|twelve[- ]week pilot|later term/i.test(cf.body), "");
     record("documents: summary, programme, prospectus and its PDF, in that order", cf.docs.join() === "pilot/READ_AHEAD_Pilot_Summary.pdf,pilot/READ_AHEAD_Pilot_Programme.pdf,reader/index.html,reader/Bloom_Reading_Futures_2030_Prospectus.pdf", cf.docs);
     const words = fs.readFileSync(path.join(ROOT, "index.html"), "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     record("always-visible statements: consent, no proof of effect, founder's interest", /Children are checked only if a parent or guardian consents in writing and the child also agrees/.test(cf.body) && /cannot show that the programme improves reading/.test(cf.body) && /The founder has expressed interest in a paid role/.test(cf.body), "");
     record("no costs, withdrawn figures or old wording", !/TT\$|£|37%|10\.5:1|147 children|six[- ]school|six schools|Grade 4|Photograph pending|Shot brief/i.test(words), "");
-    record("Download name has spacing", cf.btnNames.some(n => n === "Download the Board PDF (7 pages, A4)"), cf.btnNames);
+    record("Download name has spacing", cf.btnNames.some(n => n === "Download the Board PDF (7 pages)"), cf.btnNames);
     record("multi-source tags: one link per named ID", cf.multi.every(m => m.links.length === new Set(m.txt.match(/[ERSB]\d\d/g)).size), cf.multi.map(m => m.txt));
     record("E35 caveat under the dot plot, with its source tag", cf.e35note && cf.e35note.text === "The 2011 to 2016 change was not statistically significant.Source E35" && cf.e35note.href === "sources.html#E35", cf.e35note);
     const rheads = (() => { try { return [...fs.readFileSync(path.join(ROOT, "reader", "index.html"), "utf8").matchAll(/class="rh-sec"><b>(\d\d)<\/b> ([^<]+)</g)].map(m => m[1] + " " + m[2].trim()); } catch (e) { return []; } })();
@@ -371,7 +389,7 @@ print("ok")`, OUT], { encoding: "utf8" });
         const out = [...s.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > d.clientWidth + 1 || r.left < -1); }).slice(0, 5).map(e => e.tagName + '.' + e.className);
         const fonts = [...s.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length && !e.closest('.vh') && getComputedStyle(e).position !== 'absolute' || (e.classList && e.classList.contains('osd__loop-t'))).map(e => parseFloat(getComputedStyle(e).fontSize));
         return { h2: (s.querySelector('h2') || {}).textContent, afterPilot: !!(document.getElementById('pilot').compareDocumentPosition(s) & 4) && !!(document.getElementById('documents').compareDocumentPosition(s) & 4), region: s.hasAttribute('aria-label') || s.hasAttribute('aria-labelledby'),
-          declared: /Its ownership, and any financial interest in it, must be declared/.test(txt), paper: /Paper first\\. The two-class pilot uses no software\\./.test(txt), bands: fig ? fig.querySelectorAll('ol.osd__flow > li').length : 0, bandHeads: fig ? fig.querySelectorAll('ol.osd__flow > li h3').length : 0,
+          declared: /Its ownership, and any financial interest in it, must be declared/.test(txt), paper: /Paper first\\. The two-class pilot uses no software\\./.test(txt), bands: fig ? fig.querySelectorAll('ol.osd__flow > li').length : 0, bandHeads: fig ? fig.querySelectorAll('ol.osd__flow > li h4').length : 0,
           items: fig ? fig.querySelectorAll('li').length : 0, status: /Proposed\\. Not yet built, funded or endorsed\\./.test(txt),
           parts: ['READ AHEAD.', 'Bloom Reading Futures 2030', 'Bloom Read', 'EduTrend', 'Bloom BSC', 'Bloom Core', 'Assess', 'Analyse', 'Prioritise', 'Implement', 'Review', 'Report', 'Child', 'School', 'Community', 'Board and funders', '2027', '2028', '2029', '2030'].filter(k => !txt.includes(k)),
           safeguards: [/Professional educators would determine support needs/, /diagnose automatically/, /league table/, /role, lawful purpose and permission/].filter(r => !r.test(txt)).map(String),
@@ -380,7 +398,7 @@ print("ok")`, OUT], { encoding: "utf8" });
           sw: d.scrollWidth, cw: d.clientWidth, out, minFont: Math.min(...fonts) }; })()`);
       if (w === 1440) {
         record("Bloom OS comes after the pilot and the documents, with an h2 and no extra landmark, and says that the pilot is on paper and that interests must be declared", !!os && os.afterPilot && /come later/.test(os.h2 || "") && !os.region && os.declared && os.paper, os && { h2: os.h2, afterPilot: os.afterPilot, declared: os.declared, paper: os.paper });
-        record("Bloom OS panel: six ordered bands with h3 labels as the text equivalent; every element present", !!os && os.bands === 6 && os.bandHeads === 6 && os.items >= 23 && os.parts.length === 0, os && { bands: os.bands, items: os.items, missing: os.parts });
+        record("Bloom OS panel: six ordered bands with h4 labels as the text equivalent; every element present", !!os && os.bands === 6 && os.bandHeads === 6 && os.items >= 23 && os.parts.length === 0, os && { bands: os.bands, items: os.items, missing: os.parts });
         record("Bloom OS: proposal status line and the four safeguards are on the page", !!os && os.status && os.safeguards.length === 0, os && os.safeguards);
         record("Bloom OS / page: no money (no £, budgets, revenue, salaries), no external product or partner names, no invitation/password wording", !!os && !os.money && os.products.length === 0, os && { money: os.money, products: os.products });
       } else {
@@ -400,7 +418,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     const pagesMeta = ["index.html", "sources.html", "404.html"].filter(f => !/<meta name="description" content="[^"]{20,}">/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
     record("sources.html skip target #evidence is focusable (tabindex=-1); every landing-side page has a meta description", /<a class="skip" href="#evidence">/.test(regHtml) && /<section id="evidence" tabindex="-1"/.test(regHtml) && pagesMeta.length === 0, pagesMeta);
     const verStr = ["index.html", "sources.html", "404.html"].map(f => [...fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/(?:css|js)\/[a-z.-]+\.(?:css|js)(\?v=[\d.]+)?/g)].map(m => m[0])).flat();
-    record("css/js cache-bust strings are ?v=5.0 on every page", verStr.length >= 8 && verStr.every(v => v.endsWith("?v=5.0")), verStr);
+    record("css/js cache-bust strings are ?v=5.1 on every page", verStr.length >= 8 && verStr.every(v => v.endsWith("?v=5.1")), verStr);
 
     /* 13. Colour share vs plan budgets */
     await open(1440, 900); await ev(`document.querySelectorAll(".hero__pic img, .doc img").forEach(i => i.style.visibility = "hidden")`); await shot("landing-1440-flat.png", true); /* measure the design, not the colours inside pictures */

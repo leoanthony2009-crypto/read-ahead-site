@@ -79,7 +79,7 @@ function vercelFor(p) {
   for (const r of vercel.headers) if (new RegExp("^" + r.source + "$").test(p)) for (const { key, value } of r.headers) out[key.toLowerCase()] = value;
   return out;
 }
-const SAMPLE = ["/", "/index.html", "/sources.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/js/bootstrap.min.js", "/css/bootstrap-subset.css", "/pilot/children-reading.jpg", "/assets/brand/favicon.svg",
+const SAMPLE = ["/", "/index.html", "/sources.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/js/bootstrap.min.js", "/css/bootstrap-subset.css", "/assets/photos/girl-reading.jpg", "/assets/brand/favicon.svg",
   "/reader", "/reader/", "/reader/index.html", "/reader/sources.html", "/reader/js/reader.js", "/reader/assets/fonts/noto-sans-latin-400-normal.woff2",
   "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/pilot/READ_AHEAD_Pilot_Summary.pdf", "/pilot/READ_AHEAD_Pilot_Programme.pdf", "/robots.txt"];
 for (const p of SAMPLE) {
