@@ -33,4 +33,6 @@ The accordions are native `<details>` with Bootstrap 5.3.9 accordion classes; Bo
 
 The page has two tabs: the documents and a feedback form. The form is plain HTML handled by Netlify Forms, so form detection must be switched on in Netlify **before** the folder is uploaded; answers then appear under Forms in the Netlify project. The one-file copy holds the same form: it sends to the website in a new tab, and also lets a reviewer copy or save the answers.
 
+Page 7 of the prospectus no longer carries the conflict of interest note (owner's decision, 24 December 2026). The interest must be declared to the Board separately before it votes.
+
 Copyright line: the website pages say "© 2026 W. Gopaul" (owner's instruction, 24 December 2026). The Board prospectus, web and PDF, still says "© 2026 The Bloom Foundation".

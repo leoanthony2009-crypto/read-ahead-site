@@ -5,7 +5,7 @@
  *   note  9    the per-page Notes strip
  *   tag   8.5  source tags and keyword tags
  * Display type (> 14px) is ignored. v4.2: there are no exceptions any more; the p6 funding pathways and the p7
- * conflict-of-interest note (10pt until v4.1) are body text at 11pt, and a "no 10pt prose" check fails if any
+ * Board decisions are body text at 11pt, and a "no 10pt prose" check fails if any
  * body-role text, or either of those two blocks, is set below 11pt. Exit code 1 if any floor is broken.
  * Usage: node tools/type_audit.js */
 "use strict";
@@ -13,7 +13,7 @@ const path = require("path");
 const { launch } = require("./cdp");
 const FLOOR = { body: 11, table: 9.5, note: 9, tag: 8.5 };
 // Former 10pt exceptions (v4.1), now enforced at the 11pt body floor and checked by name (v4.2).
-const WATCH = { ".path-list li": "p6 funding pathways", ".coi-note": "p7 conflict-of-interest note" };
+const WATCH = { ".path-list li": "p6 funding pathways", ".decision li": "p7 Board decisions" };
 (async () => {
   const b = await launch();
   try {
@@ -24,7 +24,7 @@ const WATCH = { ".path-list li": "p6 funding pathways", ".coi-note": "p7 conflic
       const NOTE = ".page > .notes, .notes--cover, .notes--close";
       const WATCH = ${JSON.stringify(Object.keys(WATCH))};
       const SMALL = ".fig-k, .fig-cap, .fig-note, .bn-label, .pl, .ev, .gap-s, .mile, .arc-note, .tiers-note, .dash-cap, .kpi-head, .charter-k, .cv-kicker, .cv-top, .rh-sec, .st-all, .hz-note, .tn, .days, .proxy, .mix-no";
-      const BODY = ".lead, .body-copy, .lai-col > p:last-child, .gap-b, .board-note > p:not(.bn-label), .decision li, .ph p:last-child, .innov-list li, .td, .kl, .outcomes-line, .stop, .charter-intro, .checks li, .pull--side footer, .board-note--cover p, .pmotto, .cv-desc, .fig-n--hero .l, .path-list li, .coi-note";
+      const BODY = ".lead, .body-copy, .lai-col > p:last-child, .gap-b, .board-note > p:not(.bn-label), .decision li, .ph p:last-child, .innov-list li, .td, .kl, .outcomes-line, .stop, .charter-intro, .checks li, .pull--side footer, .board-note--cover p, .pmotto, .cv-desc, .fig-n--hero .l, .path-list li";
       document.querySelectorAll(".page").forEach(p => {
         const pg = p.getAttribute("data-page");
         const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
