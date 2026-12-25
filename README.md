@@ -27,7 +27,7 @@ Photographs in `site/assets/photos/` are licensed stock (Adobe Stock 172779202 a
 
 The accordions are native `<details>` with Bootstrap 5.3.9 accordion classes; Bootstrap's own script runs the phone menu. When CSS or JavaScript changes, raise the `?v=` number on every page.
 
-`site/reviewers.html` is the page to share with reviewers (not linked from the home page, not listed by search engines). `python3 -I landing_docs/tools/build_reviewer_page.py OUT.html` makes the one-file version with the three PDFs inside it.
+`site/reviewers.html` is the page to share with reviewers (not linked from the home page, not listed by search engines). `python3 -I landing_docs/tools/build_reviewer_page.py OUT.html` makes the one-file version with the two pilot PDFs inside it. The Board prospectus is for Board members and is not on this page.
 
 `python3 landing_docs/tools/build_reviewer_pdf.py OUT.pdf` makes the three-page PDF version; its buttons link to the live site.
 
@@ -35,4 +35,4 @@ The page has two tabs: the documents and a feedback form. The form is plain HTML
 
 Page 7 of the prospectus no longer carries the conflict of interest note (owner's decision, 24 December 2026). The interest must be declared to the Board separately before it votes.
 
-Copyright line: the website pages say "© 2026 W. Gopaul" (owner's instruction, 24 December 2026). The Board prospectus, web and PDF, still says "© 2026 The Bloom Foundation".
+Copyright line: the website pages say "© 2026 W. Gopaul" (owner's instruction, 24 December 2026). The Board prospectus, web and PDF, says the same since 25 December 2026.

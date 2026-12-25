@@ -315,3 +315,11 @@ Owner request: "the prospectus needs sharpening with highlighting tables and dia
 
 ## v4.8 dialect wording (23 December 2026)
 Owner's wording rule: our own text says "Trinidadian dialect" in place of "Trinidadian English Creole". Changed on prospectus page 2 (web and PDF), the landing page's families section, and register rows E21, E22 and R14. Source titles and links are unchanged. Nothing else changed: the other six PDF pages render identically.
+
+## 25 December 2026: corrections after the council review (owner's instruction)
+
+- Page 2: 479 is a label beside its point; the chart says the 2011 to 2016 change is not statistically significant; "sequence, not to scale" removed.
+- Page 4: small groups are four days a week, as in the pilot programme.
+- Page 5: the readiness gate points to all sixteen conditions (programme page 36). Table 3 shows four of the programme's limits for each school (page 32) in place of the 80% and 90% targets. No target for reading results.
+- Page 7: heading is "Decision on the wider plan"; the lead says local review of the pilot design is a separate, first decision. The four resolutions are unchanged.
+- The document line runs on pages 2 to 7. Copyright line and PDF rights: W. Gopaul.

@@ -832,3 +832,13 @@ html.no-js .rbar-nav { display: none; }
   .kb, .tbar, .hbars .hb { forced-color-adjust: none; }
   a.src { forced-color-adjust: auto; border: 1px solid LinkText; }
 }
+
+/* 25 December 2026: Figure 1 value sits beside its point; Table 3 shows limits as words, not bars */
+.cv-org span { display: inline-block; }
+.pirls .val--key { font-size: 20px; }
+.pirls .fig-sig { font: 400 12.67px var(--text); fill: var(--ink); }
+.kpis--text li { grid-template-columns: 1fr max-content; }
+.kpis--text .kv { line-height: 1.3; }
+.outcomes-line + .outcomes-line { margin-top: 6px !important; }
+@media screen and (max-width: 700px) { .pirls .val--key { font-size: 32px; } .pirls .fig-sig { font-size: 24px; } .kpis--text li { grid-template-columns: 1fr max-content; } }
+@media screen and (max-width: 359px) { .pirls .fig-sig { font-size: 29px; } }

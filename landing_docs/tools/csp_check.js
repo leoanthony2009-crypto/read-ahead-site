@@ -165,7 +165,7 @@ const server = http.createServer((req, res) => {
     rec("reviewers: Documents tab first, form hidden", await b.evalJS('!document.getElementById("documents").hidden && document.getElementById("feedback").hidden'));
     await b.evalJS('document.getElementById("tab-feedback").click()'); await sleep(200);
     rec("reviewers: the Give feedback tab shows the form", await b.evalJS('document.getElementById("documents").hidden && !document.getElementById("feedback").hidden && document.getElementById("tab-feedback").getAttribute("aria-selected")==="true"'));
-    rec("reviewers: five ratings of 1 to 5 or not enough information, two open questions", await b.evalJS('document.querySelectorAll(".fb__rate").length===5 && [...document.querySelectorAll(".fb__rate")].every(f=>[...f.querySelectorAll("input")].map(i=>i.value).join()==="1,2,3,4,5,Not enough information") && document.querySelectorAll(".fb__form textarea").length===2'));
+    rec("reviewers: five ratings of 1 to 5 or not enough information, three open questions", await b.evalJS('document.querySelectorAll(".fb__rate").length===5 && [...document.querySelectorAll(".fb__rate")].every(f=>[...f.querySelectorAll("input")].map(i=>i.value).join()==="1,2,3,4,5,Not enough information") && document.querySelectorAll(".fb__form textarea").length===3'));
     await b.evalJS('document.getElementById("fb-role").selectedIndex=1');
     rec("reviewers: the form will not send without the ratings", await b.evalJS('!document.querySelector(".fb__form").checkValidity()'));
     await b.evalJS('document.querySelectorAll(".fb__rate").forEach((f,i)=>f.querySelectorAll("input")[i+1].click()); document.querySelector(".fb__send").click()'); await sleep(700);
@@ -177,9 +177,9 @@ const server = http.createServer((req, res) => {
   const figs = async name => {
     const f = await b.evalJS(`(()=>{const sw=getComputedStyle(document.querySelector(".src-row li.hl")).backgroundColor;
       return {boxes:document.querySelectorAll(".src-row li").length, sw, hb:[...document.querySelectorAll(".hbars .hb")].map(e=>getComputedStyle(e).width),
-        x:getComputedStyle(document.querySelector(".treaties li.ty-1991")).getPropertyValue("--x").trim(), t:getComputedStyle(document.querySelector(".kb--t80")).getPropertyValue("--t").trim()}})()`);
-    rec(`${name}: charts and figure geometry render (5 funding-source boxes, lime highlight, TTNLA bars, treaty and target positions from CSS)`,
-      f.boxes === 5 && f.sw === "rgb(217, 246, 83)" && f.hb.length === 3 && f.hb.every(w => parseFloat(w) > 0) && f.x === "61.33%" && f.t === "80%", f);
+        x:getComputedStyle(document.querySelector(".treaties li.ty-1991")).getPropertyValue("--x").trim(), limits:document.querySelectorAll(".kpis--text .kv:not(.kv-h)").length}})()`);
+    rec(`${name}: charts and figure geometry render (5 funding-source boxes, lime highlight, TTNLA bars, treaty positions from CSS, four limits in Table 3)`,
+      f.boxes === 5 && f.sw === "rgb(217, 246, 83)" && f.hb.length === 3 && f.hb.every(w => parseFloat(w) > 0) && f.x === "61.33%" && f.limits === 4, f);
   };
   await visit("reader single 1440", "/reader/index.html", 1440, 900, async () => {
     rec("reader: --s0 scale set by js/boot.js before paint, html.js", await b.evalJS('document.documentElement.classList.contains("js") && +getComputedStyle(document.documentElement).getPropertyValue("--s0") > 0'));
@@ -189,7 +189,7 @@ const server = http.createServer((req, res) => {
     rec("reader single: Next button turns to page 3", await b.evalJS('location.hash==="#page-3"'));
     await figs("reader single");
     rec("reader: Download PDF link is same-origin and points at the PDF", await b.evalJS('[...document.querySelectorAll("a[download]")].length>0 && [...document.querySelectorAll("a[download]")].every(a=>new URL(a.href).origin===location.origin && /Bloom_Reading_Futures_2030_Prospectus\\.pdf$/.test(a.pathname))'));
-    rec("reader: footer carries the copyright line", await b.evalJS('/© 2026 The Bloom Foundation\\. All rights reserved\\./.test(document.querySelector(".rfoot").textContent)'));
+    rec("reader: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector(".rfoot").textContent)'));
   });
   await visit("reader spreads 1440", "/reader/index.html?view=spread#page-4", 1440, 900, async () => {
     rec("reader spreads: pages 4 and 5 shown side by side", await b.evalJS('(()=>{const a=document.getElementById("page-4").getBoundingClientRect(),c=document.getElementById("page-5").getBoundingClientRect();return !document.querySelector("[data-frame=\\"5\\"]").hidden && Math.abs(a.top-c.top)<2 && c.left>a.left})()'));
@@ -206,7 +206,7 @@ const server = http.createServer((req, res) => {
     rec("reader 390: Next turns to page 2", await b.evalJS('location.hash==="#page-2"'));
   });
   await visit("reader sources", "/reader/sources.html", 1440, 900, async () => {
-    rec("reader sources: footer carries the copyright line", await b.evalJS('/© 2026 The Bloom Foundation\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
+    rec("reader sources: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
   });
   // Hostile input: the hash and ?view/?fit are parsed with anchored regular expressions and never written as HTML.
   await visit("reader with hostile hash and parameters", "/reader/index.html?view=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E&fit=%22%3E%3Cscript%3Ealert(2)%3C/script%3E#page-%3Cimg%20src=x%20onerror=alert(3)%3E", 1440, 900, async () => {

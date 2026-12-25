@@ -679,3 +679,6 @@ html:has(body.rv) { scroll-padding-top: 112px; }
   .doc img { max-width: 30mm; }
   .js .pilot .acc-head { margin-bottom: 6mm; break-after: avoid; }
 }
+
+/* Reviewer page: two document cards side by side */
+@media (min-width: 768px) { .docs--two { grid-template-columns: repeat(2, minmax(0, 320px)); column-gap: var(--s8); } }

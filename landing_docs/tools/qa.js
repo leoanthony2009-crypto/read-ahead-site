@@ -254,7 +254,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     for (const page of ["index.html", "reviewers.html"]) for (const w of [390, 768, 1024, 1440]) {
       await open(w, 900, { url: BASE + "/" + page });
       const al = await ev(`(() => { const top = (d, s) => Math.round(d.querySelector(s).getBoundingClientRect().top); const c = [...document.querySelectorAll('.doc')], one = s => new Set(c.map(d => top(d, s))).size === 1, d = document.documentElement; return { n: c.length, rows: innerWidth < 768 || ['picture', 'h3', '.doc__t', '.doc__meta', '.btn--lime', '.btn--ivory-line'].every(one), widths: new Set([...document.querySelectorAll('.doc .btn')].map(b => Math.round(b.getBoundingClientRect().width))).size, colours: c.every(x => x.querySelectorAll('.btn--lime').length === 1 && x.querySelectorAll('.btn--ivory-line[download]').length === 1), over: d.scrollWidth > d.clientWidth }; })()`);
-      record(`document cards line up, ${page} @${w}: same rows, button widths and colours`, al.n === 3 && al.rows && al.widths === 1 && al.colours && !al.over, al);
+      record(`document cards line up, ${page} @${w}: same rows, button widths and colours`, al.n === (page === "index.html" ? 3 : 2) && al.rows && al.widths === 1 && al.colours && !al.over, al);
     }
     /* Menu links with default (smooth) motion: the menu closes while the page scrolls, and must not move the target. */
     for (const id of ["schools", "documents"]) {
@@ -423,7 +423,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     const pagesMeta = ["index.html", "sources.html", "404.html"].filter(f => !/<meta name="description" content="[^"]{20,}">/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
     record("sources.html skip target #evidence is focusable (tabindex=-1); every landing-side page has a meta description", /<a class="skip" href="#evidence">/.test(regHtml) && /<section id="evidence" tabindex="-1"/.test(regHtml) && pagesMeta.length === 0, pagesMeta);
     const verStr = ["index.html", "sources.html", "404.html"].map(f => [...fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/(?:css|js)\/[a-z.-]+\.(?:css|js)(\?v=[\d.]+)?/g)].map(m => m[0])).flat();
-    record("css/js cache-bust strings are ?v=5.4 on every page", verStr.length >= 8 && verStr.every(v => v.endsWith("?v=5.4")), verStr);
+    record("css/js cache-bust strings are ?v=5.5 on every page", verStr.length >= 8 && verStr.every(v => v.endsWith("?v=5.5")), verStr);
 
     /* 13. Colour share vs plan budgets */
     await open(1440, 900); await ev(`document.querySelectorAll(".hero__pic img, .doc img").forEach(i => i.style.visibility = "hidden")`); await shot("landing-1440-flat.png", true); /* measure the design, not the colours inside pictures */

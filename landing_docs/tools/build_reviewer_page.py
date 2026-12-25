@@ -3,7 +3,7 @@
 
     python3 -I landing_docs/tools/build_reviewer_page.py OUT.html
 
-The result needs no other files: styles, fonts, pictures and the three PDFs are inside it, so a reviewer can open it from an
+The result needs no other files: styles, fonts, pictures and the two PDFs are inside it, so a reviewer can open it from an
 email and download every document without a login or the website. "Open" links go to the public website."""
 import base64, mimetypes, pathlib, re, sys
 SITE = pathlib.Path(__file__).resolve().parents[2] / "site"

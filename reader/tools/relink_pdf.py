@@ -57,7 +57,7 @@ if "/Outlines" in w._root_object and "/First" in w._root_object["/Outlines"].get
     fix(w._root_object["/Outlines"].get_object()["/First"])
 # Document metadata (v4.4). The copyright line is the one in every page footer.
 AUTHOR = "The Bloom Foundation"
-RIGHTS = "\u00a9 2026 The Bloom Foundation. All rights reserved."
+RIGHTS = "\u00a9 2026 W. Gopaul. All rights reserved."
 SUBJECT = "Board prospectus (discussion draft) for Bloom Reading Futures 2030 and the proposed READ AHEAD. campaign, Trinidad and Tobago. " + RIGHTS
 info = dict(r.metadata or {})
 title = str(info.get("/Title", ""))
