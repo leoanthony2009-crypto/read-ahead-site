@@ -281,7 +281,7 @@ html:has(body.home) { scroll-padding-top: 80px; }
 .acc-more { font-size: .9375rem; font-weight: 700; padding-top: var(--s2); border-top: 1px solid var(--line); }
 .acc-more a { display: inline-block; padding-block: 2px; }
 .acc-all { display: flex; align-items: center; min-height: 44px; margin: 0 0 var(--s1) auto; padding: 0; background: none; border: 0; border-radius: 0; font: 700 .9375rem var(--body); color: var(--forest); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; cursor: pointer; }
-@media (max-width: 639px) { .acc-all { display: none; } }
+
 .acc-all:hover { text-decoration-thickness: 3px; }
 .accordion--dark { --line: rgba(244, 238, 226, .45); --title: var(--white); --sub: var(--ivory); --hover: rgba(24, 63, 50, .55); --open-bg: var(--forest); --bar: var(--lime); --ico: var(--white); --ico-on: var(--blue); }
 .accordion--dark .accordion-item[open] > .accordion-button { --ico: var(--lime); --ico-on: var(--forest); }
@@ -682,3 +682,29 @@ html:has(body.rv) { scroll-padding-top: 112px; }
 
 /* Reviewer page: two document cards side by side */
 @media (min-width: 768px) { .docs--two { grid-template-columns: repeat(2, minmax(0, 320px)); column-gap: var(--s8); } }
+
+/* v5.6 Review against Apple's design principles (30 Dec 2026).
+   Phones and tablets: the "Proposed only" status sits directly under the opening sentence, above the buttons, so the
+   first screen says what this is and that nothing is agreed. The reading order in the page source is unchanged. */
+@media (max-width: 1023px) {
+  .hero__body, .hero__dateline { display: contents; }
+  .hero__body > p, .hero__body > .actions, .hero__dateline > p { grid-column: 1 / -1; }
+  .hero__body > p { order: 1; margin-top: var(--s3); }
+  .hero__dateline > .hero__status { order: 2; margin-top: var(--s2); }
+  .hero__body > .actions { order: 3; margin-top: var(--s3); }
+  .hero__dateline > .kicker { order: 4; margin-top: var(--s4); padding-top: var(--s2); border-top: 1px solid var(--rule-dark); max-width: none; }
+  .hero__dateline > .hero__endorse { order: 5; }
+  .hero__pic { margin-top: var(--s4); }
+}
+@media (max-width: 639px) {
+  :root { --mark-w: calc((100vw - 2 * var(--pad)) * .92); }
+  .hero__title { font-size: 2.75rem; max-width: none; }
+  /* "Open all" is offered on phones too, so nobody has to open six rows one by one. */
+  .acc-all { display: flex; }
+  .js .pilot .acc-all { margin-bottom: 0; }
+}
+/* Every link that stands on its own is at least 44 px high. */
+.footer__brand img { margin-bottom: var(--s2); }
+.poster a, .masthead__logo, .contents__rail a { min-height: 44px; }
+.masthead__logo { display: flex; align-items: center; }
+.ext { padding-block: 9px; }
