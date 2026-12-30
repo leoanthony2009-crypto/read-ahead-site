@@ -11,6 +11,10 @@
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), gamepad=(), geolocation=(), gyroscope=(), hid=(), identity-credentials-get=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), otp-credentials=(), payment=(), picture-in-picture=(), publickey-credentials-create=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), storage-access=(), usb=(), window-management=(), xr-spatial-tracking=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+# While the site is a draft on a temporary address, every page asks search engines not to list it (the line above, and
+# the robots meta tag in each page). At launch on the official address, remove both and add a canonical link.
 
 # The Board prospectus is a discussion draft: open to anyone with the link, but kept out of search results.
 # Delete these four lines if you want search engines to list it.

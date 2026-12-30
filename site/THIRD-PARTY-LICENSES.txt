@@ -1,0 +1,29 @@
+READ AHEAD. website: third-party material
+=========================================
+
+Everything on this website is original work, (c) 2026 W. Gopaul, all rights
+reserved, except the items below. The website loads no third-party scripts
+or styles.
+
+1. Typefaces
+------------
+Noto Sans and Noto Sans Display
+Copyright 2022 The Noto Project Authors
+(https://github.com/notofonts/latin-greek-cyrillic)
+Licensed under the SIL Open Font License, Version 1.1.
+Full licence text: /assets/fonts/OFL-NotoSans.txt
+                   /assets/fonts/OFL-NotoSansDisplay.txt
+
+2. Photographs
+--------------
+Two photographs are used under a standard Adobe Stock licence:
+  Adobe Stock 172779202
+  Adobe Stock 576011546
+They are licensed stock photographs. They do not show the pilot, its
+schools or its children. They may not be copied or reused from this
+website.
+
+3. Names
+--------
+"READ AHEAD." and "Bloom Foundation" are working names. They are not yet
+trademark-cleared.

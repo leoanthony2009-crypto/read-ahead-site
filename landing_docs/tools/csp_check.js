@@ -37,9 +37,10 @@ for (const f of files.filter(f => f.endsWith(".html"))) {
   rec(`${n}: ${n === "/reviewers.html" ? "one form, the feedback form, sent to this site only, with a spam trap" : "no form"}`,
     n === "/reviewers.html" ? forms.length === 1 && /action="\/thank-you\.html"/.test(forms[0]) && /data-netlify="true"/.test(forms[0]) && /data-netlify-honeypot="website"/.test(forms[0]) && /name="website"/.test(h) : !forms.length, forms);
 }
-/* Bootstrap's script is no longer shipped (v5.7): the phone menu is a few lines in js/site.js. Its accordion styles remain. */
-rec("no Bootstrap script is shipped; the licence for its styles is beside them",
-  !fs.existsSync(path.join(SITE, "js/bootstrap.min.js")) && /MIT License/.test(fs.readFileSync(path.join(SITE, "LICENSE-bootstrap.txt"), "utf8")));
+/* No third-party code is shipped (v5.8): no Bootstrap script, styles or licence file. Third-party material is listed in one file. */
+rec("no Bootstrap files are shipped; THIRD-PARTY-LICENSES.txt lists the typefaces and the two stock photographs",
+  !fs.existsSync(path.join(SITE, "js/bootstrap.min.js")) && !fs.existsSync(path.join(SITE, "css/bootstrap-subset.css")) && !fs.existsSync(path.join(SITE, "LICENSE-bootstrap.txt")) &&
+  /SIL Open Font License/.test(fs.readFileSync(path.join(SITE, "THIRD-PARTY-LICENSES.txt"), "utf8")) && /172779202[\s\S]*576011546/.test(fs.readFileSync(path.join(SITE, "THIRD-PARTY-LICENSES.txt"), "utf8")));
 for (const f of files.filter(f => f.endsWith(".css"))) {
   const c = fs.readFileSync(f, "utf8");
   rec(`${rel(f)}: no data: or off-site url() (the policy would refuse it)`, !/url\(\s*["']?(?:data:|https?:|\/\/)/i.test(c));
@@ -79,7 +80,7 @@ function vercelFor(p) {
   for (const r of vercel.headers) if (new RegExp("^" + r.source + "$").test(p)) for (const { key, value } of r.headers) out[key.toLowerCase()] = value;
   return out;
 }
-const SAMPLE = ["/", "/index.html", "/sources.html", "/reviewers.html", "/thank-you.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/css/bootstrap-subset.css", "/assets/photos/girl-reading.jpg", "/assets/brand/favicon.svg",
+const SAMPLE = ["/", "/index.html", "/sources.html", "/reviewers.html", "/thank-you.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/assets/photos/girl-reading.jpg", "/assets/brand/favicon.svg",
   "/reader", "/reader/", "/reader/index.html", "/reader/sources.html", "/reader/js/reader.js", "/reader/assets/fonts/noto-sans-latin-400-normal.woff2",
   "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/pilot/READ_AHEAD_Pilot_Summary.pdf", "/pilot/READ_AHEAD_Pilot_Programme.pdf", "/robots.txt"];
 for (const p of SAMPLE) {
@@ -116,7 +117,7 @@ const server = http.createServer((req, res) => {
     const need = ["content-security-policy", "strict-transport-security", "x-frame-options", "x-content-type-options", "referrer-policy", "permissions-policy", "cross-origin-opener-policy", "cross-origin-resource-policy"];
     const miss = need.filter(k => !r.headers.get(k));
     rec(`HTTP ${p}: all eight security headers sent (status ${r.status})`, !miss.length, miss);
-    if (/^\/(reader|pilot)/.test(p)) rec(`HTTP ${p}: X-Robots-Tag noindex`, /noindex/.test(r.headers.get("x-robots-tag") || ""));
+    rec(`HTTP ${p}: X-Robots-Tag noindex`, /noindex/.test(r.headers.get("x-robots-tag") || ""));
     if (p.endsWith(".pdf")) rec(`HTTP ${p}: served as application/pdf, ${Math.round(+r.headers.get("content-length") / 1024)} KB`, r.status === 200 && r.headers.get("content-type") === "application/pdf");
   }
 

@@ -1,5 +1,5 @@
 /* READ AHEAD. public landing page, v5.2 (pilot first, accordions).
-   Loads after css/bootstrap-subset.css (Bootstrap 5.3.9: Collapse and Accordion only) and gives it the brand.
+   No third-party styles or scripts: the accordions are native details elements styled here.
    Bands: forest hero with the picture / white pilot and "how it would work" / blue "what it asks", for each reader / white "safe and honest" /
    lime statement with a photograph / white why / forest documents / blue posters / white Bloom OS / lime closing / forest footer.
    One heading scale: H2 32-56px, H3 22-28px, body 17, small 15, label 13. Text on blue is ivory or white (6.89 / 7.97:1),
@@ -250,8 +250,10 @@ html:has(body.home) { scroll-padding-top: 80px; }
 @media (min-width: 1024px) { .statement-band__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 .statement { font-size: clamp(3rem, 7.4vw, 7rem); line-height: .9; letter-spacing: -.01em; max-width: 16ch; text-wrap: balance; }
 
-/* 5 Section heads and the accordion. Bootstrap supplies the component (.accordion, .accordion-item, .accordion-button,
-   .accordion-body); this block gives it the READ AHEAD. look and drives the open state from the native details[open]. */
+/* 5 Section heads and the accordion: native details elements. The open state comes from details[open]. */
+@media (max-width: 1023px) { .nav.collapse:not(.show) { display: none; } }
+.accordion-button { position: relative; width: 100%; text-align: left; font-size: 1rem; overflow-anchor: none; }
+.accordion-button::after { content: ""; flex-shrink: 0; }
 .acc-head { margin-bottom: var(--s5); }
 .h2--sub { font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.08; }
 .accordion {

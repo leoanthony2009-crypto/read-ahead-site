@@ -25,7 +25,7 @@ The pilot: `site/pilot/` holds the public programme and summary PDFs and their c
 
 Photographs in `site/assets/photos/` are licensed stock (Adobe Stock 172779202 and 576011546). Keep the credit under each one.
 
-The accordions are native `<details>` with Bootstrap 5.3.9 accordion classes; the phone menu is a few lines in `js/site.js` (no Bootstrap script is shipped). When CSS or JavaScript changes, raise the `?v=` number on every page.
+The accordions are native `<details>` styled in `css/site.css`; the phone menu is a few lines in `js/site.js`. No third-party script or style is shipped. When CSS or JavaScript changes, raise the `?v=` number on every page.
 
 `site/reviewers.html` is the page to share with reviewers (not linked from the home page, not listed by search engines). `python3 -I landing_docs/tools/build_reviewer_page.py OUT.html` makes the one-file version with the two pilot PDFs inside it. The Board prospectus is for Board members and is not on this page.
 
@@ -36,3 +36,13 @@ The page has two tabs: the documents and a feedback form. The form is plain HTML
 Page 7 of the prospectus no longer carries the conflict of interest note (owner's decision, 24 December 2026). The interest must be declared to the Board separately before it votes.
 
 Copyright line: the website pages say "© 2026 W. Gopaul" (owner's instruction, 24 December 2026). The Board prospectus, web and PDF, says the same since 25 December 2026.
+
+## Building the folder to upload
+
+`site/` keeps readable, commented CSS and JavaScript. The folder that goes to Netlify is a built copy with those files minified and their comments removed:
+
+    ESBUILD=/path/to/esbuild landing_docs/tools/build_package.sh OUT_DIR
+
+Run `qa.js` and `csp_check.js` against `OUT_DIR/READ_AHEAD_site` before uploading it.
+
+While the site is a draft on a temporary address, every page is marked noindex (`_headers`, `vercel.json` and a robots meta tag in each page). At launch on the official address remove these and add a canonical link.
