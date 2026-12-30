@@ -149,7 +149,7 @@ const server = http.createServer((req, res) => {
   await visit("landing 1440", "/", 1440, 900, async () => {
     rec("landing 1440: stylesheet, fonts and images applied (html.js set by js/boot.js, webfont loaded, cover image decoded)",
       await b.evalJS('document.documentElement.classList.contains("js") && document.fonts.check("700 16px \\"Noto Sans\\"") && [...document.images].filter(i=>i.loading!=="lazy").every(i=>i.complete&&i.naturalWidth>0) && getComputedStyle(document.body).fontFamily.includes("Noto")'));
-    rec("landing 1440: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
+    rec("landing 1440: footer carries the copyright line", await b.evalJS('/© 2027 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
     rec("landing: the Download/Board prospectus links are same-origin", await b.evalJS('[...document.querySelectorAll("a[href*=\\"reader/\\"]")].every(a=>new URL(a.href).origin===location.origin)'));
   });
   await visit("landing 390 (menu)", "/", 390, 844, async () => {
@@ -157,7 +157,7 @@ const server = http.createServer((req, res) => {
     rec("landing 390: menu opens (the menu script runs under the CSP)", await b.evalJS('document.querySelector(".menu-btn").getAttribute("aria-expanded")==="true" && document.getElementById("site-nav").classList.contains("show")'));
   });
   await visit("sources 1440", "/sources.html", 1440, 900, async () => {
-    rec("sources: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
+    rec("sources: footer carries the copyright line", await b.evalJS('/© 2027 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
   });
   await visit("reviewers 390 (feedback form)", "/reviewers.html", 390, 844, async () => {
     rec("reviewers: Documents tab first, form hidden", await b.evalJS('!document.getElementById("documents").hidden && document.getElementById("feedback").hidden'));
@@ -170,7 +170,7 @@ const server = http.createServer((req, res) => {
     rec("reviewers: sending is allowed by the policy and lands on the thank-you page", await b.evalJS('location.pathname==="/thank-you.html" && /Your feedback has been sent/.test(document.body.textContent)'));
   });
   await visit("404 (unknown path)", "/no-such-page", 1440, 900, async () => {
-    rec("404: page styled and footer carries the copyright line", await b.evalJS('document.body.classList.contains("notfound") && getComputedStyle(document.querySelector(".masthead")).backgroundColor!=="rgba(0, 0, 0, 0)" && /© 2026 W\\. Gopaul/.test(document.querySelector("footer").textContent)'));
+    rec("404: page styled and footer carries the copyright line", await b.evalJS('document.body.classList.contains("notfound") && getComputedStyle(document.querySelector(".masthead")).backgroundColor!=="rgba(0, 0, 0, 0)" && /© 2027 W\\. Gopaul/.test(document.querySelector("footer").textContent)'));
   }, true);
   const figs = async name => {
     const f = await b.evalJS(`(()=>{const sw=getComputedStyle(document.querySelector(".src-row li.hl")).backgroundColor;
@@ -187,7 +187,7 @@ const server = http.createServer((req, res) => {
     rec("reader single: Next button turns to page 3", await b.evalJS('location.hash==="#page-3"'));
     await figs("reader single");
     rec("reader: Download PDF link is same-origin and points at the PDF", await b.evalJS('[...document.querySelectorAll("a[download]")].length>0 && [...document.querySelectorAll("a[download]")].every(a=>new URL(a.href).origin===location.origin && /Bloom_Reading_Futures_2030_Prospectus\\.pdf$/.test(a.pathname))'));
-    rec("reader: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector(".rfoot").textContent)'));
+    rec("reader: footer carries the copyright line", await b.evalJS('/© 2027 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector(".rfoot").textContent)'));
   });
   await visit("reader spreads 1440", "/reader/index.html?view=spread#page-4", 1440, 900, async () => {
     rec("reader spreads: pages 4 and 5 shown side by side", await b.evalJS('(()=>{const a=document.getElementById("page-4").getBoundingClientRect(),c=document.getElementById("page-5").getBoundingClientRect();return !document.querySelector("[data-frame=\\"5\\"]").hidden && Math.abs(a.top-c.top)<2 && c.left>a.left})()'));
@@ -204,7 +204,7 @@ const server = http.createServer((req, res) => {
     rec("reader 390: Next turns to page 2", await b.evalJS('location.hash==="#page-2"'));
   });
   await visit("reader sources", "/reader/sources.html", 1440, 900, async () => {
-    rec("reader sources: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
+    rec("reader sources: footer carries the copyright line", await b.evalJS('/© 2027 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
   });
   // Hostile input: the hash and ?view/?fit are parsed with anchored regular expressions and never written as HTML.
   await visit("reader with hostile hash and parameters", "/reader/index.html?view=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E&fit=%22%3E%3Cscript%3Ealert(2)%3C/script%3E#page-%3Cimg%20src=x%20onerror=alert(3)%3E", 1440, 900, async () => {

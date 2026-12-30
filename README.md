@@ -35,7 +35,7 @@ The page has two tabs: the documents and a feedback form. The form is plain HTML
 
 Page 7 of the prospectus no longer carries the conflict of interest note (owner's decision, 24 December 2026). The interest must be declared to the Board separately before it votes.
 
-Copyright line: the website pages say "© 2026 W. Gopaul" (owner's instruction, 24 December 2026). The Board prospectus, web and PDF, says the same since 25 December 2026.
+Copyright line: the website pages say "© 2027 W. Gopaul" (owner's instruction, 24 December 2026). The Board prospectus, web and PDF, says the same since 25 December 2026.
 
 ## Building the folder to upload
 
