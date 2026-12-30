@@ -9,7 +9,7 @@ Each rewritten link also gets a /Contents description (PDF/UA: links need altern
 Bookmarks: Chrome drops the space at a soft line break in heading text ("Nationof Readers"), so each
 outline title is replaced by the matching heading text from index.html (matched ignoring whitespace).
 Structure tree, outline and fonts are cloned unchanged.
-Metadata (v4.4): Author "The Bloom Foundation", a Subject, a /Copyright entry and an XMP packet (dc:title, dc:creator,
+Metadata (v4.4): Author "W. Gopaul", a Subject, a /Copyright entry and an XMP packet (dc:title, dc:creator,
 dc:description, dc:rights, xmpRights:Marked) that agrees with the Info dictionary; Title, Producer and dates are kept. Usage: python3 -I tools/relink_pdf.py file.pdf"""
 import sys, os, re, html as H
 from pypdf import PdfReader, PdfWriter
@@ -56,7 +56,7 @@ def fix(node):
 if "/Outlines" in w._root_object and "/First" in w._root_object["/Outlines"].get_object():
     fix(w._root_object["/Outlines"].get_object()["/First"])
 # Document metadata (v4.4). The copyright line is the one in every page footer.
-AUTHOR = "The Bloom Foundation"
+AUTHOR = "W. Gopaul"
 RIGHTS = "\u00a9 2026 W. Gopaul. All rights reserved."
 SUBJECT = "Board prospectus (discussion draft) for Bloom Reading Futures 2030 and the proposed READ AHEAD. campaign, Trinidad and Tobago. " + RIGHTS
 info = dict(r.metadata or {})
