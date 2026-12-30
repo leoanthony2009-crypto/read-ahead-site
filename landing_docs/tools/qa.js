@@ -31,7 +31,7 @@ const record = (name, ok, detail) => { results.push({ name, ok, detail }); conso
    coral, that every text pair and focus ring passes contrast (sections 3 and 4), and sanity limits on the 1440
    full-page share: no single colour above 55%, blue >= 10, white >= 20, lime >= 4, forest >= 15, coral < 0.5. */
 const SHARE_CAP = 55, SHARE_MIN = { blue: 10, white: 20, lime: 4, forest: 15 }, CORAL_MAX = 0.5;
-const BANDS = [[".hero", "forest"], [".pilot", "white"], [".asks", "blue"], [".honest", "white"], [".statement-band", "lime"], [".case", "white"],
+const BANDS = [[".hero", "forest"], [".statement-band", "lime"], [".pilot", "white"], [".asks", "blue"], [".honest", "white"], [".together", "ivory"], [".case", "white"],
   [".documents", "forest"], [".stories", "blue"], [".os", "white"], [".closing", "lime"], [".footer", "forest"]];
 const RGB = { forest: "24, 63, 50", ivory: "244, 238, 226", white: "255, 255, 255", lime: "217, 246, 83", blue: "40, 59, 209", coral: "239, 88, 67", sage: "223, 232, 222" };
 
@@ -88,15 +88,15 @@ const LUM = `const lum = c => { const [r,g,b] = c.map(v => { v /= 255; return v 
       await open(w, w < 700 ? 844 : (w >= 1920 ? 1080 : 900));
       await shot(`landing-${w}-fold.png`, false);
       await shot(`landing-${w}-full.png`, true);
-      const hm = await ev(`(() => { const i = document.querySelector('.hero__mark img'); const r = i.getBoundingClientRect(); const k = r.width / 710; return { glyphLeft: Math.round(r.left + 38 * k), glyphRight: Math.round(r.left + 672 * k), vw: document.documentElement.clientWidth, h: document.documentElement.scrollHeight }; })()`);
-      record(`hero mark glyphs keep >=16px side gutters @${w}`, hm.glyphLeft >= 16 && hm.vw - hm.glyphRight >= 16, hm);
+      const hm = await ev(`(() => { const t = document.querySelector('.hero__title').getBoundingClientRect(); return { left: Math.round(t.left), right: Math.round(t.right), vw: document.documentElement.clientWidth, h: document.documentElement.scrollHeight }; })()`);
+      record(`opening headline keeps >=16px side gutters @${w}`, hm.left >= 16 && hm.vw - hm.right >= 16, hm);
       const o = await ev(`(() => { const d = document.documentElement; const bad = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); if (!r.width || !(r.right > d.clientWidth + 1 || r.left < -1)) return false; for (let a = e; a && a !== document.body; a = a.parentElement) { const cs = getComputedStyle(a); if (/auto|scroll|hidden|clip/.test(cs.overflowX) && a !== e) return false; } return true; }).slice(0, 5).map(e => e.tagName + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().right)); return { sw: d.scrollWidth, cw: d.clientWidth, bad }; })()`);
       record(`no horizontal overflow @${w}`, o.sw <= o.cw && o.bad.length === 0, o);
     }
     for (const w of [1024, 1280, 1365]) {
       await open(w, 800);
-      const hv = await ev(`(() => { const g = s => document.querySelector(s).getBoundingClientRect(); const d = g('.hero__dateline'), b = g('.hero__body'), m = g('.hero__mark'), t = g('.hero__title'); const sideTop = b.left > m.right - 2 ? b.top : null; return { bodyBeside: b.left >= m.right - 2, gapUnderRule: sideTop === null ? null : Math.round(sideTop - (m.top + m.height * .118)), titleBottom: Math.round(t.bottom), bodyBottom: Math.round(b.bottom), datelineBelowTitle: d.top >= t.bottom - 2 }; })()`);
-      record(`hero @${w}: lede + CTAs fill the side column (no ~430px void), dateline is a row under the headline`, hv.bodyBeside && hv.gapUnderRule !== null && hv.gapUnderRule <= 260 && hv.datelineBelowTitle, hv);
+      const hv = await ev(`(() => { const g = s => document.querySelector(s).getBoundingClientRect(); const c = g('.hero__copy'), p = g('.hero__pic img'), st = g('.hero__status'); return { picBeside: p.left >= c.right - 2, picToEdge: Math.round(innerWidth - p.right), picH: Math.round(p.height), statusBottom: Math.round(st.bottom), vh: innerHeight }; })()`);
+      record(`opening @${w}: photograph beside the words and running to the screen edge; status on the first screen`, hv.picBeside && hv.picToEdge <= 1 && hv.picH >= 400 && hv.statusBottom <= hv.vh, hv);
     }
     for (const [pg, w, h] of [["404.html", 1440, 900], ["404.html", 390, 844], ["sources.html", 1440, 900], ["sources.html", 390, 844]]) {
       await open(w, h, { url: BASE + "/" + pg });
@@ -142,7 +142,7 @@ print("ok")`, OUT], { encoding: "utf8" });
         forms: document.querySelectorAll('form,input,textarea,select').length,
         ids: (() => { const s = {}; document.querySelectorAll('[id]').forEach(e => s[e.id] = (s[e.id] || 0) + 1); return Object.keys(s).filter(k => s[k] > 1); })(),
         rel: [...document.querySelectorAll('a[href], img[src], source[srcset]')].map(a => (a.getAttribute('href') || a.getAttribute('src') || a.getAttribute('srcset').split(/[ ,]+/)[0])).filter(h => !/^(https?:|#|data:)/.test(h)),
-        lcpImg: (() => { const i = document.querySelector('.hero__mark img'); return { fetchpriority: i.getAttribute('fetchpriority'), loading: i.loading }; })(),
+        lcpImg: (() => { const i = document.querySelector('.hero__pic img'); return { fetchpriority: i.getAttribute('fetchpriority'), loading: i.loading }; })(),
         preloads: [...document.querySelectorAll('link[rel=preload]')].map(l => l.getAttribute('href').split('/').pop()),
       }; })()`);
     let skip = false, prev = 0; for (const l of sem.h) { if (l > prev + 1) skip = true; prev = l; }
@@ -158,7 +158,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     const missing = [...new Set(sem.rel.map(h => h.split(/[#?]/)[0]))].filter(h => h && !fs.existsSync(path.join(ROOT, h)));
     const readerDir = path.join(ROOT, "..", "reader");
     record("local link/asset targets exist (reader/* checked against ../reader when present)", missing.filter(m => !m.startsWith("reader/") || (fs.existsSync(readerDir) && !fs.existsSync(path.join(ROOT, "..", m)))).length === 0, missing);
-    record("LCP wordmark has fetchpriority=high and is not lazy", sem.lcpImg.fetchpriority === "high" && sem.lcpImg.loading !== "lazy", sem.lcpImg);
+    record("opening photograph (the largest image) has fetchpriority=high and is not lazy", sem.lcpImg.fetchpriority === "high" && sem.lcpImg.loading !== "lazy", sem.lcpImg);
     record("font preloads: Display, 400, 700", ["noto-sans-display-latin-wdth-normal.woff2", "noto-sans-latin-400-normal.woff2", "noto-sans-latin-700-normal.woff2"].every(f => sem.preloads.includes(f)), sem.preloads);
 
     /* 3. Contrast: every rendered HTML text node, plus the SVG labels against the shape they sit on */
@@ -205,7 +205,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     /* 5. Mobile menu */
     await open(390, 844);
     const pre = await ev(`(() => ({ vis: getComputedStyle(document.getElementById('site-nav')).display, exp: document.querySelector('.menu-btn').getAttribute('aria-expanded'), logo: getComputedStyle(document.querySelector('.masthead__logo')).display }))()`);
-    await tab(); await tab();
+    await tab(); await tab(); await tab(); /* skip link, logo, menu button */
     const onBtn = await ev(`document.activeElement.className`);
     await key("Enter", "Enter", 13); await sleep(500);
     const post = await ev(`(() => ({ vis: getComputedStyle(document.getElementById('site-nav')).display, exp: document.querySelector('.menu-btn').getAttribute('aria-expanded') }))()`);
@@ -222,7 +222,7 @@ print("ok")`, OUT], { encoding: "utf8" });
       const top = await ev(`(() => { const vis = e => { const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0 && r.width > 0 && r.bottom > 0 && r.top < innerHeight; }; return [...document.querySelectorAll('img[src*="read-ahead"]')].filter(vis).length; })()`);
       await ev(`scrollTo({ top: document.querySelector('.pilot').offsetTop + 200, behavior: 'instant' })`); await sleep(500);
       const later = await ev(`(() => { const m = document.querySelector('.masthead'); const l = document.querySelector('.masthead__logo'); const cs = getComputedStyle(l); return { sticky: getComputedStyle(m).position, mastheadTop: Math.round(m.getBoundingClientRect().top), logo: cs.display !== 'none' && cs.visibility === 'visible' }; })()`);
-      record(`exactly one READ AHEAD. mark on the first screen @${w}x${h}; after the hero the bar is sticky and shows the logo`, top === 1 && later.sticky === 'sticky' && later.mastheadTop === 0 && later.logo, { top, later });
+      record(`exactly one READ AHEAD. mark on the first screen @${w}x${h} (the logo in the bar); the bar stays sticky with the logo`, top === 1 && later.sticky === 'sticky' && later.mastheadTop === 0 && later.logo, { top, later });
     }
     await open(1440, 900); await ev(`scrollTo({ top: 3000, behavior: 'instant' })`); await sleep(500); await shot("sticky-header-1440.png", false);
 
@@ -245,7 +245,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     }
     await open(390, 844, { motion: "reduce" });
     const again = await ev(`(async () => { const a = document.querySelector('.iam a[href="#teachers"]'), d = document.getElementById('teachers'), w = () => new Promise(r => setTimeout(r, 250)); a.click(); await w(); const one = d.open; d.open = false; await w(); a.click(); await w(); return [one, d.open, document.activeElement === d.querySelector('summary')]; })()`);
-    record("'I am a…' link opens the panel, opens it again after it was closed, and moves focus to its title", again.join() === "true,true,true", again);
+    record("route card opens the panel, opens it again after it was closed, and moves focus to its title", again.join() === "true,true,true", again);
     for (const w of [1024, 1100, 1200, 1440]) {
       await open(w, 800);
       const nv = await ev(`(() => { const n = document.querySelector('.nav__in').getBoundingClientRect(), m = document.querySelector('.masthead').getBoundingClientRect(), l = document.querySelector('.masthead__logo').getBoundingClientRect(); return { bar: Math.round(m.height), gap: Math.round(n.left - l.right), over: n.right > document.documentElement.clientWidth }; })()`);
@@ -275,7 +275,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     await shot("nojs-390-fold.png", false);
     for (const w of [320, 390, 768, 1440]) {
       await open(w, 844); await ev(`document.querySelectorAll('details').forEach(d => d.open = true)`); await sleep(300);
-      const oo = await ev(`(() => { const d = document.documentElement; const bad = [...document.querySelectorAll('main *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && !e.closest('.vh') && !e.closest('.hero__mark') && (r.right > d.clientWidth + 1 || r.left < -1); }).slice(0, 4).map(e => e.tagName + '.' + e.className); return { sw: d.scrollWidth, cw: d.clientWidth, bad }; })()`);
+      const oo = await ev(`(() => { const d = document.documentElement; const bad = [...document.querySelectorAll('main *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && !e.closest('.vh') && (r.right > d.clientWidth + 1 || r.left < -1); }).slice(0, 4).map(e => e.tagName + '.' + e.className); return { sw: d.scrollWidth, cw: d.clientWidth, bad }; })()`);
       record(`every panel open @${w}: no horizontal overflow`, oo.sw <= oo.cw && oo.bad.length === 0, oo);
       await shot(`landing-${w}-all-open.png`, true);
     }
@@ -325,7 +325,7 @@ print("ok")`, OUT], { encoding: "utf8" });
         linkNames: [...document.querySelectorAll('a.ext')].map(a => t(a.textContent)),
         posters: [...document.querySelectorAll('.poster img')].map(i => ({ src: i.getAttribute('src').split('/').pop(), lazy: i.dataset.wasLazy ? 'lazy' : i.getAttribute('loading'), alt: i.alt, h: Math.round(i.getBoundingClientRect().height) })),
         favicon: [...document.querySelectorAll('link[rel~="icon"]')].map(l => l.getAttribute('href')),
-        dateline: t(document.querySelector('.hero__dateline') && document.querySelector('.hero__dateline').textContent),
+        dateline: t(document.querySelector('.hero__copy') && document.querySelector('.hero__copy').textContent), h1: t(document.querySelector('h1').textContent),
         falseDoors: [...document.querySelectorAll('a,button,summary')].map(a => t(a.textContent)).filter(x => /register interest|become a partner|join the movement|sign up/i.test(x)),
         picCredit: [...document.querySelectorAll('main figure:has(picture) figcaption')].map(c => t(c.textContent)),
         docs: [...document.querySelectorAll('.docs a')].map(a => a.getAttribute('href')),
@@ -342,10 +342,10 @@ print("ok")`, OUT], { encoding: "utf8" });
         extColours: [...new Set([...document.querySelectorAll('main a:not(.btn)')].map(a => getComputedStyle(a).color))],
       };
     })()`);
-    record("title uses fixed endorsement wording", cf.title === "READ AHEAD. Your future starts with reading. A Bloom Foundation initiative.", cf.title);
+    record("title uses fixed endorsement wording", cf.title === "READ AHEAD. Reading belongs to every child. A Bloom Foundation initiative.", cf.title);
     record("every reader/ link is rel=nofollow; no invitation/password wording", cf.readerLinks.length >= 10 && cf.readerLinks.every(l => /nofollow/.test(l.rel)) && !/invitation|password/i.test(cf.body), cf.readerLinks.length);
     record("contents rail: 7 thumbnails deep-link to reader/index.html#page-1..7", cf.thumbs.length === 7 && cf.thumbs.every((th, i) => th.href === `reader/index.html#page-${i + 1}` && th.img === `reader/assets/thumbs/page-${i + 1}.jpg` && th.name.startsWith(String(i + 1).padStart(2, "0"))), cf.thumbs.map(th => th.name));
-    record("status is on the first screen: proposed only, nothing approved, no school or partner agreed", cf.status === "Proposed only. Not approved, funded or tested. No school or partner has agreed.", cf.status);
+    record("status is on the first screen: proposed only, nothing approved, no school or partner agreed", /Proposed September 2027/.test(cf.status) && /Two Standard 1 classes/.test(cf.status) && /About 60 children/.test(cf.status) && /Not yet approved, funded or tested\. No school or partner has agreed\./.test(cf.status), cf.status);
     record("no false doors (register interest, become a partner, join, sign up)", cf.falseDoors.length === 0, cf.falseDoors);
     record("both stock photographs are credited where they are shown, and nothing is credited to ChatGPT", cf.picCredit.length === 2 && cf.picCredit.every(c => c === "Licensed stock photograph. It does not show the pilot, its schools or its children.") && !/ChatGPT/i.test(cf.body), cf.picCredit);
     const pages = [...fs.readFileSync(path.join(ROOT, "index.html"), "utf8").matchAll(/Pilot_Programme\.pdf#page=(\d+)/g)].map(m => +m[1]);
@@ -371,10 +371,10 @@ print("ok")`, OUT], { encoding: "utf8" });
     record("E21 wording: Trinidadian dialect", /including Trinidadian dialect, while building Standard English/.test(words) && !/Creole/i.test(cf.body) && !/Tobagonian/.test(cf.body), "");
     record("'from September 2027 (proposed)' wording kept; no salaries", /from September 2027 \(proposed\)/.test(cf.body) && !/salary|salaries|per annum/i.test(cf.body), "");
     record("Convention links have distinct names (Primary texts row)", new Set(cf.linkNames).size === cf.linkNames.length && cf.linkNames.length === 5, cf.linkNames);
-    record("four campaign posters in one row, all lazy, alt includes tag line", cf.posters.length === 4 && cf.posters[0].src === "poster-nation.svg" && new Set(cf.posters.map(p => p.h)).size === 1 && cf.posters.every(p => p.lazy === "lazy" && / \/ /.test(p.alt)), cf.posters.map(p => p.src + ' ' + p.h + 'px'));
+    record("old slogans are gone from the page and its graphics: no 'nation of readers', no 'takes a nation', no posters", !/nation of readers|takes a nation|future starts with reading/i.test(cf.body + " " + cf.title) && cf.posters.length === 0 && !fs.readdirSync(path.join(ROOT, "assets/brand")).some(f => /^poster-/.test(f)), "");
     record("favicon declared and files exist", cf.favicon.length >= 1 && cf.favicon.every(h => fs.existsSync(path.join(ROOT, h))), cf.favicon);
-    record("hero dateline: descriptor, endorsement", /Trinidad & Tobago \/ The Year of Reading, from September 2027 \(proposed\)/.test(cf.dateline) && /A Bloom Foundation initiative\./.test(cf.dateline), cf.dateline);
-    record("statement band uses poster copy; lime is spent on exactly two full-bleed bands (statement, closing)", cf.statement === "It takes a nation to raise a reader." && cf.limeSurfaces.length === 2 && cf.limeSurfaces.join() === "statement-band,closing", cf.limeSurfaces);
+    record("hero dateline: descriptor, endorsement", /Trinidad & Tobago · A proposed reading pilot/.test(cf.dateline) && /A Bloom Foundation initiative\./.test(cf.dateline) && cf.h1 === "Reading belongs to every child.", cf.dateline);
+    record("statement band carries the method; lime is spent on exactly two full-bleed bands (method, closing); closing signature is Read. Belong. Flourish.", cf.statement === "Find what each child needs next. Teach it. Check again." && /Read\. Belong\. Flourish\./.test(cf.body) && cf.limeSurfaces.length === 2 && cf.limeSurfaces.join() === "statement-band,closing", cf.limeSurfaces);
     record("prospectus cover: responsive WebP srcset (460w/920w) + JPEG fallback with dims + alt", cf.cover && cf.cover.ok && cf.cover.alt === "Cover of the Board prospectus" && /460w/.test(cf.cover.srcset) && /920w/.test(cf.cover.srcset) && cf.cover.w && cf.cover.h, cf.cover);
     const TYPE = { hero__title: "75%/800", closing__title: "75%/800", h2: "87.5%/700", statement: "62.5%/900", evidence__num: "62.5%/900" };
     record("type split: condensed 900 only on statement + numeral; titles 75/800; headings 87.5/700", cf.dispFonts.every(f => { const [k, v] = f.split(" "); return TYPE[k] === v; }), [...new Set(cf.dispFonts)]);
@@ -414,7 +414,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     /* 12. No carousel on phones: every poster fully inside the viewport width */
     await open(390, 844);
     const pw = await ev(`(() => { const r = [...document.querySelectorAll('.poster img, .contents__rail img')].map(i => i.getBoundingClientRect()); return { allInside: r.every(x => x.left >= 0 && x.right <= innerWidth), scrollers: [...document.querySelectorAll('.stories *, .documents *')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowX)).length }; })()`);
-    record("no carousel @390: all posters and thumbnails fully visible, no sideways scrollers", pw.allInside && pw.scrollers === 0, pw);
+    record("no carousel @390: all thumbnails fully visible, no sideways scrollers", pw.allInside && pw.scrollers === 0, pw);
 
     /* 12b. Deployable folder hygiene: nothing internal ships */
     const internal = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); const rel = path.relative(ROOT, p); if (fs.statSync(p).isDirectory()) { if (f === "tools" || f === "qa" || f === "data") internal.push(rel + "/"); else walk(p); } else if (/\.(md|py|sh)$/i.test(f) || (/\.(html|css|js|json|txt)$/.test(f) && !rel.startsWith("reader/") && /\/tmp\/|by invitation|password/i.test(fs.readFileSync(p, "utf8")))) internal.push(rel); } })(ROOT);
@@ -423,7 +423,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     const pagesMeta = ["index.html", "sources.html", "404.html"].filter(f => !/<meta name="description" content="[^"]{20,}">/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
     record("sources.html skip target #evidence is focusable (tabindex=-1); every landing-side page has a meta description", /<a class="skip" href="#evidence">/.test(regHtml) && /<section id="evidence" tabindex="-1"/.test(regHtml) && pagesMeta.length === 0, pagesMeta);
     const verStr = ["index.html", "sources.html", "404.html"].map(f => [...fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/(?:css|js)\/[a-z.-]+\.(?:css|js)(\?v=[\d.]+)?/g)].map(m => m[0])).flat();
-    record("css/js cache-bust strings are ?v=5.8 on every page", verStr.length >= 6 && verStr.every(v => v.endsWith("?v=5.8")), verStr);
+    record("css/js cache-bust strings are ?v=5.9 on every page", verStr.length >= 6 && verStr.every(v => v.endsWith("?v=5.9")), verStr);
 
     /* 13. Colour share vs plan budgets */
     await open(1440, 900); await ev(`document.querySelectorAll(".hero__pic img, .doc img").forEach(i => i.style.visibility = "hidden")`); await shot("landing-1440-flat.png", true); /* measure the design, not the colours inside pictures */
