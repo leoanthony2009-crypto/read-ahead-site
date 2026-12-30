@@ -1,4 +1,4 @@
-/* READ AHEAD. landing page. The phone menu is Bootstrap's Collapse; the accordions are native <details>, so they open
+/* READ AHEAD. landing page. The phone menu is a few lines of script below; the accordions are native <details>, so they open
    without JavaScript. This file adds: links that open the section they point to, "Open all", the logo hand-off and
    printing with every section open. No tracking, no network requests. */
 (function () {
@@ -8,19 +8,17 @@
   var nav = document.getElementById("site-nav");
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
-  /* Menu: Bootstrap opens and closes it. If Bootstrap did not load, drop "js" so the menu is simply shown. */
-  if (!window.bootstrap) root.classList.remove("js");
-  else if (btn && nav) {
-    var menu = window.bootstrap.Collapse.getOrCreateInstance(nav, { toggle: false });
-    /* Bootstrap ignores hide() while the menu is still opening, so wait for it to finish. */
-    var close = function () {
-      if (nav.classList.contains("collapsing") && btn.getAttribute("aria-expanded") === "true")
-        nav.addEventListener("shown.bs.collapse", function () { menu.hide(); }, { once: true });
-      else menu.hide();
+  /* Phone menu: the button shows or hides the list. Links and Escape close it. */
+  if (btn && nav) {
+    var setMenu = function (open) {
+      nav.classList.toggle("show", open);
+      btn.classList.toggle("collapsed", !open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
     };
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+    btn.addEventListener("click", function () { setMenu(btn.getAttribute("aria-expanded") !== "true"); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { close(); btn.focus(); }
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { setMenu(false); btn.focus(); }
     });
   }
 

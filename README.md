@@ -25,7 +25,7 @@ The pilot: `site/pilot/` holds the public programme and summary PDFs and their c
 
 Photographs in `site/assets/photos/` are licensed stock (Adobe Stock 172779202 and 576011546). Keep the credit under each one.
 
-The accordions are native `<details>` with Bootstrap 5.3.9 accordion classes; Bootstrap's own script runs the phone menu. When CSS or JavaScript changes, raise the `?v=` number on every page.
+The accordions are native `<details>` with Bootstrap 5.3.9 accordion classes; the phone menu is a few lines in `js/site.js` (no Bootstrap script is shipped). When CSS or JavaScript changes, raise the `?v=` number on every page.
 
 `site/reviewers.html` is the page to share with reviewers (not linked from the home page, not listed by search engines). `python3 -I landing_docs/tools/build_reviewer_page.py OUT.html` makes the one-file version with the two pilot PDFs inside it. The Board prospectus is for Board members and is not on this page.
 

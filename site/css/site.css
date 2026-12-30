@@ -708,3 +708,14 @@ html:has(body.rv) { scroll-padding-top: 112px; }
 .poster a, .masthead__logo, .contents__rail a { min-height: 44px; }
 .masthead__logo { display: flex; align-items: center; }
 .ext { padding-block: 9px; }
+
+/* v5.7 (30 Dec 2026). The two opening buttons share one width: the full column on phones, the wider label elsewhere. */
+.hero .actions { display: inline-grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+.hero .actions .btn { justify-content: center; text-align: center; }
+@media (max-width: 639px) { .hero .actions { display: grid; } }
+/* Desktop: the green block fills the first screen, so the photograph starts below it instead of being cut at the forehead.
+   Capped, so very tall screens do not get a large empty area. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .hero__grid { min-height: min(calc(100svh - 76px - var(--s3)), 900px); align-content: space-between; padding-bottom: var(--s8); }
+  .hero__pic { margin-top: 0; }
+}

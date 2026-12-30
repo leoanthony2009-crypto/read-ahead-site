@@ -37,12 +37,9 @@ for (const f of files.filter(f => f.endsWith(".html"))) {
   rec(`${n}: ${n === "/reviewers.html" ? "one form, the feedback form, sent to this site only, with a spam trap" : "no form"}`,
     n === "/reviewers.html" ? forms.length === 1 && /action="\/thank-you\.html"/.test(forms[0]) && /data-netlify="true"/.test(forms[0]) && /data-netlify-honeypot="website"/.test(forms[0]) && /name="website"/.test(h) : !forms.length, forms);
 }
-/* Bootstrap is shipped exactly as published (bootstrap@5.3.9 dist/js/bootstrap.min.js), so it is pinned by its hash instead of
-   being read line by line. Only its Collapse is used, on the phone menu, with no HTML passed to it. */
-const BOOTSTRAP = "aecf7c4f6420b9362bcac4b723f20b617835b9f2dc5b07b1e95a63000e2ceb6c";
-const sha = f => require("crypto").createHash("sha256").update(fs.readFileSync(f)).digest("hex");
-rec("/js/bootstrap.min.js is the unmodified Bootstrap 5.3.9 file, with its licence beside it",
-  sha(path.join(SITE, "js/bootstrap.min.js")) === BOOTSTRAP && /MIT License/.test(fs.readFileSync(path.join(SITE, "LICENSE-bootstrap.txt"), "utf8")));
+/* Bootstrap's script is no longer shipped (v5.7): the phone menu is a few lines in js/site.js. Its accordion styles remain. */
+rec("no Bootstrap script is shipped; the licence for its styles is beside them",
+  !fs.existsSync(path.join(SITE, "js/bootstrap.min.js")) && /MIT License/.test(fs.readFileSync(path.join(SITE, "LICENSE-bootstrap.txt"), "utf8")));
 for (const f of files.filter(f => f.endsWith(".css"))) {
   const c = fs.readFileSync(f, "utf8");
   rec(`${rel(f)}: no data: or off-site url() (the policy would refuse it)`, !/url\(\s*["']?(?:data:|https?:|\/\/)/i.test(c));
@@ -82,7 +79,7 @@ function vercelFor(p) {
   for (const r of vercel.headers) if (new RegExp("^" + r.source + "$").test(p)) for (const { key, value } of r.headers) out[key.toLowerCase()] = value;
   return out;
 }
-const SAMPLE = ["/", "/index.html", "/sources.html", "/reviewers.html", "/thank-you.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/js/bootstrap.min.js", "/css/bootstrap-subset.css", "/assets/photos/girl-reading.jpg", "/assets/brand/favicon.svg",
+const SAMPLE = ["/", "/index.html", "/sources.html", "/reviewers.html", "/thank-you.html", "/404.html", "/no-such-page", "/css/site.css", "/js/site.js", "/css/bootstrap-subset.css", "/assets/photos/girl-reading.jpg", "/assets/brand/favicon.svg",
   "/reader", "/reader/", "/reader/index.html", "/reader/sources.html", "/reader/js/reader.js", "/reader/assets/fonts/noto-sans-latin-400-normal.woff2",
   "/reader/Bloom_Reading_Futures_2030_Prospectus.pdf", "/pilot/READ_AHEAD_Pilot_Summary.pdf", "/pilot/READ_AHEAD_Pilot_Programme.pdf", "/robots.txt"];
 for (const p of SAMPLE) {
@@ -156,7 +153,7 @@ const server = http.createServer((req, res) => {
   });
   await visit("landing 390 (menu)", "/", 390, 844, async () => {
     await b.evalJS('document.querySelector(".menu-btn").click()'); await sleep(600);
-    rec("landing 390: menu opens (Bootstrap Collapse runs under the CSP)", await b.evalJS('document.querySelector(".menu-btn").getAttribute("aria-expanded")==="true" && document.getElementById("site-nav").classList.contains("show")'));
+    rec("landing 390: menu opens (the menu script runs under the CSP)", await b.evalJS('document.querySelector(".menu-btn").getAttribute("aria-expanded")==="true" && document.getElementById("site-nav").classList.contains("show")'));
   });
   await visit("sources 1440", "/sources.html", 1440, 900, async () => {
     rec("sources: footer carries the copyright line", await b.evalJS('/© 2026 W\\. Gopaul\\. All rights reserved\\./.test(document.querySelector("footer").textContent)'));
