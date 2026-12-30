@@ -183,7 +183,7 @@ const hash = b => b.evalJS("location.hash");
     await b.evalJS('(j=>{j.value="6"})(document.getElementById("jump")); document.getElementById("jumpGo").click()');
     rec("'Go' button goes to the chosen page", (await vis(b)) === "6");
     rec("Board notes: landmark labels are distinct", await b.evalJS('(l=>new Set(l).size===l.length && l.every(x=>/page \\d/.test(x)))([...document.querySelectorAll("aside.board-note")].map(a=>a.getAttribute("aria-label")))'));
-    rec("Contents thumbnails: accessible name '1. Together, a Nation of Readers' (spaced)", await b.evalJS('[...document.querySelectorAll("#contents a[data-go]")].every((a,i)=>a.textContent.replace(/\\s+/g," ").trim().startsWith((i+1)+". ")) && document.querySelector("#contents a[data-go]").textContent.replace(/\\s+/g," ").trim()==="1. Together, a Nation of Readers"'));
+    rec("Contents thumbnails: accessible name '1. Reading belongs to every child' (spaced)", await b.evalJS('[...document.querySelectorAll("#contents a[data-go]")].every((a,i)=>a.textContent.replace(/\\s+/g," ").trim().startsWith((i+1)+". ")) && document.querySelector("#contents a[data-go]").textContent.replace(/\\s+/g," ").trim()==="1. Reading belongs to every child"'));
     await b.open(U + "?view=single", 1440, 900, { wait: 800 });
     const th0 = await b.evalJS('[...document.querySelectorAll("#contents img")].filter(i=>i.naturalWidth>0).length');
     await b.evalJS('document.getElementById("contentsBtn").click()'); await b.sleep(600);
