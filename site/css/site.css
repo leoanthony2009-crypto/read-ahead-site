@@ -779,3 +779,15 @@ html:has(body.rv) { scroll-padding-top: 112px; }
 .footer > .wrap > .footer__endorse + .footer__status { border-top: 0; padding-top: 0; margin-top: var(--s1); }
 .who__name a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .who__wa { margin-top: var(--s2); }
+/* v6.1 footer notices as an accordion (native details) */
+.footer__notes > div:target h2, .fnotes details:target h2 { color: var(--lime); }
+.fnotes { border-top: 1px solid var(--rule-dark); }
+.fnotes details { border-bottom: 1px solid var(--rule-dark); }
+.fnotes summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); min-height: 48px; padding-block: 10px; cursor: pointer; list-style: none; }
+.fnotes summary::-webkit-details-marker { display: none; }
+.fnotes summary::after { content: "+"; flex: none; width: 24px; text-align: center; font: 400 1.5rem/1 var(--body); color: var(--lime); }
+.fnotes details[open] > summary::after { content: "\2212"; }
+.fnotes summary:hover h2 { color: var(--lime); }
+.fnotes details > p { margin-top: 0; padding-bottom: var(--s2); max-width: 60em; }
+@media (min-width: 640px) { .footer__notes { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+@media (min-width: 1024px) { .footer__notes { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
