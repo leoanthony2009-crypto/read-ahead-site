@@ -30,8 +30,8 @@ const record = (name, ok, detail) => { results.push({ name, ok, detail }); conso
    bands touch; the white bands are separated by a lime/forest/blue band), that no element on the landing page uses
    coral, that every text pair and focus ring passes contrast (sections 3 and 4), and sanity limits on the 1440
    full-page share: no single colour above 55%, blue >= 10, white >= 20, lime >= 4, forest >= 15, coral < 0.5. */
-const SHARE_CAP = 55, SHARE_MIN = { blue: 10, white: 20, lime: 4, forest: 15 }, CORAL_MAX = 0.5;
-const BANDS = [[".hero", "forest"], [".statement-band", "lime"], [".pilot", "white"], [".asks", "blue"], [".honest", "white"], [".together", "ivory"], [".case", "white"],
+const SHARE_CAP = 55, SHARE_MIN = { blue: 1, white: 20, lime: 4, forest: 15 }, CORAL_MAX = 0.5;
+const BANDS = [[".hero", "forest"], [".routes", "ivory"], [".statement-band", "lime"], [".pilot", "white"], [".asks", "sage"], [".honest", "white"], [".together", "ivory"], [".case", "white"],
   [".documents", "forest"], [".stories", "blue"], [".os", "white"], [".closing", "lime"], [".footer", "forest"]];
 const RGB = { forest: "24, 63, 50", ivory: "244, 238, 226", white: "255, 255, 255", lime: "217, 246, 83", blue: "40, 59, 209", coral: "239, 88, 67", sage: "223, 232, 222" };
 
@@ -423,7 +423,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     const pagesMeta = ["index.html", "sources.html", "404.html"].filter(f => !/<meta name="description" content="[^"]{20,}">/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
     record("sources.html skip target #evidence is focusable (tabindex=-1); every landing-side page has a meta description", /<a class="skip" href="#evidence">/.test(regHtml) && /<section id="evidence" tabindex="-1"/.test(regHtml) && pagesMeta.length === 0, pagesMeta);
     const verStr = ["index.html", "sources.html", "404.html"].map(f => [...fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/(?:css|js)\/[a-z.-]+\.(?:css|js)(\?v=[\d.]+)?/g)].map(m => m[0])).flat();
-    record("css/js cache-bust strings are ?v=5.9 on every page", verStr.length >= 6 && verStr.every(v => v.endsWith("?v=5.9")), verStr);
+    record("css/js cache-bust strings are ?v=6.0 on every page", verStr.length >= 6 && verStr.every(v => v.endsWith("?v=6.0")), verStr);
 
     /* 13. Colour share vs plan budgets */
     await open(1440, 900); await ev(`document.querySelectorAll(".hero__pic img, .doc img").forEach(i => i.style.visibility = "hidden")`); await shot("landing-1440-flat.png", true); /* measure the design, not the colours inside pictures */
@@ -433,7 +433,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     const big = Object.entries(share).filter(([k, v]) => !/group|total|error/.test(k) && v > SHARE_CAP).map(([k, v]) => `${k} ${v} > ${SHARE_CAP}`);
     const thin = Object.entries(SHARE_MIN).filter(([k, lo]) => !(share[k] >= lo)).map(([k, lo]) => `${k} ${share[k]} < ${lo}`);
     if (!(share.coral < CORAL_MAX)) thin.push(`coral ${share.coral} >= ${CORAL_MAX}`);
-    record(`colour share @1440 sanity: no single colour > ${SHARE_CAP}%, blue >= 10, white >= 20, lime >= 4, forest >= 15, coral < ${CORAL_MAX}`, big.length === 0 && thin.length === 0, big.concat(thin).length ? big.concat(thin) : share);
+    record(`colour share @1440 sanity: no single colour > ${SHARE_CAP}%, blue used sparingly (>= 1), white >= 20, lime >= 4, forest >= 15, coral < ${CORAL_MAX}`, big.length === 0 && thin.length === 0, big.concat(thin).length ? big.concat(thin) : share);
     await open(1440, 900);
     const bands = await ev(`(() => { ${LUM} return ${JSON.stringify(BANDS)}.map(([sel, want]) => { const e = document.querySelector(sel); if (!e) return { sel, missing: true }; const c = bgOf(e); const r = e.getBoundingClientRect(); return { sel, want, got: c.join(', '), fullBleed: Math.round(r.width) >= document.documentElement.clientWidth - 1 }; }); })()`);
     const badBands = bands.filter(x => x.missing || x.got !== RGB[x.want] || !x.fullBleed);
@@ -441,7 +441,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     /* white/blue alternation in page order */
     const seq = BANDS.map(([, c]) => c);
     const clash = seq.map((c, i) => (i && (c === "blue" || c === "white") && seq[i - 1] === c) ? `${i - 1}-${i} ${c}` : null).filter(Boolean);
-    record(`white and blue alternate: ${seq.filter(c => c === "blue").length} blue bands, ${seq.filter(c => c === "white").length} white bands, no two of the same touching`, clash.length === 0 && seq.filter(c => c === "blue").length >= 2 && seq.filter(c => c === "white").length >= 4, clash.length ? clash : seq.join(" > "));
+    record(`white and blue alternate: ${seq.filter(c => c === "blue").length} blue bands, ${seq.filter(c => c === "white").length} white bands, no two of the same touching`, clash.length === 0 && seq.filter(c => c === "blue").length === 1 && seq.filter(c => c === "white").length >= 4, clash.length ? clash : seq.join(" > "));
     const coral = await ev(`[...document.querySelectorAll('*')].filter(e => { const cs = getComputedStyle(e); return [cs.backgroundColor, cs.color, cs.borderTopColor, cs.borderLeftColor, cs.outlineColor, cs.fill, cs.stroke].some(v => /239, 88, 67/.test(v)); }).map(e => e.tagName + '.' + e.className).slice(0, 8)`);
     record("no coral anywhere on the landing page (backgrounds, text, borders, SVG)", coral.length === 0, coral);
 

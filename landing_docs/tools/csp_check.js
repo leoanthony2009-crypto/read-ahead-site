@@ -163,10 +163,10 @@ const server = http.createServer((req, res) => {
     rec("reviewers: Documents tab first, form hidden", await b.evalJS('!document.getElementById("documents").hidden && document.getElementById("feedback").hidden'));
     await b.evalJS('document.getElementById("tab-feedback").click()'); await sleep(200);
     rec("reviewers: the Give feedback tab shows the form", await b.evalJS('document.getElementById("documents").hidden && !document.getElementById("feedback").hidden && document.getElementById("tab-feedback").getAttribute("aria-selected")==="true"'));
-    rec("reviewers: five ratings of 1 to 5 or not enough information, three open questions", await b.evalJS('document.querySelectorAll(".fb__rate").length===5 && [...document.querySelectorAll(".fb__rate")].every(f=>[...f.querySelectorAll("input")].map(i=>i.value).join()==="1,2,3,4,5,Not enough information") && document.querySelectorAll(".fb__form textarea").length===3'));
+    rec("reviewers: seven ratings of 1 to 5 or not enough information, three open questions", await b.evalJS('document.querySelectorAll(".fb__rate").length===7 && [...document.querySelectorAll(".fb__rate")].every(f=>[...f.querySelectorAll("input")].map(i=>i.value).join()==="1,2,3,4,5,Not enough information") && document.querySelectorAll(".fb__form textarea").length===3'));
     await b.evalJS('document.getElementById("fb-role").selectedIndex=1');
     rec("reviewers: the form will not send without the ratings", await b.evalJS('!document.querySelector(".fb__form").checkValidity()'));
-    await b.evalJS('document.querySelectorAll(".fb__rate").forEach((f,i)=>f.querySelectorAll("input")[i+1].click()); document.querySelector(".fb__send").click()'); await sleep(700);
+    await b.evalJS('document.querySelectorAll(".fb__rate").forEach((f,i)=>f.querySelectorAll("input")[(i+1)%6].click()); document.querySelector(".fb__send").click()'); await sleep(700);
     rec("reviewers: sending is allowed by the policy and lands on the thank-you page", await b.evalJS('location.pathname==="/thank-you.html" && /Your feedback has been sent/.test(document.body.textContent)'));
   });
   await visit("404 (unknown path)", "/no-such-page", 1440, 900, async () => {

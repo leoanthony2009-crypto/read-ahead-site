@@ -53,7 +53,7 @@ main:focus { outline: none; }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: var(--pad); top: -100px; z-index: 30; background: var(--lime); color: var(--forest); padding: 12px 16px; font-weight: 700; }
 .skip:focus { top: 8px; }
-:where(.hero, .masthead, .asks, .stories, .documents, .footer) { --focus: var(--lime); }
+:where(.hero, .masthead, .stories, .documents, .footer) { --focus: var(--lime); }
 .statement-band, .closing { --focus: var(--forest); }
 /* White grounds (v4.7): the home page and its white bands are pure white; blue is the focus ring there (7.97:1). */
 body.home, .pilot, .honest, .case, .os { background: var(--white); }
@@ -228,7 +228,7 @@ html:has(body.home) { scroll-padding-top: 80px; }
 .accordion--dark { --line: rgba(244, 238, 226, .45); --title: var(--white); --sub: var(--ivory); --hover: rgba(24, 63, 50, .55); --open-bg: var(--forest); --bar: var(--lime); --ico: var(--white); --ico-on: var(--blue); }
 .accordion--dark .accordion-item[open] > .accordion-button { --ico: var(--lime); --ico-on: var(--forest); }
 .accordion--dark .src { color: inherit; } .accordion--dark a.src:hover { color: var(--lime); }
-.accordion--dark .acc-h, .asks .acc-all { color: var(--white); }
+.accordion--dark .acc-h { color: var(--white); }
 .documents .accordion--dark { --open-bg: #0F2A21; --hover: #0F2A21; --ico-on: var(--forest); }
 @media (min-width: 1024px) {
   .accordion-button { min-height: 88px; padding: 20px 24px 20px 18px; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 40px; column-gap: var(--s3); }
@@ -314,8 +314,8 @@ html:has(body.home) { scroll-padding-top: 80px; }
 .js .pilot .acc-all { position: relative; }
 @media (max-width: 639px) { .js .pilot .acc-head { margin-bottom: var(--s3); } }
 
-.asks { background: var(--blue); color: var(--ivory); padding-block: var(--band); }
-.asks .h2, .stories .h2, .documents .h2, .documents .h3 { color: var(--white); }
+.asks { background: var(--sage); padding-block: var(--band); }
+.stories .h2, .documents .h2, .documents .h3 { color: var(--white); }
 .truths { display: grid; gap: var(--s3) var(--gut); margin-bottom: var(--s6); }
 .truths li { padding-left: var(--s2); border-left: 4px solid var(--forest); font-weight: 700; color: var(--forest); max-width: 34em; }
 @media (min-width: 768px) { .truths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -674,7 +674,8 @@ html:has(body.rv) { scroll-padding-top: 112px; }
 @media (min-width: 768px) { .method { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Routes: one card for each reader. */
-.iam { margin-top: var(--s5); }
+.iam { margin-top: 0; }
+.routes { background: var(--ivory); padding-block: var(--s5); }
 .iam__t { font: 700 .8125rem/1.4 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .iam ul { display: grid; gap: var(--s1); margin-top: 12px; }
 .iam li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px var(--s2); min-height: 64px; padding: 14px 16px; border: 2px solid var(--forest); color: var(--forest); text-decoration: none; transition: background-color .2s var(--ease), color .2s var(--ease); }
@@ -743,9 +744,30 @@ html:has(body.rv) { scroll-padding-top: 112px; }
 /* Phones and tablets: the status comes before the buttons, so the first screen says that nothing is agreed. */
 @media (max-width: 1023px) {
   .hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
-  .hero__status { order: 1; margin-top: var(--s3); width: 100%; }
-  .hero .actions { order: 2; margin-top: var(--s3); width: 100%; }
+  .hero .actions { order: 1; margin-top: 20px; width: 100%; }
+  .hero__status { order: 2; margin-top: 20px; width: 100%; }
   .hero__endorse { order: 3; }
   .hero__sub { font-size: 1rem; }
 }
 @media (min-width: 640px) and (max-width: 1023px) { .hero .actions { width: auto; } }
+
+/* v6.0 phones: the first button sits on the first screen, and the status is one compact block */
+@media (max-width: 639px) {
+  .hero__copy { padding-top: var(--s3); }
+  .hero__kicker { padding-top: 12px; font-size: .75rem; }
+  .hero__title { margin-top: 12px; font-size: clamp(2.5rem, 11.5vw, 3rem); }
+  .hero__lede { margin-top: 12px; font-size: 1.125rem; line-height: 1.35; }
+  .hero__sub { margin-top: 8px; font-size: .9375rem; line-height: 1.45; }
+  .hero .actions { gap: 10px; }
+  .hero__status { padding: 8px 12px; font-size: .8125rem; line-height: 1.4; }
+  .hero__facts li { padding-left: 0; border-left: 0; margin-right: 0; margin-block: 0; }
+  .hero__facts li:not(:last-child)::after { content: "·"; margin-inline: .4em; color: var(--lime); }
+}
+
+/* v6.0 who is behind the proposal */
+.who { margin-top: var(--s6); padding: var(--s3); background: var(--ivory); border-left: 6px solid var(--forest); }
+.who__cols { display: grid; gap: var(--s3) var(--gut); margin-top: var(--s2); }
+.who__name { font: 700 1.375rem/1.2 var(--display); font-stretch: 87.5%; color: var(--forest); }
+.who__name + p { margin-top: var(--s1); max-width: 30em; }
+.who__rows { margin-top: 0; }
+@media (min-width: 900px) { .who { padding: var(--s4); } .who__cols { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
