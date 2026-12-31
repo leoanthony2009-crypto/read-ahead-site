@@ -378,7 +378,7 @@ print("ok")`, OUT], { encoding: "utf8" });
     record("prospectus cover: responsive WebP srcset (460w/920w) + JPEG fallback with dims + alt", cf.cover && cf.cover.ok && cf.cover.alt === "Cover of the Board prospectus" && /460w/.test(cf.cover.srcset) && /920w/.test(cf.cover.srcset) && cf.cover.w && cf.cover.h, cf.cover);
     const TYPE = { hero__title: "75%/800", closing__title: "75%/800", h2: "87.5%/700", statement: "62.5%/900", evidence__num: "62.5%/900" };
     record("type split: condensed 900 only on statement + numeral; titles 75/800; headings 87.5/700", cf.dispFonts.every(f => { const [k, v] = f.split(" "); return TYPE[k] === v; }), [...new Set(cf.dispFonts)]);
-    record("accessibility statement is not a conformance claim", /We aim for WCAG 2\.2 AA; tested so far in Chromium only/.test(cf.a11y), cf.a11y.slice(0, 80));
+    record("accessibility statement is not a conformance claim", /We aim to meet WCAG 2\.2 AA\..*tested in Chromium only/.test(cf.a11y), cf.a11y.slice(0, 80));
     const hdr = fs.readFileSync(path.join(ROOT, "_headers"), "utf8");
     const vj = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
     const rb = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
